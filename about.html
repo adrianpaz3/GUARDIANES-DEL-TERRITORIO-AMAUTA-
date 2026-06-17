@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Gastronomía — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gastronomía típica del Resguardo Indígena Rioblanco Sotará — Sabores ancestrales del Macizo Colombiano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    /* ─── VARIABLES ORIGINALES (se mantienen para todo el sitio) ─── */
+    :root {
+      --verde-profundo:#1b4332; --verde-primario:#2d6a4f; --verde-medio:#40916c;
+      --verde-claro:#74c69d; --menta:#95d5b2; --arcilla:#e76f51; --sol:#e9c46a;
+      --arena:#f8f4ee; --blanco:#ffffff; --texto-oscuro:#1a1a2e; --texto-gris:#5a6a5e;
+      --sombra:0 8px 32px rgba(27,67,50,0.18); --sombra-suave:0 4px 16px rgba(27,67,50,0.10);
+      --radio:14px; --transicion:0.35s cubic-bezier(.4,0,.2,1);
+      /* Variables nuevas para la sección rediseñada */
+      --tierra: #3D1C02; --ocre: #D4943A; --maiz: #E8C84A;
+      --monte: #2B5C2A; --hoja: #4E8B3A; --niebla: #9DBFA0;
+      --humo: #F5EEE0; --noche: #0E1A0E; --amanecer: #FF7B3A;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',sans-serif;background:var(--blanco);color:var(--texto-oscuro);overflow-x:hidden;}
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;color:inherit;}
+
+    /* ══════════════════════════════════════
+       TOPBAR — ORIGINAL
+    ══════════════════════════════════════ */
+    .topbar{background:var(--verde-profundo);padding:8px 0;font-size:13px;color:rgba(255,255,255,0.75);}
+    .topbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;}
+    .topbar a{color:rgba(255,255,255,0.75);transition:color var(--transicion);}
+    .topbar a:hover{color:var(--menta);}
+    .topbar .contact-info{display:flex;gap:20px;align-items:center;}
+    .topbar .social-links{display:flex;gap:14px;}
+    @media(max-width:640px){.topbar{display:none;}}
+
+    /* ══════════════════════════════════════
+       NAVBAR — ORIGINAL
+    ══════════════════════════════════════ */
+    .navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(45,106,79,0.12);transition:all var(--transicion);}
+    .navbar.scrolled{box-shadow:0 4px 16px rgba(27,67,50,0.10);}
+    .navbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;}
+    .navbar-brand{display:flex;align-items:center;gap:10px;}
+    .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--verde-primario),var(--verde-claro));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;}
+    .brand-text .main{font-family:'Montserrat',sans-serif;font-weight:900;font-size:17px;color:var(--verde-profundo);}
+    .brand-text .sub{font-size:10px;font-weight:600;color:var(--verde-medio);letter-spacing:2px;text-transform:uppercase;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-link{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--texto-gris);transition:all var(--transicion);position:relative;}
+    .nav-link:hover,.nav-link.active{color:var(--verde-primario);background:rgba(45,106,79,0.07);}
+    .nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--verde-primario);border-radius:2px;}
+    .nav-cta{background:var(--verde-primario);color:white!important;padding:9px 20px;border-radius:24px;font-size:13px;font-weight:700;transition:all var(--transicion);margin-left:8px;}
+    .nav-cta:hover{background:var(--verde-profundo);transform:translateY(-1px);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--verde-profundo);margin:5px 0;border-radius:2px;}
+    @media(max-width:640px){.nav-links{display:none;}.nav-toggle{display:block;}}
+
+    /* ══════════════════════════════════════
+       MOBILE MENU — ORIGINAL
+    ══════════════════════════════════════ */
+    .mobile-menu{display:none;position:fixed;inset:0;background:white;z-index:2000;padding:80px 32px 32px;flex-direction:column;gap:8px;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:28px;cursor:pointer;color:var(--texto-oscuro);}
+    .mobile-menu a{display:block;padding:14px 16px;font-size:18px;font-weight:700;color:var(--texto-oscuro);border-radius:8px;transition:background var(--transicion);}
+    .mobile-menu a:hover{background:var(--arena);color:var(--verde-primario);}
+
+    /* ══════════════════════════════════════
+       INTRO OVERLAY — ORIGINAL
+    ══════════════════════════════════════ */
+    #intro-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #060f08;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      pointer-events: none;
+      animation: introFadeOut 0.7s 3.2s cubic-bezier(.4,0,.2,1) both;
+    }
+    @keyframes introFadeOut { to { opacity: 0; visibility: hidden; } }
+    .intro-mandala { width:140px; height:140px; animation: mandalaGrow 1s 0.2s cubic-bezier(.34,1.56,.64,1) both; opacity:0; }
+    @keyframes mandalaGrow {
+      from { opacity:0; transform: scale(0.3) rotate(-90deg); }
+      to   { opacity:1; transform: scale(1) rotate(0deg); }
+    }
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 5vw, 52px);
+      color: white; letter-spacing: 4px; text-align: center;
+      animation: introTitleIn 0.9s 0.8s cubic-bezier(.22,1,.36,1) both; opacity: 0;
+    }
+    .intro-title em { color: #e9c46a; font-style: italic; }
+    @keyframes introTitleIn {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .intro-line { width:0; height:2px; background:linear-gradient(90deg,transparent,#95d5b2,transparent); animation:introLine 1s 1.5s ease both; }
+    @keyframes introLine { to { width: 220px; } }
+    .intro-sub { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:rgba(255,255,255,0.45); animation:introTitleIn 0.7s 2s both; opacity:0; }
+
+    /* ════════════════════════════════════════════════════
+       HERO REDISEÑADO — ESCENA COMUNITARIA CON MONTAÑAS
+    ════════════════════════════════════════════════════ */
+    .gastro-hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(170deg,
+        #0E1A0E 0%, #1B3A1A 30%, #2B5C2A 60%, #4E8B3A 80%, #C2622A 95%, #E8C84A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 40px;
+    }
+    .bg-layer { position:absolute; width:100%; pointer-events:none; }
+    .bg-sky { top:0; left:0; height:55%; background:linear-gradient(180deg,#0E1A0E 0%,#1A3020 15%,#3D5C28 35%,#7A6030 55%,#C27040 75%,#E89850 90%,#F0C060 100%); z-index:0; }
+    .bg-sun {
+      position:absolute; width:180px; height:180px; border-radius:50%;
+      background:radial-gradient(circle at center,#FFEC80 0%,#F5C040 30%,#E8882A 60%,transparent 80%);
+      top:8%; left:50%; transform:translateX(-50%);
+      filter:blur(4px); opacity:0.85; z-index:1;
+      animation: sunRise 8s ease-out forwards;
+    }
+    @keyframes sunRise { from{top:25%;opacity:0.3;} to{top:8%;opacity:0.85;} }
+    .bg-sun-rays {
+      position:absolute; width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle at center,rgba(255,220,80,0.25) 0%,transparent 70%);
+      top:-80px; left:50%; transform:translateX(-50%); z-index:1;
+      animation: raysGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes raysGlow { from{opacity:0.5;transform:translateX(-50%) scale(1);} to{opacity:1;transform:translateX(-50%) scale(1.1);} }
+    .bg-mountains-far { bottom:40%; z-index:2; height:38%; }
+    .bg-mountains-near { bottom:28%; z-index:3; height:30%; }
+    .bg-village { bottom:22%; z-index:4; height:20%; }
+    .bg-foliage { bottom:0; z-index:5; height:28%; }
+    .bg-mist {
+      position:absolute; width:120%; left:-10%; height:80px;
+      background:linear-gradient(to right,transparent 0%,rgba(200,220,190,0.3) 20%,rgba(220,235,210,0.5) 50%,rgba(200,220,190,0.3) 80%,transparent 100%);
+      filter:blur(8px); z-index:6;
+    }
+    .mist-1{ bottom:38%; animation:mistDrift 12s ease-in-out infinite alternate; }
+    .mist-2{ bottom:28%; opacity:0.6; animation:mistDrift 16s 3s ease-in-out infinite alternate-reverse; }
+    @keyframes mistDrift { from{transform:translateX(-5%);opacity:0.4;} to{transform:translateX(5%);opacity:0.7;} }
+    #fireCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:8; pointer-events:none; }
+    .mesa-svg-wrap {
+      position:absolute; bottom:0; left:50%;
+      transform:translateX(-50%);
+      width:min(900px,100%); z-index:9;
+    }
+    /* Animaciones personajes */
+    @keyframes breathe { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+    @keyframes headNod { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(-3deg);} 75%{transform:rotate(3deg);} }
+    @keyframes steamFloat { 0%{transform:translateY(0) scaleX(1);opacity:0.6;} 50%{transform:translateY(-20px) scaleX(1.3);opacity:0.3;} 100%{transform:translateY(-40px) scaleX(0.8);opacity:0;} }
+    @keyframes flameDance { 0%,100%{transform:scaleX(1) scaleY(1);} 25%{transform:scaleX(0.85) scaleY(1.1);} 75%{transform:scaleX(1.15) scaleY(0.95);} }
+    @keyframes floatLeaf { 0%{transform:translateX(0) translateY(0) rotate(0deg);} 33%{transform:translateX(8px) translateY(-5px) rotate(8deg);} 66%{transform:translateX(-5px) translateY(-10px) rotate(-5deg);} 100%{transform:translateX(0) translateY(0) rotate(0deg);} }
+    .p1{animation:breathe 4.2s ease-in-out infinite;}
+    .p2{animation:breathe 3.8s 0.5s ease-in-out infinite;}
+    .p3{animation:breathe 4.5s 1s ease-in-out infinite;}
+    .p4{animation:breathe 4s 1.5s ease-in-out infinite;}
+    .p5{animation:breathe 3.6s 0.8s ease-in-out infinite;}
+    .head1{animation:headNod 5s ease-in-out infinite;transform-origin:bottom center;}
+    .head2{animation:headNod 4.5s 1s ease-in-out infinite;transform-origin:bottom center;}
+    .steam1{animation:steamFloat 2.5s ease-out infinite;}
+    .steam2{animation:steamFloat 2.5s 0.8s ease-out infinite;}
+    .steam3{animation:steamFloat 2.5s 1.6s ease-out infinite;}
+    .flame{animation:flameDance 0.8s ease-in-out infinite;transform-origin:bottom center;}
+    .leaf1{animation:floatLeaf 6s ease-in-out infinite;}
+    .leaf2{animation:floatLeaf 7s 2s ease-in-out infinite;}
+    /* Texto hero */
+    .hero-text-wrap { position:relative; z-index:10; text-align:center; padding:0 20px 20px; max-width:750px; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:'Cinzel',serif; font-size:10px; letter-spacing:5px;
+      color:var(--maiz); text-transform:uppercase;
+      background:rgba(232,200,74,0.12); border:1px solid rgba(232,200,74,0.3);
+      padding:6px 18px; border-radius:30px; margin-bottom:20px;
+      animation:fadeSlideUp 1s 3.6s both; opacity:0;
+    }
+    .eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--maiz);animation:dotPulse 2s infinite;}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
+    .hero-h1 {
+      font-family:'Playfair Display',serif; font-size:clamp(40px,6.5vw,84px);
+      font-weight:900; color:#FDFAF5; line-height:1.0; margin-bottom:18px;
+      animation:fadeSlideUp 1s 3.9s both; opacity:0;
+    }
+    .hero-h1 em { color:var(--maiz); font-style:italic; }
+    .hero-h1 .accent-line { display:block; font-size:0.55em; font-weight:400; font-style:italic; color:var(--niebla); letter-spacing:1px; margin-top:4px; }
+    .hero-desc {
+      font-size:clamp(14px,1.5vw,17px); color:rgba(245,238,224,0.7); line-height:1.9;
+      font-weight:300; max-width:550px; margin:0 auto 30px;
+      animation:fadeSlideUp 1s 4.2s both; opacity:0;
+    }
+    .hero-scroll-hint {
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      color:rgba(245,238,224,0.45); font-size:10px; letter-spacing:3px; text-transform:uppercase;
+      animation:fadeSlideUp 1s 4.8s both; opacity:0;
+    }
+    .scroll-line {
+      width:1px; height:40px;
+      background:linear-gradient(to bottom,rgba(245,238,224,0.5),transparent);
+      animation:scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(0.6);opacity:0.4;}}
+    @keyframes fadeSlideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ════════════════════════════════════════════════════
+       BANNER CITA CULTURAL
+    ════════════════════════════════════════════════════ */
+    .cultura-banner {
+      background:var(--noche); padding:80px 24px; text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .cultura-banner::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 60% 80% at 30% 50%,rgba(194,98,42,0.15) 0%,transparent 60%),
+                 radial-gradient(ellipse 50% 70% at 70% 50%,rgba(78,139,58,0.12) 0%,transparent 60%);
+    }
+    .cultura-inner { max-width:800px; margin:0 auto; position:relative; }
+    .cultura-quote {
+      font-family:'Playfair Display',serif; font-size:clamp(20px,3.5vw,38px);
+      font-weight:400; font-style:italic; color:#FDFAF5; line-height:1.5; margin-bottom:24px;
+    }
+    .cultura-quote em { color:var(--maiz); font-style:normal; font-weight:700; }
+    .cultura-author { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--niebla); }
+
+    /* ════════════════════════════════════════════════════
+       SECCIÓN PLATOS TÍPICOS — FUTURISTA
+    ════════════════════════════════════════════════════ */
+    #platos-tipicos {
+      background: #080e08;
+      padding: 90px 24px 110px;
+      position: relative;
+      overflow: hidden;
+    }
+    #platos-tipicos::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(78,139,58,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(194,98,42,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    /* grid lines background */
+    #platos-tipicos::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(78,139,58,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,139,58,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .pt-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+    .pt-header { text-align: center; margin-bottom: 64px; }
+    .pt-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 6px;
+      text-transform: uppercase; color: #4E8B3A;
+      border: 1px solid rgba(78,139,58,0.3);
+      padding: 6px 20px; border-radius: 30px;
+      margin-bottom: 22px;
+      background: rgba(78,139,58,0.06);
+    }
+    .pt-eyebrow::before, .pt-eyebrow::after {
+      content: ''; width: 4px; height: 4px;
+      border-radius: 50%; background: #4E8B3A;
+      animation: ptDot 2s infinite;
+    }
+    @keyframes ptDot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .pt-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 900; line-height: 1.0;
+      color: #F5EEE0;
+      margin-bottom: 16px;
+    }
+    .pt-title em { color: #D4943A; font-style: italic; }
+    .pt-line {
+      width: 80px; height: 1px; margin: 20px auto 0;
+      background: linear-gradient(90deg, transparent, #D4943A, transparent);
+    }
+    /* ── GRID ── */
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media(max-width:900px){ .pt-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:520px){ .pt-grid{grid-template-columns:1fr;} }
+    /* ── CARD ── */
+    .pt-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0d160d;
+      border: 1px solid rgba(78,139,58,0.15);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      group: 1;
+    }
+    .pt-card:hover {
+      border-color: rgba(212,148,58,0.5);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,148,58,0.08);
+    }
+    /* image zone */
+    .pt-img {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .pt-img-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+    }
+    .pt-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.5s ease;
+      z-index: 1;
+    }
+    .pt-card:hover .pt-img img { transform: scale(1.07); }
+    /* number badge */
+    .pt-num {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      font-family: 'Cinzel', serif; font-size: 9px; font-weight: 700;
+      color: #D4943A; letter-spacing: 2px;
+      background: rgba(8,14,8,0.85);
+      border: 1px solid rgba(212,148,58,0.4);
+      padding: 4px 8px; border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+    /* hover overlay with "Ver" */
+    .pt-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(8,14,8,0.9) 0%, rgba(8,14,8,0.2) 50%, transparent 80%);
+      opacity: 0; transition: opacity 0.35s ease;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 18px;
+    }
+    .pt-card:hover .pt-overlay { opacity: 1; }
+    .pt-overlay-btn {
+      font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 4px;
+      text-transform: uppercase; color: #D4943A;
+      border: 1px solid rgba(212,148,58,0.6);
+      padding: 6px 16px; border-radius: 20px;
+      background: rgba(212,148,58,0.08);
+    }
+    /* scan line effect on hover */
+    .pt-img::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 4;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+    }
+    /* bottom info */
+    .pt-body {
+      padding: 16px 18px 18px;
+      border-top: 1px solid rgba(78,139,58,0.12);
+    }
+    .pt-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 700;
+      color: #F0E8D0;
+      margin-bottom: 6px; line-height: 1.3;
+    }
+    .pt-body p {
+      font-size: 12px; color: #6a7a6a;
+      line-height: 1.65; margin: 0; font-weight: 300;
+    }
+    /* corner accent */
+    .pt-card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 28px 28px 0;
+      border-color: transparent rgba(212,148,58,0.25) transparent transparent;
+      z-index: 5;
+      transition: border-color 0.35s;
+    }
+    .pt-card:hover::before { border-color: transparent rgba(212,148,58,0.6) transparent transparent; }
+
+    /* ── LIGHTBOX ── */
+    #pt-lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(4,8,4,0.96);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #pt-lightbox.open { opacity: 1; pointer-events: all; }
+    .pt-lb-panel {
+      max-width: 900px; width: 100%;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(212,148,58,0.2);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+      max-height: 90vh;
+      background: #0a120a;
+    }
+    #pt-lightbox.open .pt-lb-panel { transform: scale(1) translateY(0); }
+    @media(max-width:640px){ .pt-lb-panel{grid-template-columns:1fr;} }
+    .pt-lb-img {
+      position: relative; overflow: hidden;
+      min-height: 300px;
+    }
+    .pt-lb-img-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+    .pt-lb-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 1;
+    }
+    .pt-lb-img::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(135deg, rgba(212,148,58,0.08) 0%, transparent 60%);
+    }
+    .pt-lb-body {
+      padding: 36px 32px;
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto;
+    }
+    .pt-lb-num {
+      font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 4px;
+      color: #D4943A; margin-bottom: 14px;
+      border-bottom: 1px solid rgba(212,148,58,0.2);
+      padding-bottom: 14px;
+    }
+    .pt-lb-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px,3vw,28px); font-weight: 700;
+      color: #F0E8D0; line-height: 1.15; margin-bottom: 18px;
+    }
+    .pt-lb-desc {
+      font-size: 14px; color: #8a9a8a;
+      line-height: 1.85; font-weight: 300;
+    }
+    .pt-lb-close {
+      position: absolute; top: 16px; right: 16px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(212,148,58,0.12);
+      border: 1px solid rgba(212,148,58,0.3);
+      color: #D4943A; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+    }
+    .pt-lb-close:hover { background: rgba(212,148,58,0.25); transform: rotate(90deg); }
+
+        /* ════════════════════════════════════════════════════
+       SECCIONES ORIGINALES (Sobre, Categorías, Platos, etc.)
+    ════════════════════════════════════════════════════ */
+    section{padding:96px 24px;}
+    .container{max-width:1200px;margin:0 auto;}
+    .section-label{font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--verde-medio);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .section-label::before{content:'';width:28px;height:2px;background:var(--verde-medio);border-radius:2px;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--texto-oscuro);line-height:1.15;margin-bottom:16px;}
+    .section-desc{font-size:16px;color:var(--texto-gris);line-height:1.8;max-width:580px;}
+    .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+    .sobre-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--verde-primario);}
+    .sobre-img img{width:100%;height:100%;object-fit:cover;}
+    .sobre-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;}
+    .sobre-mini-item{border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--verde-medio);}
+    .sobre-mini-item img{width:100%;height:100%;object-fit:cover;}
+    .btn-primary{background:var(--menta);color:var(--verde-profundo);padding:14px 30px;border-radius:40px;font-weight:800;font-size:14px;transition:all var(--transicion);display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;margin-top:24px;}
+    .btn-primary:hover{background:white;transform:translateY(-2px);box-shadow:0 10px 28px rgba(149,213,178,0.4);}
+    @media(max-width:900px){.sobre-grid{grid-template-columns:1fr;gap:40px;}}
+    .cats-section{background:var(--arena);}
+    .cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:48px;}
+    .cat-card{background:white;border-radius:20px;padding:28px 24px;border:1px solid rgba(45,106,79,0.08);transition:all 0.4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;cursor:default;}
+    .cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--verde-primario),var(--menta));transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+    .cat-card:hover{transform:translateY(-6px);box-shadow:var(--sombra);border-color:rgba(45,106,79,0.15);}
+    .cat-card:hover::before{transform:scaleX(1);}
+    .cat-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px;}
+    .cat-card h3{font-size:16px;font-weight:800;font-family:'Montserrat',sans-serif;color:var(--texto-oscuro);margin-bottom:8px;}
+    .cat-card p{font-size:14px;color:var(--texto-gris);line-height:1.6;}
+    .platos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;margin-top:48px;}
+    .plato-card{border-radius:20px;overflow:hidden;background:white;border:1px solid rgba(45,106,79,0.08);transition:all var(--transicion);}
+    .plato-card:hover{transform:translateY(-6px);box-shadow:var(--sombra);}
+    .plato-img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--verde-primario),var(--verde-claro));overflow:hidden;position:relative;}
+    .plato-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+    .plato-card:hover .plato-img img{transform:scale(1.05);}
+    .plato-tag{position:absolute;top:12px;left:12px;background:rgba(27,67,50,0.85);color:var(--menta);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:6px;}
+    .plato-body{padding:22px;}
+    .plato-body h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--texto-oscuro);margin-bottom:8px;}
+    .plato-body p{font-size:14px;color:var(--texto-gris);line-height:1.6;margin-bottom:14px;}
+    .plato-meta{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--texto-gris);}
+    .plato-meta span{display:flex;align-items:center;gap:4px;}
+    .plato-meta i{color:var(--verde-medio);}
+    .registro-section{background:linear-gradient(135deg,var(--verde-profundo) 0%,#0d2818 100%);position:relative;overflow:hidden;}
+    .registro-section::before{content:'';position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%);background-size:24px 24px;}
+    .registro-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
+    .registro-grid .section-label{color:var(--menta);}
+    .registro-grid .section-label::before{background:var(--menta);}
+    .registro-grid .section-title{color:white;}
+    .registro-grid .section-desc{color:rgba(255,255,255,0.6);}
+    .reg-benefits{margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+    .reg-benefit{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,0.75);font-size:14px;line-height:1.5;}
+    .reg-benefit i{color:var(--menta);margin-top:2px;flex-shrink:0;}
+    .reg-form{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:36px;backdrop-filter:blur(8px);}
+    .reg-form h3{font-size:18px;font-weight:800;color:white;margin-bottom:24px;font-family:'Montserrat',sans-serif;}
+    .form-field{margin-bottom:16px;}
+    .form-field label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+    .form-field input,.form-field select,.form-field textarea{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:12px 16px;font-size:14px;color:white;font-family:'Nunito',sans-serif;transition:border-color 0.3s;}
+    .form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,0.35);}
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--menta);}
+    .form-field select option{background:#1b4332;color:white;}
+    .btn-registro{width:100%;background:var(--menta);color:var(--verde-profundo);padding:14px;border-radius:40px;font-weight:800;font-size:15px;border:none;cursor:pointer;transition:all var(--transicion);font-family:'Montserrat',sans-serif;}
+    .btn-registro:hover{background:white;transform:translateY(-2px);}
+    @media(max-width:900px){.registro-grid{grid-template-columns:1fr;gap:40px;}}
+    footer{background:#0a1f14;color:rgba(255,255,255,0.6);padding:80px 24px 0;}
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .footer-brand .logo{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:900;color:white;margin-bottom:14px;}
+    .footer-brand .logo span{color:var(--menta);}
+    .footer-brand p{font-size:14px;line-height:1.7;margin-bottom:20px;}
+    .footer-social{display:flex;gap:10px;}
+    .footer-social a{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:14px;transition:all var(--transicion);}
+    .footer-social a:hover{border-color:var(--menta);color:var(--menta);}
+    .footer-col h5{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:white;margin-bottom:20px;}
+    .footer-col ul li{margin-bottom:10px;}
+    .footer-col ul li a{font-size:14px;transition:color var(--transicion);}
+    .footer-col ul li a:hover{color:var(--menta);}
+    .footer-contact p{font-size:14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+    .footer-contact i{color:var(--menta);margin-top:3px;}
+    .footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+    .footer-bottom a{color:var(--menta);}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}}
+    @media(max-width:640px){.footer-inner{grid-template-columns:1fr;}}
+    .back-top{position:fixed;bottom:28px;right:28px;z-index:999;width:46px;height:46px;border-radius:50%;background:var(--verde-primario);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(16px);transition:all var(--transicion);box-shadow:var(--sombra);}
+    .back-top.visible{opacity:1;transform:translateY(0);}
+    .back-top:hover{background:var(--verde-profundo);transform:translateY(-2px);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ════ PT-BODY expandido con ingredientes y preparación ════ */
+    .pt-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px; font-weight: 700;
+      color: #F0E8D0; margin-bottom: 10px; line-height: 1.3;
+    }
+    .pt-section-lbl {
+      font-family: 'Cinzel', serif; font-size: 8.5px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: #D4943A; margin: 10px 0 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212,148,58,0.15);
+    }
+    .pt-section-lbl:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .pt-body .pt-txt {
+      font-size: 11px; color: #6e7e6e;
+      line-height: 1.7; margin: 0; font-weight: 300;
+    }
+    /* Lightbox secciones */
+    .pt-lb-slbl {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: #D4943A; margin: 18px 0 6px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212,148,58,0.15);
+    }
+    .pt-lb-slbl:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .pt-lb-itxt {
+      font-size: 13px; color: #8a9a8a;
+      line-height: 1.85; font-weight: 300; margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TOPBAR — ORIGINAL
+══════════════════════════════════════ -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection#c3a4b6a2b1a7aaa2ada6b083b1aaaca1afa2ada0aceda0acae"><span class="__cf_email__" data-cfemail="7710021605131e1619120437051e18151b161914185914181a">[email&#160;protected]</span></a></span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NAVBAR — ORIGINAL
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link active">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     MOBILE MENU — ORIGINAL
+══════════════════════════════════════ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color:var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     INTRO OVERLAY — ORIGINAL
+══════════════════════════════════════ -->
+<div id="intro-overlay" aria-hidden="true">
+  <svg class="intro-mandala" viewBox="0 0 140 140" fill="none">
+    <circle cx="70" cy="70" r="65" stroke="#e9c46a" stroke-width="0.8" opacity="0.4"/>
+    <circle cx="70" cy="70" r="52" stroke="#95d5b2" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="70" cy="70" r="38" stroke="#e9c46a" stroke-width="1" opacity="0.6"/>
+    <circle cx="70" cy="70" r="22" stroke="#95d5b2" stroke-width="1.5" opacity="0.7"/>
+    <g stroke="#e9c46a" stroke-width="0.8" opacity="0.5">
+      <line x1="70" y1="5"  x2="70" y2="20"/><line x1="70" y1="120" x2="70" y2="135"/>
+      <line x1="5"  y1="70" x2="20" y2="70"/><line x1="120" y1="70" x2="135" y2="70"/>
+      <line x1="21" y1="21" x2="31" y2="31"/><line x1="109" y1="109" x2="119" y2="119"/>
+      <line x1="119" y1="21" x2="109" y2="31"/><line x1="21" y1="119" x2="31" y2="109"/>
+    </g>
+    <path d="M70 48 Q82 70 70 92 Q58 70 70 48Z" fill="#e9c46a" opacity="0.3"/>
+    <path d="M48 70 Q70 58 92 70 Q70 82 48 70Z" fill="#95d5b2" opacity="0.3"/>
+    <circle cx="70" cy="70" r="8" fill="#e9c46a" opacity="0.8"/>
+    <circle cx="70" cy="70" r="4" fill="white"/>
+    <g stroke="#e76f51" stroke-width="0.6" opacity="0.4">
+      <line x1="25" y1="25" x2="45" y2="45"/><line x1="115" y1="25" x2="95" y2="45"/>
+      <line x1="25" y1="115" x2="45" y2="95"/><line x1="115" y1="115" x2="95" y2="95"/>
+    </g>
+  </svg>
+  <p class="intro-title">Bienvenido a la<br><em>Mesa Yanacona</em></p>
+  <div class="intro-line"></div>
+  <p class="intro-sub">Resguardo Indígena · Rioblanco Sotará · Cauca</p>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     HERO REDISEÑADO — ESCENA COMUNITARIA
+════════════════════════════════════════════════════ -->
+<section class="gastro-hero" id="heroSection">
+
+  <!-- Capas de fondo -->
+  <div class="bg-layer bg-sky"></div>
+  <div class="bg-sun"></div>
+  <div class="bg-sun-rays"></div>
+
+  <!-- Montañas lejanas -->
+  <svg class="bg-layer bg-mountains-far" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mtnFarGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1A3020"/><stop offset="100%" stop-color="#2B4A28"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,300 L0,180 L80,120 L160,160 L240,90 L320,130 L400,70 L480,110 L560,55 L640,100 L720,40 L800,90 L880,50 L960,110 L1040,60 L1120,100 L1200,70 L1280,120 L1360,80 L1440,140 L1440,300 Z" fill="url(#mtnFarGrad)" opacity="0.9"/>
+    <path d="M0,300 L0,220 L100,170 L200,200 L300,140 L400,175 L500,120 L600,155 L700,100 L800,140 L900,105 L1000,145 L1100,110 L1200,150 L1300,125 L1440,170 L1440,300 Z" fill="#1B3518" opacity="0.7"/>
+  </svg>
+
+  <!-- Montañas cercanas -->
+  <svg class="bg-layer bg-mountains-near" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mtnNearGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2B5C2A"/><stop offset="100%" stop-color="#3A6E30"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,260 L0,160 L60,110 L140,145 L220,80 L300,120 L380,60 L460,100 L540,50 L620,85 L700,30 L780,75 L860,45 L940,90 L1020,55 L1100,95 L1180,60 L1260,100 L1340,70 L1440,110 L1440,260 Z" fill="url(#mtnNearGrad)"/>
+    <path d="M540,50 L560,70 L520,70 Z" fill="rgba(255,255,255,0.5)"/>
+    <path d="M700,30 L725,55 L675,55 Z" fill="rgba(255,255,255,0.6)"/>
+    <path d="M860,45 L878,65 L842,65 Z" fill="rgba(255,255,255,0.45)"/>
+  </svg>
+
+  <!-- Silueta del pueblo Rioblanco -->
+  <svg class="bg-layer bg-village" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="80" y="120" width="50" height="60" fill="#2E4A28" rx="2"/>
+    <polygon points="80,120 130,120 105,95" fill="#253D22"/>
+    <rect x="90" y="145" width="12" height="20" fill="#1A2E18" rx="1"/>
+    <rect x="112" y="140" width="14" height="10" fill="#4A6A40" rx="1"/>
+    <rect x="160" y="105" width="65" height="75" fill="#2E4A28" rx="2"/>
+    <polygon points="158,105 227,105 192,78" fill="#253D22"/>
+    <rect x="172" y="130" width="14" height="25" fill="#1A2E18" rx="1"/>
+    <rect x="196" y="125" width="18" height="14" fill="#4A6A40" rx="1"/>
+    <rect x="260" y="115" width="45" height="65" fill="#344E2A" rx="2"/>
+    <polygon points="258,115 307,115 282,90" fill="#28401E"/>
+    <rect x="340" y="100" width="70" height="80" fill="#2E4A28" rx="2"/>
+    <polygon points="338,100 412,100 375,72" fill="#253D22"/>
+    <rect x="352" y="128" width="15" height="27" fill="#1A2E18" rx="1"/>
+    <rect x="380" y="122" width="20" height="16" fill="#4A6A40" rx="1"/>
+    <!-- Iglesia central -->
+    <rect x="670" y="70" width="90" height="110" fill="#2A4226" rx="2"/>
+    <rect x="705" y="40" width="20" height="35" fill="#223820" rx="1"/>
+    <polygon points="703,40 727,40 715,20" fill="#1E3418"/>
+    <rect x="711" y="25" width="8" height="18" fill="#4A6A40"/>
+    <polygon points="668,70 762,70 715,45" fill="#253D22"/>
+    <rect x="680" y="110" width="20" height="30" fill="#1A2E18" rx="1"/>
+    <rect x="742" y="105" width="16" height="20" fill="#1A2E18" rx="1"/>
+    <rect x="706" y="100" width="18" height="18" fill="#4A6A40" rx="1"/>
+    <rect x="800" y="110" width="55" height="70" fill="#2E4A28" rx="2"/>
+    <polygon points="798,110 857,110 827,85" fill="#253D22"/>
+    <rect x="890" y="120" width="60" height="60" fill="#344E2A" rx="2"/>
+    <polygon points="888,120 952,120 920,96" fill="#28401E"/>
+    <rect x="1000" y="108" width="70" height="72" fill="#2E4A28" rx="2"/>
+    <polygon points="998,108 1072,108 1035,80" fill="#253D22"/>
+    <rect x="1110" y="115" width="50" height="65" fill="#344E2A" rx="2"/>
+    <polygon points="1108,115 1162,115 1135,90" fill="#28401E"/>
+    <rect x="1200" y="105" width="65" height="75" fill="#2E4A28" rx="2"/>
+    <polygon points="1198,105 1267,105 1232,78" fill="#253D22"/>
+    <path d="M0,200 L0,175 Q360,155 720,165 Q1080,175 1440,160 L1440,200 Z" fill="#3A6030"/>
+    <path d="M0,200 L0,185 Q360,170 720,178 Q1080,186 1440,175 L1440,200 Z" fill="#4A7038"/>
+  </svg>
+
+  <!-- Niebla -->
+  <div class="bg-mist mist-1"></div>
+  <div class="bg-mist mist-2"></div>
+
+  <!-- Canvas partículas -->
+  <canvas id="fireCanvas"></canvas>
+
+  <!-- Vegetación delantera -->
+  <svg class="bg-layer bg-foliage" viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="60" cy="250" rx="80" ry="40" fill="#1A3A18"/>
+    <path d="M0,270 C30,230 60,220 90,240 C110,220 140,215 160,235 C130,270 60,280 0,280 Z" fill="#2B5C2A"/>
+    <path d="M20,250 Q30,210 45,240" stroke="#3A7030" stroke-width="3" fill="none"/>
+    <path d="M50,245 Q55,200 70,235" stroke="#3A7030" stroke-width="3" fill="none"/>
+    <ellipse cx="46" cy="210" rx="12" ry="8" fill="#4A8A38" transform="rotate(-20,46,210)" class="leaf1"/>
+    <ellipse cx="71" cy="198" rx="10" ry="7" fill="#3A7028" transform="rotate(15,71,198)" class="leaf2"/>
+    <path d="M580,280 C620,230 700,220 760,250 C800,220 870,210 920,240 C880,280 680,290 580,280 Z" fill="#2B5C2A"/>
+    <ellipse cx="1380" cy="250" rx="80" ry="40" fill="#1A3A18"/>
+    <path d="M1440,270 C1410,230 1380,220 1350,240 C1330,220 1300,215 1280,235 C1310,270 1380,280 1440,280 Z" fill="#2B5C2A"/>
+    <path d="M1420,250 Q1410,210 1395,240" stroke="#3A7030" stroke-width="3" fill="none"/>
+    <path d="M1390,245 Q1385,200 1370,235" stroke="#3A7030" stroke-width="3" fill="none"/>
+    <ellipse cx="1394" cy="210" rx="12" ry="8" fill="#4A8A38" transform="rotate(20,1394,210)" class="leaf1"/>
+    <ellipse cx="1369" cy="198" rx="10" ry="7" fill="#3A7028" transform="rotate(-15,1369,198)" class="leaf2"/>
+    <path d="M0,280 Q360,250 720,265 Q1080,280 1440,255 L1440,280 L0,280 Z" fill="#1A3A18"/>
+  </svg>
+
+  <!-- ══ ESCENA SVG: COMUNIDAD ALREDEDOR DE LA MESA — REALISTA ══ -->
+  <svg class="mesa-svg-wrap" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+    <defs>
+      <!-- Mesa / madera -->
+      <linearGradient id="mesaTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#a0622a"/>
+        <stop offset="40%"  stop-color="#7a4818"/>
+        <stop offset="100%" stop-color="#5a3010"/>
+      </linearGradient>
+      <linearGradient id="mesaLateral" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#6a3a14"/>
+        <stop offset="100%" stop-color="#3a1e08"/>
+      </linearGradient>
+      <linearGradient id="mesaPata" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#5a3010"/>
+        <stop offset="50%"  stop-color="#7a4818"/>
+        <stop offset="100%" stop-color="#4a2008"/>
+      </linearGradient>
+      <!-- Mantel/camino de mesa -->
+      <linearGradient id="mantelReal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#c04010"/>
+        <stop offset="50%"  stop-color="#e05818"/>
+        <stop offset="100%" stop-color="#c04010"/>
+      </linearGradient>
+      <!-- Piel tonos andinos -->
+      <linearGradient id="pielA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#c87848"/>
+        <stop offset="100%" stop-color="#a05830"/>
+      </linearGradient>
+      <linearGradient id="pielB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#b06838"/>
+        <stop offset="100%" stop-color="#904820"/>
+      </linearGradient>
+      <linearGradient id="pielC" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#d09060"/>
+        <stop offset="100%" stop-color="#b07040"/>
+      </linearGradient>
+      <!-- Olla -->
+      <linearGradient id="ollaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#5a5a5a"/>
+        <stop offset="60%"  stop-color="#383838"/>
+        <stop offset="100%" stop-color="#222"/>
+      </linearGradient>
+      <radialGradient id="ollaBrillo" cx="35%" cy="30%" r="55%">
+        <stop offset="0%"   stop-color="rgba(255,255,255,0.22)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </radialGradient>
+      <!-- Plato -->
+      <radialGradient id="platoGrad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%"   stop-color="#f8f2e8"/>
+        <stop offset="100%" stop-color="#d8cbb8"/>
+      </radialGradient>
+      <!-- Totuma / cuenco -->
+      <linearGradient id="totuma" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#8b5e2a"/>
+        <stop offset="100%" stop-color="#5a3010"/>
+      </linearGradient>
+      <!-- Suelo tierra -->
+      <linearGradient id="sueloGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#3a6e28"/>
+        <stop offset="100%" stop-color="#1e3a10"/>
+      </linearGradient>
+      <!-- Fuego -->
+      <radialGradient id="brasa" cx="50%" cy="80%" r="60%">
+        <stop offset="0%"   stop-color="#ff6a00"/>
+        <stop offset="60%"  stop-color="#c83000"/>
+        <stop offset="100%" stop-color="#600"/>
+      </radialGradient>
+      <!-- Sombra general -->
+      <filter id="sombra"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="rgba(0,0,0,0.38)"/></filter>
+      <filter id="sombraPersona"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.3)"/></filter>
+      <filter id="glowFuego"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+
+    <!-- ══ SUELO ══ -->
+    <rect x="0" y="370" width="900" height="50" fill="url(#sueloGrad)"/>
+    <path d="M0,372 Q225,360 450,368 Q675,376 900,364 L900,375 Q675,385 450,378 Q225,370 0,382 Z" fill="#2a5820" opacity="0.6"/>
+    <!-- textura pasto -->
+    <path d="M30,372 Q32,362 35,370" stroke="#3a7030" stroke-width="1.5" fill="none"/>
+    <path d="M80,368 Q82,358 85,366" stroke="#4a8038" stroke-width="1.5" fill="none"/>
+    <path d="M820,370 Q822,360 825,368" stroke="#3a7030" stroke-width="1.5" fill="none"/>
+    <path d="M860,366 Q862,356 865,364" stroke="#4a8038" stroke-width="1.5" fill="none"/>
+    <path d="M140,374 Q143,364 146,372" stroke="#3a6828" stroke-width="1.5" fill="none"/>
+    <path d="M750,372 Q753,362 756,370" stroke="#3a6828" stroke-width="1.5" fill="none"/>
+
+    <!-- ══ PATAS DE LA MESA ══ -->
+    <rect x="210" y="312" width="18" height="75" rx="4" fill="url(#mesaPata)"/>
+    <rect x="228" y="312" width="4"  height="75" rx="2" fill="rgba(0,0,0,0.18)"/>
+    <rect x="668" y="312" width="18" height="75" rx="4" fill="url(#mesaPata)"/>
+    <rect x="668" y="312" width="4"  height="75" rx="2" fill="rgba(255,255,255,0.06)"/>
+    <!-- Travesaño inferior -->
+    <rect x="210" y="368" width="476" height="8" rx="3" fill="#4a2808"/>
+
+    <!-- ══ LATERAL MESA (frente visible) ══ -->
+    <rect x="200" y="305" width="496" height="22" rx="4" fill="url(#mesaLateral)"/>
+    <line x1="215" y1="312" x2="685" y2="312" stroke="rgba(255,200,140,0.12)" stroke-width="1"/>
+
+    <!-- ══ SUPERFICIE MESA (tablones de madera) ══ -->
+    <rect x="192" y="264" width="512" height="46" rx="6" fill="url(#mesaTop)" filter="url(#sombra)"/>
+    <!-- Veta tablón 1 -->
+    <rect x="194" y="265" width="128" height="44" rx="3" fill="rgba(0,0,0,0.04)"/>
+    <line x1="200" y1="268" x2="318" y2="307" stroke="rgba(120,70,20,0.18)" stroke-width="0.8"/>
+    <line x1="220" y1="266" x2="320" y2="307" stroke="rgba(120,70,20,0.1)"  stroke-width="0.6"/>
+    <!-- Veta tablón 2 -->
+    <rect x="324" y="265" width="128" height="44" rx="0" fill="rgba(255,255,255,0.025)"/>
+    <line x1="330" y1="270" x2="448" y2="307" stroke="rgba(120,70,20,0.15)" stroke-width="0.8"/>
+    <line x1="355" y1="266" x2="450" y2="307" stroke="rgba(120,70,20,0.08)"  stroke-width="0.6"/>
+    <!-- Veta tablón 3 -->
+    <rect x="454" y="265" width="128" height="44" rx="0" fill="rgba(0,0,0,0.03)"/>
+    <line x1="460" y1="268" x2="578" y2="307" stroke="rgba(120,70,20,0.16)" stroke-width="0.8"/>
+    <line x1="480" y1="266" x2="580" y2="307" stroke="rgba(120,70,20,0.09)"  stroke-width="0.6"/>
+    <!-- Veta tablón 4 -->
+    <rect x="584" y="265" width="118" height="44" rx="0" fill="rgba(255,255,255,0.02)"/>
+    <line x1="590" y1="270" x2="700" y2="307" stroke="rgba(120,70,20,0.14)" stroke-width="0.8"/>
+    <!-- Brillo superficie -->
+    <rect x="192" y="264" width="512" height="8" rx="4" fill="rgba(255,220,160,0.1)"/>
+    <!-- Líneas de unión tablones -->
+    <line x1="322" y1="265" x2="322" y2="308" stroke="rgba(40,15,0,0.35)" stroke-width="1.2"/>
+    <line x1="452" y1="265" x2="452" y2="308" stroke="rgba(40,15,0,0.35)" stroke-width="1.2"/>
+    <line x1="582" y1="265" x2="582" y2="308" stroke="rgba(40,15,0,0.35)" stroke-width="1.2"/>
+
+    <!-- ══ CAMINO DE MESA (mantel central bordado) ══ -->
+    <rect x="290" y="266" width="316" height="12" rx="3" fill="url(#mantelReal)"/>
+    <!-- Bordado geométrico mantel -->
+    <rect x="296" y="268" width="304" height="8" rx="2" fill="none" stroke="rgba(255,220,120,0.5)" stroke-width="0.8"/>
+    <line x1="310" y1="266" x2="310" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="330" y1="266" x2="330" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="350" y1="266" x2="350" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="370" y1="266" x2="370" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="390" y1="266" x2="390" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="410" y1="266" x2="410" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="430" y1="266" x2="430" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="450" y1="266" x2="450" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="470" y1="266" x2="470" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="490" y1="266" x2="490" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="510" y1="266" x2="510" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="530" y1="266" x2="530" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="550" y1="266" x2="550" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+    <line x1="570" y1="266" x2="570" y2="278" stroke="rgba(255,220,120,0.4)" stroke-width="0.7"/>
+    <line x1="586" y1="266" x2="586" y2="278" stroke="rgba(255,220,120,0.5)" stroke-width="1"/>
+
+    <!-- ══ ALIMENTOS EN LA MESA ══ -->
+
+    <!-- 1. OLLA GRANDE DE BARRO (centro-izquierda) con vapor y caldo -->
+    <g transform="translate(352,248)" filter="url(#sombra)">
+      <!-- Sombra olla -->
+      <ellipse cx="0" cy="46" rx="38" ry="9" fill="rgba(0,0,0,0.22)"/>
+      <!-- Cuerpo olla cerámica -->
+      <ellipse cx="0" cy="14" rx="36" ry="12" fill="#5a3a1a"/>
+      <path d="M-36,14 Q-36,46 0,46 Q36,46 36,14 Z" fill="#7a4a22"/>
+      <ellipse cx="0" cy="14" rx="36" ry="12" fill="#6a4018"/>
+      <!-- Borde boca olla -->
+      <ellipse cx="0" cy="13" rx="32" ry="9"  fill="#8a5228"/>
+      <ellipse cx="0" cy="12" rx="28" ry="7"  fill="#5a3010"/>
+      <!-- Caldo/sopa -->
+      <ellipse cx="0" cy="12" rx="26" ry="6"  fill="#c06820"/>
+      <ellipse cx="-6" cy="11" rx="8"  ry="3"  fill="#d08030" opacity="0.6"/>
+      <ellipse cx="8"  cy="12" rx="6"  ry="2.5" fill="#b85818" opacity="0.5"/>
+      <!-- Decoración barro (líneas típicas) -->
+      <path d="M-35,24 Q0,28 35,24" stroke="rgba(255,180,80,0.25)" stroke-width="1.5" fill="none"/>
+      <path d="M-33,32 Q0,36 33,32" stroke="rgba(255,180,80,0.2)"  stroke-width="1"   fill="none"/>
+      <!-- Asas olla -->
+      <rect x="-40" y="14" width="7" height="14" rx="3" fill="#6a3810"/>
+      <rect x="33"  y="14" width="7" height="14" rx="3" fill="#6a3810"/>
+      <!-- Brillo cerámica -->
+      <ellipse cx="-10" cy="20" rx="12" ry="6" fill="rgba(255,255,255,0.07)"/>
+    </g>
+    <!-- Vapor olla -->
+    <path d="M344,242 Q339,228 344,216 Q348,208 343,198" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M352,240 Q357,224 352,212 Q347,204 352,194" stroke="rgba(255,255,255,0.45)" stroke-width="2"   fill="none" stroke-linecap="round"/>
+    <path d="M360,242 Q366,226 360,214 Q354,206 360,196" stroke="rgba(255,255,255,0.5)"  stroke-width="2"   fill="none" stroke-linecap="round"/>
+
+    <!-- 2. PLATO CON AREPAS (izquierda) -->
+    <g transform="translate(248,262)">
+      <ellipse cx="0" cy="4" rx="34" ry="11" fill="#c8b898" opacity="0.5"/>
+      <ellipse cx="0" cy="2" rx="34" ry="11" fill="url(#platoGrad)" stroke="#c0a880" stroke-width="1.5"/>
+      <ellipse cx="0" cy="0" rx="28" ry="8"  fill="#f0e8d8"/>
+      <!-- Arepa 1 -->
+      <ellipse cx="-8" cy="-1" rx="13" ry="5" fill="#e8c070"/>
+      <ellipse cx="-8" cy="-2" rx="11" ry="4" fill="#f0d080"/>
+      <path d="M-20,-2 Q-14,-4 -8,-3 Q-2,-4 4,-2 Q-2,0 -8,1 Q-14,0 -20,-2 Z" fill="#d8a840" opacity="0.4"/>
+      <!-- Arepa 2 (encima) -->
+      <ellipse cx="8"  cy="-3" rx="12" ry="4.5" fill="#dab858"/>
+      <ellipse cx="8"  cy="-4" rx="10" ry="3.5" fill="#ecc870"/>
+    </g>
+
+    <!-- 3. MAZORCA ASADA -->
+    <g transform="translate(470,264)">
+      <!-- Mazorca cuerpo -->
+      <ellipse cx="0" cy="1"  rx="7"  ry="16" fill="#e8a820" transform="rotate(-15)"/>
+      <ellipse cx="0" cy="0"  rx="5.5" ry="14" fill="#f0c030" transform="rotate(-15)"/>
+      <!-- Granos textura -->
+      <ellipse cx="-1" cy="-10" rx="2" ry="1.2" fill="#d49020" transform="rotate(-15)" opacity="0.7"/>
+      <ellipse cx="2"  cy="-7"  rx="2" ry="1.2" fill="#d49020" transform="rotate(-15)" opacity="0.7"/>
+      <ellipse cx="-2" cy="-4"  rx="2" ry="1.2" fill="#c88010" transform="rotate(-15)" opacity="0.7"/>
+      <ellipse cx="2"  cy="-1"  rx="2" ry="1.2" fill="#d49020" transform="rotate(-15)" opacity="0.7"/>
+      <ellipse cx="-1" cy="3"   rx="2" ry="1.2" fill="#c88010" transform="rotate(-15)" opacity="0.6"/>
+      <ellipse cx="2"  cy="6"   rx="2" ry="1.2" fill="#d49020" transform="rotate(-15)" opacity="0.6"/>
+      <!-- Tallo -->
+      <rect x="-2" y="14" width="4" height="8" rx="2" fill="#5a8020" transform="rotate(-15)"/>
+      <!-- Hojas vestigio -->
+      <path d="M-5,10 Q-12,5 -8,-2" stroke="#7a9030" stroke-width="2" fill="none" transform="rotate(-15)" stroke-linecap="round"/>
+    </g>
+
+    <!-- 4. JARRA DE CHICHA / GUARAPO (barro) -->
+    <g transform="translate(540,250)" filter="url(#sombra)">
+      <ellipse cx="0" cy="38" rx="16" ry="5" fill="rgba(0,0,0,0.18)"/>
+      <!-- Cuerpo jarra -->
+      <path d="M-14,8 Q-16,30 -12,36 Q0,40 12,36 Q16,30 14,8 Z" fill="#9a5a28"/>
+      <ellipse cx="0" cy="8"  rx="14" ry="5" fill="#b06830"/>
+      <ellipse cx="0" cy="7"  rx="11" ry="3.5" fill="#c87838"/>
+      <!-- Asa jarra -->
+      <path d="M14,12 Q24,18 14,28" stroke="#8a4820" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M14,12 Q24,18 14,28" stroke="#a05a28" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Cuello -->
+      <rect x="-8" y="0" width="16" height="10" rx="4" fill="#a05a28"/>
+      <ellipse cx="0" cy="0" rx="8"  ry="3"   fill="#b86830"/>
+      <ellipse cx="0" cy="-1" rx="6" ry="2"   fill="#d08040" opacity="0.7"/>
+      <!-- Líquido visible -->
+      <ellipse cx="0" cy="6" rx="9" ry="2.5" fill="#c8901a" opacity="0.6"/>
+      <!-- Brillo -->
+      <ellipse cx="-4" cy="16" rx="5" ry="8" fill="rgba(255,255,255,0.08)"/>
+    </g>
+
+    <!-- 5. PLATO CON FRIJOLES / CALDO -->
+    <g transform="translate(618,264)">
+      <ellipse cx="0" cy="4" rx="30" ry="10" fill="#b8a888" opacity="0.5"/>
+      <ellipse cx="0" cy="2" rx="30" ry="10" fill="url(#platoGrad)" stroke="#c0a880" stroke-width="1.5"/>
+      <ellipse cx="0" cy="0" rx="24" ry="7"  fill="#f0e8d8"/>
+      <!-- Frijoles -->
+      <ellipse cx="-4" cy="-1" rx="3.5" ry="2" fill="#5a2808"/>
+      <ellipse cx="3"  cy="0"  rx="3.5" ry="2" fill="#6a3010"/>
+      <ellipse cx="-1" cy="2"  rx="3.5" ry="2" fill="#5a2808"/>
+      <ellipse cx="8"  cy="-2" rx="3"   ry="1.8" fill="#6a3010"/>
+      <ellipse cx="-8" cy="1"  rx="3"   ry="1.8" fill="#4a2008"/>
+      <!-- Caldo de frijol -->
+      <ellipse cx="0" cy="0" rx="22" ry="6" fill="#8b4010" opacity="0.25"/>
+    </g>
+
+    <!-- 6. TOTUMA CON SOPA (derecha) -->
+    <g transform="translate(690,257)">
+      <ellipse cx="0" cy="20" rx="20" ry="6" fill="rgba(0,0,0,0.18)"/>
+      <path d="M-18,4 Q-20,18 0,20 Q20,18 18,4 Z" fill="url(#totuma)"/>
+      <ellipse cx="0" cy="4"  rx="18" ry="6"  fill="#a87038"/>
+      <ellipse cx="0" cy="3"  rx="16" ry="5"  fill="#c88040"/>
+      <!-- Contenido sopa -->
+      <ellipse cx="0" cy="3"  rx="14" ry="4"  fill="#c05820" opacity="0.7"/>
+      <ellipse cx="-3" cy="2" rx="5"  ry="2"  fill="#d07030" opacity="0.5"/>
+      <!-- Brillo totuma -->
+      <ellipse cx="-6" cy="10" rx="5" ry="7"  fill="rgba(255,255,255,0.07)"/>
+    </g>
+
+    <!-- 7. FRUTA — LULO / NARANJA (izquierda mesa) -->
+    <g transform="translate(215,267)">
+      <circle cx="0"  cy="0" r="9"  fill="#e8801a"/>
+      <circle cx="-3" cy="-2" r="2.5" fill="rgba(255,255,255,0.15)"/>
+      <line x1="0" y1="-9" x2="0" y2="-13" stroke="#3a7010" stroke-width="1.5"/>
+      <ellipse cx="3" cy="-12" rx="5" ry="3" fill="#4a8018" transform="rotate(-20,3,-12)"/>
+    </g>
+    <g transform="translate(230,270)">
+      <circle cx="0"  cy="0" r="7.5" fill="#f0901a"/>
+      <circle cx="-2" cy="-2" r="2" fill="rgba(255,255,255,0.12)"/>
+    </g>
+    <g transform="translate(222,278)">
+      <circle cx="0"  cy="0" r="7" fill="#d87010"/>
+    </g>
+
+    <!-- 8. CUCHARA DE PALO sobre la mesa -->
+    <g transform="translate(422,268) rotate(-18)">
+      <ellipse cx="0" cy="0" rx="8" ry="5" fill="#e8d8b8"/>
+      <rect x="-2" y="4" width="4" height="22" rx="2" fill="#c8a870"/>
+      <rect x="-1" y="4" width="2" height="22" rx="1" fill="rgba(255,255,255,0.15)"/>
+    </g>
+
+    <!-- ══ FUEGO / FOGÓN BAJO LA OLLA ══ -->
+    <g transform="translate(352,296)" filter="url(#glowFuego)">
+      <!-- Piedras del fogón -->
+      <ellipse cx="-22" cy="8" rx="10" ry="5" fill="#555" transform="rotate(-15,-22,8)"/>
+      <ellipse cx="22"  cy="8" rx="10" ry="5" fill="#4a4a4a" transform="rotate(15,22,8)"/>
+      <ellipse cx="0"   cy="12" rx="12" ry="5" fill="#505050"/>
+      <!-- Brasas -->
+      <ellipse cx="0" cy="8" rx="18" ry="6" fill="url(#brasa)" opacity="0.9"/>
+      <ellipse cx="-4" cy="7" rx="6"  ry="3" fill="#ff8800" opacity="0.7"/>
+      <ellipse cx="4"  cy="8" rx="5"  ry="2.5" fill="#ff6600" opacity="0.6"/>
+      <!-- Llama izquierda -->
+      <path d="M-8,6 C-12,-2 -10,-12 -5,-18 C-3,-10 -1,-14 -3,-20 C1,-12 5,-8 2,-2 C0,4 -4,6 -8,6 Z" fill="#ff9900" opacity="0.9"/>
+      <path d="M-6,4 C-9,-2 -7,-8 -3,-12 C-1,-6 0,-8 -2,-13 C2,-7 3,-4 1,2 Z" fill="#ffcc00" opacity="0.75"/>
+      <!-- Llama central -->
+      <path d="M0,4 C-5,-6 -4,-16 0,-22 C2,-14 4,-18 2,-24 C6,-16 8,-10 5,-4 C3,2 2,4 0,4 Z" fill="#ff8800" opacity="0.95"/>
+      <path d="M0,2 C-3,-5 -2,-12 0,-16 C2,-12 3,-14 1,-18 C4,-12 5,-8 3,-3 Z" fill="#ffdd00" opacity="0.8"/>
+      <!-- Llama derecha -->
+      <path d="M8,6 C12,-2 10,-10 6,-16 C4,-9 2,-13 4,-18 C-1,-11 -3,-7 -1,-2 C1,4 5,6 8,6 Z" fill="#ff7700" opacity="0.85"/>
+      <!-- Leña -->
+      <rect x="-24" y="6"  width="18" height="5" rx="2" fill="#5a3010" transform="rotate(-8,-15,8)"/>
+      <rect x="8"   y="6"  width="18" height="5" rx="2" fill="#4a2808" transform="rotate(10,17,8)"/>
+    </g>
+
+    <!-- ══ PERSONAS ALREDEDOR DE LA MESA ══ -->
+
+    <!-- ── PERSONA 1: Mujer de pie izquierda extrema, ropa tradicional ── -->
+    <g transform="translate(108,185)" filter="url(#sombraPersona)">
+      <!-- Sombra pies -->
+      <ellipse cx="20" cy="188" rx="22" ry="7" fill="rgba(0,0,0,0.2)"/>
+      <!-- Falda larga tradicional (blusa + falda) -->
+      <!-- Falda (tela larga, acampanada) -->
+      <path d="M4,105 Q-5,145 -12,185 L52,185 Q45,145 36,105 Z" fill="#7a3090"/>
+      <path d="M6,108 Q0,145 -8,183 L20,183 Q20,148 18,108 Z" fill="#8a3898" opacity="0.5"/>
+      <!-- Blusa -->
+      <rect x="6" y="72" width="28" height="36" rx="4" fill="#e84030"/>
+      <!-- Bordado blusa -->
+      <path d="M8,80 Q20,76 32,80" stroke="#f0d040" stroke-width="1.5" fill="none"/>
+      <path d="M8,86 Q20,82 32,86" stroke="#f0d040" stroke-width="1.2" fill="none"/>
+      <!-- Cuerpo / torso -->
+      <rect x="9" y="72" width="22" height="36" rx="3" fill="#c87848"/>
+      <rect x="9" y="72" width="22" height="36" rx="3" fill="#e84030" opacity="0.9"/>
+      <!-- Cuello -->
+      <rect x="15" y="60" width="10" height="14" rx="4" fill="url(#pielA)"/>
+      <!-- Cabeza -->
+      <ellipse cx="20" cy="52" rx="17" ry="19" fill="url(#pielA)"/>
+      <!-- Cabello negro trenza -->
+      <path d="M5,48 Q3,58 6,72 Q10,76 14,72 Q12,60 8,50 Z" fill="#1a0a00"/>
+      <path d="M35,48 Q37,58 34,72 Q30,76 26,72 Q28,60 32,50 Z" fill="#1a0a00"/>
+      <path d="M5,38 Q7,28 20,26 Q33,28 35,38 Q33,30 20,28 Q7,30 5,38 Z" fill="#1a0a00"/>
+      <!-- Trenza atrás -->
+      <path d="M14,72 Q12,90 14,110" stroke="#1a0a00" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M14,72 Q16,90 14,110" stroke="#2a1000" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Sombrero voluminoso / pañoleta -->
+      <ellipse cx="20" cy="36" rx="20" ry="6" fill="#d44020"/>
+      <rect x="6" y="30" width="28" height="8" rx="4" fill="#e05028"/>
+      <!-- Ojos -->
+      <ellipse cx="14" cy="50" rx="3" ry="3.5" fill="white"/>
+      <ellipse cx="26" cy="50" rx="3" ry="3.5" fill="white"/>
+      <circle cx="14" cy="51" r="2" fill="#1a0a00"/>
+      <circle cx="26" cy="51" r="2" fill="#1a0a00"/>
+      <circle cx="14.8" cy="50.2" r="0.7" fill="white"/>
+      <circle cx="26.8" cy="50.2" r="0.7" fill="white"/>
+      <!-- Nariz -->
+      <path d="M18,55 Q20,58 22,55" stroke="#8a5030" stroke-width="1.2" fill="none"/>
+      <!-- Boca (sonriendo) -->
+      <path d="M14,60 Q20,65 26,60" stroke="#8a4020" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Brazo derecho extendido hacia mesa -->
+      <path d="M31,85 Q50,95 68,90" stroke="#c87848" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M31,85 Q50,95 68,90" stroke="#e84030" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Mano derecha -->
+      <ellipse cx="70" cy="90" rx="7" ry="5" fill="#c87848"/>
+      <line x1="68" y1="86" x2="72" y2="84" stroke="#b06838" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="70" y1="85" x2="75" y2="84" stroke="#b06838" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="72" y1="86" x2="77" y2="86" stroke="#b06838" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Brazo izquierdo -->
+      <path d="M9,85 Q0,100 2,118" stroke="#c87848" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M9,85 Q0,100 2,118" stroke="#e84030" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Mano izquierda (lleva algo) -->
+      <ellipse cx="3" cy="120" rx="6" ry="4.5" fill="#c87848"/>
+      <!-- Zapatos -->
+      <ellipse cx="6"  cy="186" rx="10" ry="4" fill="#3a1808"/>
+      <ellipse cx="28" cy="186" rx="10" ry="4" fill="#3a1808"/>
+    </g>
+
+    <!-- ── PERSONA 2: Hombre sentado izquierda, ruana ── -->
+    <g transform="translate(185,208)" filter="url(#sombraPersona)">
+      <ellipse cx="30" cy="172" rx="24" ry="7" fill="rgba(0,0,0,0.18)"/>
+      <!-- Piernas (sentado en banquito) -->
+      <rect x="12" y="120" width="14" height="50" rx="5" fill="#3a3a5a"/>
+      <rect x="34" y="120" width="14" height="50" rx="5" fill="#3a3a5a"/>
+      <!-- Banquito pequeño -->
+      <rect x="6" y="162" width="48" height="8" rx="3" fill="#6a3810"/>
+      <rect x="10" y="170" width="6" height="12" rx="2" fill="#5a2808"/>
+      <rect x="44" y="170" width="6" height="12" rx="2" fill="#5a2808"/>
+      <!-- Zapatos -->
+      <ellipse cx="16" cy="172" rx="11" ry="4.5" fill="#2a1808"/>
+      <ellipse cx="42" cy="172" rx="11" ry="4.5" fill="#2a1808"/>
+      <!-- Ruana / poncho -->
+      <path d="M2,70 Q-8,100 -4,122 L60,122 Q64,100 58,70 Q44,78 30,76 Q16,78 2,70 Z" fill="#8a6830"/>
+      <path d="M8,72 Q2,98 4,120 L30,120 L30,76 Q20,78 8,72 Z" fill="#7a5820" opacity="0.6"/>
+      <!-- Camisa debajo ruana -->
+      <rect x="16" y="76" width="28" height="44" rx="3" fill="#4a6a9a"/>
+      <!-- Cuello -->
+      <rect x="22" y="62" width="16" height="16" rx="5" fill="url(#pielB)"/>
+      <!-- Cabeza -->
+      <ellipse cx="30" cy="52" rx="19" ry="21" fill="url(#pielB)"/>
+      <!-- Cabello corto -->
+      <path d="M11,46 Q13,28 30,26 Q47,28 49,46 Q47,36 30,34 Q13,36 11,46 Z" fill="#1a0800"/>
+      <!-- Sombrero vueltiao estilo -->
+      <ellipse cx="30" cy="34" rx="22" ry="5" fill="#e8d090"/>
+      <rect x="12" y="28" width="36" height="8" rx="5" fill="#c8a840"/>
+      <line x1="14" y1="30" x2="14" y2="36" stroke="#a88030" stroke-width="1"/>
+      <line x1="18" y1="29" x2="18" y2="36" stroke="#a88030" stroke-width="0.8"/>
+      <line x1="22" y1="29" x2="22" y2="36" stroke="#a88030" stroke-width="1"/>
+      <line x1="26" y1="28" x2="26" y2="36" stroke="#a88030" stroke-width="0.8"/>
+      <line x1="30" y1="28" x2="30" y2="36" stroke="#a88030" stroke-width="1"/>
+      <line x1="34" y1="28" x2="34" y2="36" stroke="#a88030" stroke-width="0.8"/>
+      <line x1="38" y1="29" x2="38" y2="36" stroke="#a88030" stroke-width="1"/>
+      <line x1="42" y1="29" x2="42" y2="36" stroke="#a88030" stroke-width="0.8"/>
+      <line x1="46" y1="30" x2="46" y2="36" stroke="#a88030" stroke-width="1"/>
+      <!-- Ojos -->
+      <ellipse cx="23" cy="51" rx="3.5" ry="3.5" fill="white"/>
+      <ellipse cx="37" cy="51" rx="3.5" ry="3.5" fill="white"/>
+      <circle cx="23" cy="52" r="2.2" fill="#1a0800"/>
+      <circle cx="37" cy="52" r="2.2" fill="#1a0800"/>
+      <circle cx="23.8" cy="51.2" r="0.7" fill="white"/>
+      <circle cx="37.8" cy="51.2" r="0.7" fill="white"/>
+      <!-- Nariz / boca -->
+      <path d="M27,57 Q30,60 33,57" stroke="#8a5030" stroke-width="1.2" fill="none"/>
+      <path d="M23,63 Q30,68 37,63" stroke="#7a3818" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Brazo izquierdo hacia la mesa, sostiene cuchara -->
+      <path d="M2,82 Q-4,95 10,105 Q22,110 40,108" stroke="#8a6830" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M2,82 Q-4,95 10,105 Q22,110 40,108" stroke="#7a5820" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Mano con cuchara -->
+      <ellipse cx="42" cy="108" rx="7" ry="5" fill="url(#pielB)"/>
+      <!-- Cuchara pequeña en mano -->
+      <ellipse cx="38" cy="105" rx="4" ry="2.5" fill="#e8d8b8"/>
+      <line x1="42" y1="106" x2="52" y2="98" stroke="#c8a870" stroke-width="1.5"/>
+      <!-- Brazo derecho -->
+      <path d="M58,82 Q65,95 60,110" stroke="#8a6830" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="112" rx="7" ry="5" fill="url(#pielB)"/>
+    </g>
+
+    <!-- ── PERSONA 3: Mujer sentada centro-izquierda, sirviendo ── -->
+    <g transform="translate(290,210)" filter="url(#sombraPersona)">
+      <ellipse cx="28" cy="170" rx="22" ry="6" fill="rgba(0,0,0,0.16)"/>
+      <!-- Piernas / falda sentada -->
+      <path d="M6,120 Q-2,148 2,168 L54,168 Q58,148 50,120 Z" fill="#206090"/>
+      <!-- Zapatos -->
+      <ellipse cx="10" cy="169" rx="9" ry="4" fill="#1a1a3a"/>
+      <ellipse cx="46" cy="169" rx="9" ry="4" fill="#1a1a3a"/>
+      <!-- Blusa bordada -->
+      <rect x="10" y="72" width="36" height="50" rx="5" fill="#d04018"/>
+      <path d="M12,82 Q28,78 44,82" stroke="#f8e040" stroke-width="1.5" fill="none"/>
+      <path d="M12,90 Q28,86 44,90" stroke="#f8e040" stroke-width="1.2" fill="none"/>
+      <path d="M12,98 Q28,94 44,98" stroke="#f8e040" stroke-width="1" fill="none"/>
+      <!-- Cuello -->
+      <rect x="21" y="60" width="14" height="14" rx="5" fill="url(#pielC)"/>
+      <!-- Cabeza -->
+      <ellipse cx="28" cy="48" rx="18" ry="20" fill="url(#pielC)"/>
+      <!-- Cabello trenzado con flor -->
+      <path d="M10,44 Q8,32 28,28 Q48,32 46,44 Q44,34 28,32 Q12,34 10,44 Z" fill="#140800"/>
+      <!-- Trenza lateral -->
+      <path d="M10,50 Q4,62 6,80" stroke="#140800" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Flor en cabello -->
+      <circle cx="46" cy="38" r="6" fill="#e84080"/>
+      <circle cx="46" cy="38" r="3" fill="#f8e040"/>
+      <circle cx="41" cy="35" r="4" fill="#f04060" opacity="0.8"/>
+      <!-- Ojos / cara -->
+      <ellipse cx="21" cy="46" rx="3.5" ry="3.5" fill="white"/>
+      <ellipse cx="35" cy="46" rx="3.5" ry="3.5" fill="white"/>
+      <circle cx="21" cy="47" r="2.2" fill="#1a0800"/>
+      <circle cx="35" cy="47" r="2.2" fill="#1a0800"/>
+      <circle cx="21.8" cy="46.2" r="0.7" fill="white"/>
+      <circle cx="35.8" cy="46.2" r="0.7" fill="white"/>
+      <path d="M24,52 Q28,55 32,52" stroke="#8a4030" stroke-width="1.2" fill="none"/>
+      <path d="M20,58 Q28,64 36,58" stroke="#8a3020" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Brazo extendido sirviendo (cuchara grande hacia olla) -->
+      <path d="M44,86 Q58,80 70,75" stroke="#d04018" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="74" rx="7" ry="5" fill="url(#pielC)"/>
+      <!-- Cucharón -->
+      <ellipse cx="78" cy="70" rx="6" ry="4" fill="#7a4010"/>
+      <line x1="84" y1="68" x2="96" y2="60" stroke="#8a5018" stroke-width="2.5"/>
+      <!-- Brazo izquierdo sobre mesa -->
+      <path d="M12,86 Q4,100 6,116" stroke="#d04018" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="6" cy="118" rx="7" ry="5" fill="url(#pielC)"/>
+    </g>
+
+    <!-- ── PERSONA 4: Hombre de pie lado derecho, ruana oscura ── -->
+    <g transform="translate(568,188)" filter="url(#sombraPersona)">
+      <ellipse cx="28" cy="184" rx="22" ry="7" fill="rgba(0,0,0,0.18)"/>
+      <!-- Pantalón -->
+      <rect x="14" y="120" width="14" height="62" rx="5" fill="#2a2a4a"/>
+      <rect x="32" y="120" width="14" height="62" rx="5" fill="#2a2a4a"/>
+      <!-- Zapatos -->
+      <ellipse cx="19" cy="184" rx="11" ry="4.5" fill="#1a0a08"/>
+      <ellipse cx="39" cy="184" rx="11" ry="4.5" fill="#1a0a08"/>
+      <!-- Ruana/poncho cuadros -->
+      <path d="M0,72 Q-6,108 -2,122 L58,122 Q62,108 60,72 Q46,82 28,80 Q10,82 0,72 Z" fill="#4a4a2a"/>
+      <path d="M0,72 Q-6,108 -2,122 L58,122 Q62,108 60,72 Q46,82 28,80 Q10,82 0,72 Z" fill="none" stroke="rgba(200,180,80,0.2)" stroke-width="4"/>
+      <!-- Líneas cuadros ruana -->
+      <line x1="14" y1="72" x2="8"  y2="122" stroke="rgba(180,160,60,0.3)" stroke-width="2"/>
+      <line x1="28" y1="72" x2="28" y2="122" stroke="rgba(180,160,60,0.3)" stroke-width="2"/>
+      <line x1="42" y1="72" x2="48" y2="122" stroke="rgba(180,160,60,0.3)" stroke-width="2"/>
+      <line x1="2"  y1="90" x2="58" y2="90"  stroke="rgba(180,160,60,0.25)" stroke-width="2"/>
+      <line x1="0"  y1="106" x2="58" y2="106" stroke="rgba(180,160,60,0.25)" stroke-width="2"/>
+      <!-- Camisa -->
+      <rect x="16" y="78" width="24" height="44" rx="3" fill="#6a8a5a"/>
+      <!-- Cuello -->
+      <rect x="21" y="60" width="14" height="14" rx="5" fill="url(#pielB)"/>
+      <!-- Cabeza -->
+      <ellipse cx="28" cy="48" rx="18" ry="20" fill="url(#pielB)"/>
+      <!-- Cabello corto con canas -->
+      <path d="M10,42 Q12,26 28,24 Q44,26 46,42 Q44,32 28,30 Q12,32 10,42 Z" fill="#1a0800"/>
+      <ellipse cx="20" cy="28" rx="4" ry="3" fill="#888" opacity="0.5"/>
+      <ellipse cx="36" cy="28" rx="4" ry="3" fill="#888" opacity="0.4"/>
+      <!-- Ojos -->
+      <ellipse cx="21" cy="46" rx="3.5" ry="3.5" fill="white"/>
+      <ellipse cx="35" cy="46" rx="3.5" ry="3.5" fill="white"/>
+      <circle cx="21" cy="47" r="2.2" fill="#1a0800"/>
+      <circle cx="35" cy="47" r="2.2" fill="#1a0800"/>
+      <circle cx="21.8" cy="46.2" r="0.7" fill="white"/>
+      <circle cx="35.8" cy="46.2" r="0.7" fill="white"/>
+      <path d="M24,52 Q28,55 32,52" stroke="#7a4030" stroke-width="1.2" fill="none"/>
+      <!-- Bigote -->
+      <path d="M22,58 Q28,56 34,58" stroke="#1a0800" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Boca sonriente debajo bigote -->
+      <path d="M22,62 Q28,67 34,62" stroke="#7a3010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Brazo izquierdo extendido hacia mesa -->
+      <path d="M0,82 Q-10,90 -18,98" stroke="#4a4a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-20" cy="99" rx="7" ry="5" fill="url(#pielB)"/>
+      <!-- Brazo derecho -->
+      <path d="M56,82 Q64,96 62,112" stroke="#4a4a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="62" cy="114" rx="7" ry="5" fill="url(#pielB)"/>
+    </g>
+
+    <!-- ── PERSONA 5: Niño/a al lado derecho, mirando la olla ── -->
+    <g transform="translate(668,228)" filter="url(#sombraPersona)">
+      <ellipse cx="20" cy="154" rx="16" ry="5" fill="rgba(0,0,0,0.15)"/>
+      <!-- Pantalón corto -->
+      <rect x="10" y="100" width="10" height="38" rx="4" fill="#4a7a30"/>
+      <rect x="24" y="100" width="10" height="38" rx="4" fill="#4a7a30"/>
+      <ellipse cx="20" cy="140" rx="8" ry="4" fill="#1a1a1a"/>
+      <ellipse cx="32" cy="140" rx="8" ry="4" fill="#1a1a1a"/>
+      <!-- Camisa colorida -->
+      <rect x="8" y="60" width="24" height="42" rx="4" fill="#e84840"/>
+      <path d="M10,72 Q20,68 30,72" stroke="#f8f040" stroke-width="1.2" fill="none"/>
+      <!-- Cuello pequeño -->
+      <rect x="15" y="50" width="10" height="12" rx="4" fill="url(#pielA)"/>
+      <!-- Cabeza (más redondeada, niño) -->
+      <ellipse cx="20" cy="38" rx="16" ry="18" fill="url(#pielA)"/>
+      <!-- Cabello -->
+      <path d="M4,34 Q6,18 20,16 Q34,18 36,34 Q34,24 20,22 Q6,24 4,34 Z" fill="#0a0400"/>
+      <!-- Moño / trenzas laterales (niña) -->
+      <circle cx="4"  cy="28" r="4" fill="#e84040"/>
+      <circle cx="36" cy="28" r="4" fill="#e84040"/>
+      <!-- Ojos grandes -->
+      <ellipse cx="14" cy="37" rx="4" ry="4" fill="white"/>
+      <ellipse cx="26" cy="37" rx="4" ry="4" fill="white"/>
+      <circle cx="14" cy="38" r="2.5" fill="#1a0800"/>
+      <circle cx="26" cy="38" r="2.5" fill="#1a0800"/>
+      <circle cx="14.8" cy="37.2" r="0.8" fill="white"/>
+      <circle cx="26.8" cy="37.2" r="0.8" fill="white"/>
+      <!-- Nariz pequeña -->
+      <circle cx="20" cy="43" r="1.5" fill="#c08060" opacity="0.7"/>
+      <!-- Boca abierta (asombro) -->
+      <path d="M14,48 Q20,54 26,48" stroke="#8a4030" stroke-width="1.5" fill="#c06040" stroke-linecap="round"/>
+      <!-- Brazos -->
+      <path d="M8,68 Q0,80 -4,92" stroke="#e84840" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-5" cy="94" rx="5.5" ry="4" fill="url(#pielA)"/>
+      <path d="M32,68 Q38,80 36,90" stroke="#e84840" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="36" cy="92" rx="5.5" ry="4" fill="url(#pielA)"/>
+    </g>
+
+    <!-- ── PERSONA 6: Anciana de pie extremo derecho ── -->
+    <g transform="translate(748,195)" filter="url(#sombraPersona)">
+      <ellipse cx="22" cy="180" rx="20" ry="6" fill="rgba(0,0,0,0.15)"/>
+      <!-- Falda larga oscura -->
+      <path d="M6,108 Q-2,142 -4,178 L48,178 Q46,142 38,108 Z" fill="#4a3a2a"/>
+      <!-- Chal/rebozo -->
+      <path d="M2,72 Q-8,98 -6,120 L48,120 Q50,98 42,72 Q32,80 22,78 Q12,80 2,72 Z" fill="#8a6a3a"/>
+      <!-- Blusa blanca -->
+      <rect x="10" y="76" width="24" height="42" rx="4" fill="#f0e8d8"/>
+      <!-- Cuello -->
+      <rect x="16" y="62" width="12" height="16" rx="5" fill="#c09060"/>
+      <!-- Cabeza -->
+      <ellipse cx="22" cy="50" rx="17" ry="19" fill="#c09060"/>
+      <!-- Cabello blanco recogido -->
+      <path d="M6,44 Q8,28 22,26 Q36,28 38,44 Q36,34 22,32 Q8,34 6,44 Z" fill="#e8e0d0"/>
+      <ellipse cx="22" cy="30" rx="10" ry="6" fill="#d8d0c0"/>
+      <!-- Pañoleta en cabeza -->
+      <ellipse cx="22" cy="34" rx="18" ry="5" fill="#8a6a3a"/>
+      <rect x="8" y="28" width="28" height="8" rx="4" fill="#9a7a4a"/>
+      <!-- Ojos (más pequeños, arrugados) -->
+      <ellipse cx="16" cy="49" rx="3" ry="2.8" fill="white"/>
+      <ellipse cx="28" cy="49" rx="3" ry="2.8" fill="white"/>
+      <circle cx="16" cy="50" r="1.8" fill="#2a1000"/>
+      <circle cx="28" cy="50" r="1.8" fill="#2a1000"/>
+      <!-- Arrugas -->
+      <path d="M12,46 Q16,44 20,46" stroke="#a07040" stroke-width="0.7" fill="none"/>
+      <path d="M24,46 Q28,44 32,46" stroke="#a07040" stroke-width="0.7" fill="none"/>
+      <path d="M14,54 Q18,52 16,56" stroke="#a07040" stroke-width="0.6" fill="none"/>
+      <!-- Nariz / boca -->
+      <path d="M19,56 Q22,59 25,56" stroke="#8a5030" stroke-width="1.1" fill="none"/>
+      <path d="M15,62 Q22,67 29,62" stroke="#7a3818" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- Brazo izquierdo extendido hacia la mesa -->
+      <path d="M2,80 Q-10,90 -22,92" stroke="#8a6a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-24" cy="92" rx="6" ry="4.5" fill="#c09060"/>
+      <!-- Brazo derecho con bastón -->
+      <path d="M42,80 Q50,100 48,130" stroke="#8a6a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="48" cy="132" rx="6" ry="4.5" fill="#c09060"/>
+      <!-- Bastón -->
+      <line x1="48" y1="134" x2="46" y2="180" stroke="#5a3010" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="46" cy="180" rx="5" ry="2.5" fill="#4a2808"/>
+      <!-- Zapatos -->
+      <ellipse cx="4"  cy="178" rx="9" ry="4"  fill="#2a1808"/>
+      <ellipse cx="28" cy="178" rx="9" ry="4"  fill="#2a1808"/>
+    </g>
+
+    <!-- ══ DETALLES AMBIENTALES ══ -->
+    <!-- Plantas decorativas izquierda -->
+    <path d="M55,390 Q52,372 60,360 Q64,372 66,390"  fill="#3a7028"/>
+    <path d="M48,392 Q55,376 62,368 Q62,380 60,392"  fill="#4a8a38"/>
+    <path d="M68,394 Q72,378 76,370 Q75,382 73,394"  fill="#2e6020"/>
+    <!-- Plantas decorativas derecha -->
+    <path d="M828,390 Q826,372 834,360 Q838,372 840,390" fill="#3a7028"/>
+    <path d="M844,394 Q850,377 855,370 Q854,382 852,394" fill="#4a8a38"/>
+    <path d="M818,392 Q822,376 828,368 Q826,380 824,392" fill="#2e6020"/>
+
+    <!-- Letrero decorativo -->
+    <rect x="372" y="246" width="152" height="16" rx="5" fill="#4a2808" opacity="0.75"/>
+    <text x="448" y="258" text-anchor="middle" fill="rgba(255,220,110,0.85)" font-family="Georgia,serif" font-size="8" font-style="italic" font-weight="600">Comunidad · Tradición · Sabor</text>
+  </svg>
+
+  <!-- Texto Hero -->
+  <div class="hero-text-wrap" style="margin-bottom:200px;margin-top:auto;padding-top:80px;">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Resguardo Indígena · Rioblanco Sotará
+    </div>
+    <h1 class="hero-h1">
+      Sabores de la <em>Tierra</em>
+      <span class="accent-line">donde la memoria vive en cada plato</span>
+    </h1>
+    <p class="hero-desc">
+      En el corazón del Macizo Colombiano, la comunidad Yanacona preserva
+      sus raíces a través de una gastronomía viva: recetas que viajan de
+      mano en mano, de fogón en fogón, de generación en generación.
+    </p>
+    
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     BANNER CITA CULTURAL
+════════════════════════════════════════════════════ -->
+<div class="cultura-banner">
+  <div class="cultura-inner">
+    <p class="cultura-quote">
+      "La comida no solo nutre el cuerpo —<br>
+      <em>nutre la memoria, el territorio y el alma</em><br>
+      de un pueblo que nunca olvida sus raíces."
+    </p>
+    <p class="cultura-author">— Sabiduría Yanacona, Resguardo Indigena De Rioblanco</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     17 PLATOS TÍPICOS — DISEÑO FUTURISTA
+════════════════════════════════════════════════════ -->
+<section id="platos-tipicos">
+  <div class="pt-inner">
+
+    <div class="pt-header">
+      <div class="pt-eyebrow">Gastronomía Ancestral</div>
+      <h2 class="pt-title">Platos típicos del <em>Resguardo Rioblanco Sotará</em></h2>
+      <div class="pt-line"></div>
+    </div>
+
+    <div class="pt-grid">
+
+      <!-- 01 -->
+      <div class="pt-card" onclick="ptOpen(0)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#3a1a06,#7a3010);">
+          <div class="pt-img-bg">🍖</div>
+          <img src="img/cuy.jpg" alt="Pringapata con cuy" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">01</span>
+        </div>
+        <div class="pt-body">
+          <h3>Pringapata con cuy</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">10 tazas de agua · 1 libra de maíz tostado y molido · 1 cuy grande · 1½ libras de papa parda · ½ libra de papa chaucha · 1 arracacha pequeña · Cebolla y ajos</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Se tuesta el maíz en el tiesto hasta que quede dorado, se deja enfriar y se muele. Colocar al fuego la olla con agua, sal, cebolla y ajo. Se mata y retira la sangre al cuy, se pela con agua hervida, se chamusca, lava y retiran las vísceras. Se porciona y agrega a la olla junto con la arracacha y papa parda picada; hervir 20 min. Adicionar el cuy, papa chaucha y la harina de maíz tostado.</p>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="pt-card" onclick="ptOpen(1)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#3a2a06,#8a6010);">
+          <div class="pt-img-bg">🌽</div>
+          <img src="img/GASTRONOMIA/mazamorra mestiza.png" alt="Mazamorra mestiza" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">02</span>
+        </div>
+        <div class="pt-body">
+          <h3>Mazamorra mestiza</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 taza de maíz · 1 taza de trigo · 2 litros de leche · ¼ de panela · 2 cdas de lejía o ¼ cdita de bicarbonato · Arrayán, naranjo, menta o cedrón · 1 pizca de sal</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Lavar y moler maíz y trigo en la piedra hasta tamaño grueso; desalmidonar y retirar el afrecho. Poner al fuego con agua, sal, panela y aromáticas. Al hervir agregar el arroz de maíz con la lejía; batir con cuchara de palo hasta ablandar. Agregar el arroz de trigo. Cuando todo esté blando añadir el almidón de ambos granos, agitando constantemente. Hervir media hora más. Servir con leche.</p>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="pt-card" onclick="ptOpen(2)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#0a2a0a,#1a5a1a);">
+          <div class="pt-img-bg">🌾</div>
+          <img src="img/GASTRONOMIA/arepas-de-quinua.png" alt="Arepas de quinua" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">03</span>
+        </div>
+        <div class="pt-body">
+          <h3>Arepas de quinua</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 kg de quinua · 1 libra de harina de trigo · ¼ libra de mantequilla · 1 libra de queso · 4 cdas de azúcar · 3 huevos · Un vaso de leche · Aceite · Sal al gusto</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Lavar la quinua; cocinar 10 min en agua hirviendo. Escurrir, enfriar y moler. Agregar a la masa huevos, mantequilla, sal, azúcar y queso, amasando constantemente. Incorporar poco a poco la harina de trigo hasta masa suave (agregar leche si queda dura). Reposar 5 min, armar arepas redondas y delgadas. Freír en aceite caliente hasta dorar. Servir con colada, agua de panela o leche.</p>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="pt-card" onclick="ptOpen(3)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1806,#6a3810);">
+          <div class="pt-img-bg">🍬</div>
+          <img src="img/GASTRONOMIA/dulce-de-higuillo_1.png" alt="Dulce de higuillo" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">04</span>
+        </div>
+        <div class="pt-body">
+          <h3>Dulce de higuillo</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">6 higuillos · ½ panela · Canela y clavos</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Pelar los higuos, retirar la semilla y colocar en agua cambiándola continuamente durante tres días para eliminar impurezas. Escurrir y retirar manchas negras. Cortar en tiras o cuadritos. Si no se remojan 3 días, cocinar 20-25 min para retirar la sustancia lechosa. Cambiar el agua, llevar al fuego; cuando estén blandos agregar panela, canela y clavos. Hervir hasta concentrar el dulce. Dejar enfriar y servir solo o con queso.</p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="pt-card" onclick="ptOpen(4)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1a04,#7a4808);">
+          <div class="pt-img-bg">🍮</div>
+          <img src="img/gastronomia/natilla de quinua.png" alt="Natilla de quinua" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">05</span>
+        </div>
+        <div class="pt-body">
+          <h3>Natilla de quinua</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">3 litros de leche · 1 libra de azúcar o panela · 100 g de almidón (un pocillo) · Pasas, coco, canela, nueces, clavos</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Colocar la leche al fuego en olla ancha. Cuando esté tibia disolver poco a poco el azúcar. Aparte diluir el almidón en leche y agregar a la olla; añadir clavos y canela. Agitar continuamente en el fogón. La natilla está lista cuando al colocar unas gotas en un plato frío se desprende sin dejar residuo. Retirar sin dejar de agitar; servir caliente. Decorar con pasas y coco.</p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="pt-card" onclick="ptOpen(5)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a0808,#7a1a10);">
+          <div class="pt-img-bg">🌽</div>
+          <img src="img/GASTRONOMIA/burro.png" alt="Burro de maíz" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">06</span>
+        </div>
+        <div class="pt-body">
+          <h3>Burro de maíz</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 libra de maíz · 2 litros de suero · ¼ de panela · Hierbas aromáticas: limoncillo, hoja de naranjo, congonilla</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Tostar el maíz y molerlo hasta obtener harina. Poner a hervir el suero con la panela y las hierbas. Diluir la harina en suero frío. Al ebullir el suero agregar la harina diluida. Revolver constantemente y dejar hervir 15 minutos, cuidando que no quede muy espeso.</p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="pt-card" onclick="ptOpen(6)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1e04,#8a5808);">
+          <div class="pt-img-bg">🍲</div>
+          <img src="img/GASTRONOMIA/colada de choclo quiquesito.png" alt="Colada de choclo quiquesito" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">07</span>
+        </div>
+        <div class="pt-body">
+          <h3>Colada de choclo quiquesito</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">Choclo quiquesito · 3 hojas de coles · ½ taza fríjol verde · 1 taza haba verde · ½ taza arveja · ½ taza ullucos · Pangador o hueso (o 1 libra carne ahumada) · Cebolla · Sal y ajos · 1 arracacha · Cilantro · ½ taza papa parda · ½ taza papa criolla o chaucha · 1 zanahoria · Tomillo y orégano</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Poner la olla al fuego con sal, cebolla y el pangador o carne. Al hervir agregar coles, fríjol, habas, arvejas, ullucos, arracacha y papa parda. Cuando estén blandos agregar la papa chaucha. Mientras tanto desgranar el choclo, moler y cernir. Al final agregar el almidón de choclo molido cernido; hervir 10 min y bajar. Decorar con cilantro.</p>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="pt-card" onclick="ptOpen(7)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#251408,#6a3a18);">
+          <div class="pt-img-bg">🫘</div>
+          <img src="img/GASTRONOMIA/tamales-con-frijol-cacha.png" alt="Tamales con fríjol cacha" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">08</span>
+        </div>
+        <div class="pt-body">
+          <h3>Tamales con fríjol cacha</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 kilo de mote · 2 libras de papa criolla o chaucha · ½ libra de fríjol · 2 tallos de cebolla · 2 dientes de ajo · Hojas de achira o plátano</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Cocinar los fríjoles, la papa, cebolla, ajo y sal. Dejar enfriar. Remojar el mote hasta obtener masa blanda. Colocar en cada hoja una cucharada de masa, extender bien y agregar una cucharada de guiso de fríjol. Armar los tamales y cocinar en un poco de agua durante media hora.</p>
+        </div>
+      </div>
+
+      <!-- 09 -->
+      <div class="pt-card" onclick="ptOpen(8)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#041820,#0a4050);">
+          <div class="pt-img-bg">🍚</div>
+          <img src="img/GASTRONOMIA/arroz-con-verduras_1.png" alt="Arroz con verduras" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">09</span>
+        </div>
+        <div class="pt-body">
+          <h3>Arroz con verduras</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 libra de arroz · ½ libra de habichuela · 1 zanahoria pequeña · ½ cebolleta · 1 tallo de cebolla larga · ½ libra de fríjol plancho o cacha · Aceite · Tomillo y orégano</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Hervir el fríjol previamente. Sofreír la habichuela, la zanahoria y las cebollas. Colocar el agua necesaria, agregar el arroz y el fríjol, dejar secar. Tapar con hojas de achira para mejor sabor.</p>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="pt-card" onclick="ptOpen(9)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a2004,#806008);">
+          <div class="pt-img-bg">🥚</div>
+          <img src="img/GASTRONOMIA/huevos rellenos.png" alt="Huevos rellenos" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">10</span>
+        </div>
+        <div class="pt-body">
+          <h3>Huevos rellenos</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">6 huevos · Un vasito de espinacas · 2 cebolletas · 1 rama de tomillo · ½ libra harina de trigo · 3 papas manzana · 2 tomates · Cebolla larga · 2 ajos · 1 taza de leche · Aceite y sal</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Cocinar papas, espinacas y los 6 huevos bien duros. Cortar huevos en mitades, extraer y triturar las yemas. Picar tomates, cebollas y tomillo; triturar ajos; agregar caldo de espinaca y guisar. Añadir papas, yemas y espinacas con sal; cocinar 10 min. Rellenar las claras y unir mitades. Pasar por mezcla de leche con harina y freír en aceite caliente hasta dorar. Servir con arroz y ensalada.</p>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="pt-card" onclick="ptOpen(10)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#0a1e04,#205010);">
+          <div class="pt-img-bg">🥬</div>
+          <img src="img/gastronomia/indios-de-repollo.png" alt="Indios de repollo" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">11</span>
+        </div>
+        <div class="pt-body">
+          <h3>Indios de repollo</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 repollo · 1½ libras de papa manzana · 1½ libras de papa parda · 1 libra de carne · 2 tallos de cebolla larga · 1 libra de tomate · ½ libra de cebolleta · 1 atado de apio · Sal, aceite, tomillo y orégano al gusto</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Hacer guiso sofriendo la cebolla y el tomate. Picar papas en cuadritos pequeños y cocinar; al ablandarse mezclar con parte del guiso. Cocinar la carne aparte. Perdigar las hojas de repollo 8-10 min. Moler o cortar la carne y mezclar con guiso. Colocar en cada hoja, enrollar y acomodar en paila. Verter el guiso restante encima, tapar y cocinar a fuego lento hasta concentrar. Servir calientes.</p>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="pt-card" onclick="ptOpen(11)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#201804,#604808);">
+          <div class="pt-img-bg">🌽</div>
+          <img src="img/pan_de_maiz.png" alt="Pan de maíz" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">12</span>
+        </div>
+        <div class="pt-body">
+          <h3>Pan de maíz</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">6 libras de maíz · Arracacha o yuca · Suero · Hojas de achira · 2 quesos medianos · 1 calabacita tierna pequeña · Sal al gusto</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Pelar el maíz y dejar en agua tres días para quitarle la lejía. Lavar bien y moler grueso. Agregar la calabaza cocida y escurrida, la arracacha, el queso y la sal. Revolver bien hasta masa blanda; dejar reposar hasta el otro día. Repasar bien fino, armar el pan en hojas de achira de a cuatro. Asar en horno de leña bien caliente.</p>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="pt-card" onclick="ptOpen(12)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#1a1206,#4a3010);">
+          <div class="pt-img-bg">🎃</div>
+          <img src="img/gastronomia/sopa de calabaza.png" alt="Sopa de calabaza" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">13</span>
+        </div>
+        <div class="pt-body">
+          <h3>Sopa de calabaza</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">½ taza quinua · ½ taza col · 1 libra papa parda · 1 taza choclo · ½ libra papa amarilla · 1 zanahoria · 2 tallos cebolla larga · Espinaca · ½ libra fríjol · Ajos · ½ libra habas · 1 calabaza tierna · 1 arracacha pequeña · 1 libra carne ahumada</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Poner agua al fuego con sal y cebolla. Pelar la calabaza, quitarle la tripa y picar en cuadritos. Al hervir adicionar fríjoles, coles y calabaza. Agregar las papas, zanahoria y arracacha lavadas, peladas y picadas. Añadir choclo, habas, quinua, espinaca y la carne ahumada. Cocinar hasta que todo esté blando.</p>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="pt-card" onclick="ptOpen(13)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#120806,#3a1a10);">
+          <div class="pt-img-bg">🫛</div>
+          <img src="img/GASTRONOMIA/arroz con ullucos.png" alt="Ollucos" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">14</span>
+        </div>
+        <div class="pt-body">
+          <h3>Ollucos</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">1 tomate grande · 1 libra de ullucos · Cilantro · 2 tallos cebolla larga · 1 cebolla cabezona · 2 dientes de ajo · ½ libra de papa manzana · 2-3 huevos</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Lavar ullucos y papas; poner a cocinar. Al estar blandos los ullucos, escurrir. Picar ullucos y papas en trocitos. Cocinar los huevos y picar en cuadritos. Escaldar el tomate, retirar la piel y picar. Pelar cebollas y ajo, picar y sofreír con el tomate. Adicionar los demás ingredientes, mezclar y servir.</p>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="pt-card" onclick="ptOpen(14)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1004,#7a2808);">
+          <div class="pt-img-bg">🍖</div>
+          <img src="img/gastronomia/mazamorra-de-calabaza.png" alt="Plato especial Yanacona" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">15</span>
+        </div>
+        <div class="pt-body">
+          <h3>Mazamorra De Calabaza</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">½ Calabaza (madura). ½ taza de Maíz native (arroz). ½ Panela. Plantes aromática (Congonilla, cedrón, conela y claves). 1 litro de leche. Una pizca de sal.</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Pelar la calabaza y picar en cuadritos pequeños. colocar a hervir en un recipiente con agua de acuerdo a la cantidad de calabaza hasta ablandar, agregar una pizca de sal de la cocina. Sacar la pepo o tripa y colocarla encima de los cuadritos con el propósito de que desprendan el dulce. Hacerlo por aproximadamente 30 minutos. Retirar la tripa y agregar el maíz molido, en un tamaño regular. Solamente el "arroz". Dejar cocinar hasta que este blando, luego revolver y poco a poco agregar la panela y los montes aromáticos. Retirar del fuego, dejar reposar y servir con leche.</p>
+        </div>
+      </div>
+
+       <div class="pt-card" onclick="ptOpen(15)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1004,#7a2808);">
+          <div class="pt-img-bg">🍖</div>
+          <img src="img/gastronomia/colada de quinua.png" alt="Plato especial Yanacona" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">16</span>
+        </div>
+        <div class="pt-body">
+          <h3>Colada de Quinua</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt">2 litros de leche. taza de quinua molida.	15 taza de quinua entera (grano). 1 panela. 15 litro de agua. Canela, claves, menta y orégano.
+</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Se lava muy bien la quinua entera y se pone a hervir por 20 minutos con el agua, se retira del fuego. se deja enfriar un poco y se licua con un poco de leche. Licuar por 2-3 minutos. El resto de la leche se coloca al fuego con la panela, la canela (3 astillas), los clavos (3), la menta (2 hojas) y el orégano (una ramita). Cuando la leche este hirviendo se agrega la quinua tanto la molida como la que se licuó (no cernir). revolviendo continuamente con el fin de que no se pegue, no se formen grumos y no se ahumé. Se deja cocinar por 30 minutos y al cabo de este tiempo se retira del fuego, se sirve caliente o fría. Se la puede acompañar con galletas, pan o solamente le agrega más canela.
+Nota: Si se desea se le puede agregar una pequeña cantidad de avena o pulpa de fruta licuada para obtener colada con otro sabor. La colada esta lista cuando ya no tiene sabor y no se siente la textura de la harina.</p>
+        </div>
+      </div>
+      <div class="pt-card" onclick="ptOpen(16)">
+        <div class="pt-img" style="background:linear-gradient(135deg,#2a1004,#7a2808);">
+          <div class="pt-img-bg">🍖</div>
+          <img src="img/gastronomia/cafe.png" alt="Plato especial Yanacona" onerror="this.remove()">
+          <div class="pt-overlay"><span class="pt-overlay-btn">Ver plato</span></div>
+          <span class="pt-num">17</span>
+        </div>
+        <div class="pt-body">
+          <h3>Bebida (cafe) de Granos Tradicionales</h3>
+          <div class="pt-section-lbl">Ingredientes</div>
+          <p class="pt-txt"> .Haba .Quinua .Trigo .Arveja .Maíz
+</p>
+          <div class="pt-section-lbl">Preparación</div>
+          <p class="pt-txt">Se pone al fuego el "tiesto" de barro para que se caliente y así tostar y separa los granos. Los granos se agregan al tiesto y se revuelven constantemente hasta que lleguen a un color cercano al negro, cuidando que no se quemen. Después de tostados los granos, se mezclan para molerlos, también pueden molerse por separado para después mezclar las harinas. El resultado de la moltura (tamaño) debe ser semejante al del café. Una vez obtenido la mezcla de harinas, se prepara la bebida. Se hace un aguapanela mezclando o disolviendo (hasta hervir) por cada litro de agua un trozo (1/8) de panela. Colocar en un colador la mezcla de harinas (1 cucharada por vaso de agua) y al hervir el aguapanela verter uniformemente remojando la mezcla. Servir caliente acompañado de queso y arepas.</p>
+        </div>
+      </div>
+
+     
+
+    </div><!-- /pt-grid -->
+  </div><!-- /pt-inner -->
+</section>
+
+    </div><!-- /pt-grid -->
+  </div><!-- /pt-inner -->
+</section>
+
+    </div><!-- /pt-grid -->
+  </div><!-- /pt-inner -->
+</section>
+
+<!-- LIGHTBOX -->
+<div id="pt-lightbox" onclick="if(event.target===this)ptClose()">
+  <div class="pt-lb-panel">
+    <div class="pt-lb-img" id="pt-lb-img">
+      <div class="pt-lb-img-bg" id="pt-lb-emoji"></div>
+    </div>
+    <div class="pt-lb-body">
+      <div class="pt-lb-num" id="pt-lb-num"></div>
+      <div class="pt-lb-name" id="pt-lb-name"></div>
+      <div class="pt-lb-slbl">Ingredientes</div>
+      <p class="pt-lb-itxt" id="pt-lb-ing"></p>
+      <div class="pt-lb-slbl">Preparación</div>
+      <p class="pt-lb-itxt" id="pt-lb-desc"></p>
+    </div>
+    <button class="pt-lb-close" onclick="ptClose()">✕</button>
+  </div>
+</div>
+
+<!-- FOOTER — ORIGINAL -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</span></p>
+      <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection#1e796b7f6c7a777f707b6d5e6c77717c727f707d71307d7173"><span class="__cf_email__" data-cfemail="690e1c081b0d0008070c1a291b00060b0508070a06470a0604">[email&#160;protected]</span></a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    <p>Proyecto de Grado · Universidad del Cauca</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  /* ══════════════════════════════════════
+     SCRIPTS ORIGINALES
+  ══════════════════════════════════════ */
+  AOS.init({duration:700,easing:'ease-out-cubic',once:true,offset:60});
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Mobile menu
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+
+  /* ══════════════════════════════════════
+     LIGHTBOX PLATOS TÍPICOS
+  ══════════════════════════════════════ */
+  const ptData = [
+    { n:"Pringapata con cuy", e:"🍖", bg:"linear-gradient(135deg,#3a1a06,#7a3010)",
+      img:"img/cuy.jpg",
+      ing:"10 tazas de agua · 1 libra de maíz tostado y molido · 1 cuy grande · 1½ libras de papa parda · ½ libra de papa chaucha · 1 arracacha pequeña · Cebolla y ajos",
+      prep:"Se tuesta el maíz en el tiesto hasta que quede dorado, se deja enfriar y se muele. Colocar al fuego la olla con agua, sal, cebolla y ajo. Se mata y retira la sangre al cuy, se pela con agua hervida, se chamusca, lava y retiran las vísceras. Se porciona y agrega a la olla. Se agrega la arracacha y la papa parda picada; hervir 20 minutos. Adicionar el cuy, la papa chaucha y la harina de maíz tostado." },
+    { n:"Mazamorra mestiza", e:"🌽", bg:"linear-gradient(135deg,#3a2a06,#8a6010)",
+      img:"img/GASTRONOMIA/mazamorra mestiza.png",
+      ing:"1 taza de maíz · 1 taza de trigo · 2 litros de leche · ¼ de panela · 2 cucharadas de lejía o ¼ cucharadita de bicarbonato · Arrayán, naranjo, hojas de menta o cedrón · 1 pizca de sal",
+      prep:"Lavar y moler el maíz y el trigo en la piedra hasta tamaño grueso; desalmidonar y retirar el afrecho. Poner la olla al fuego con agua, sal, panela y aromáticas. Al hervir agregar el arroz de maíz con la lejía; batir con cuchara de palo hasta ablandar. Agregar el arroz de trigo. Cuando todo esté blando añadir el almidón de ambos granos, agitando constantemente. Hervir media hora más. Retirar del fuego y servir con leche." },
+    { n:"Arepas de quinua", e:"🌾", bg:"linear-gradient(135deg,#0a2a0a,#1a5a1a)",
+      img:"img/GASTRONOMIA/arepas-de-quinua.png",
+      ing:"1 kg de quinua · 1 libra de harina de trigo · ¼ libra de mantequilla · 1 libra de queso · 4 cucharadas de azúcar · 3 huevos · Un vaso de leche · Aceite · Sal al gusto",
+      prep:"Lavar la quinua; cocinar 10 minutos en agua hirviendo. Escurrir, enfriar y moler. Agregar a la masa huevos, mantequilla, sal, azúcar y queso, amasando constantemente. Incorporar poco a poco la harina de trigo hasta masa suave (si queda dura agregar leche). Reposar 5 minutos, armar arepas redondas y delgadas. Freír en aceite caliente hasta dorar. Servir con colada, agua de panela o leche." },
+    { n:"Dulce de higuillo", e:"🍬", bg:"linear-gradient(135deg,#2a1806,#6a3810)",
+      img:"img/GASTRONOMIA/dulce-de-higuillo_1.png",
+      ing:"6 higuillos · ½ panela · Canela y clavos",
+      prep:"Pelar los higuos, retirar la semilla y colocar en agua cambiándola continuamente durante tres días para eliminar impurezas. Escurrir y retirar manchas negras. Cortar en tiras o cuadritos. Si no se remojan 3 días, cocinar 20-25 minutos para retirar la sustancia lechosa. Cambiar el agua, llevar al fuego; cuando estén blandos agregar panela, canela y clavos. Hervir hasta concentrar el dulce. Dejar enfriar y servir solo o decorado con queso." },
+    { n:"Natilla de quinua", e:"🍮", bg:"linear-gradient(135deg,#2a1a04,#7a4808)",
+      img:"img/gastronomia/natilla de quinua.png",
+      ing:"3 litros de leche · 1 libra de azúcar o panela · 100 g de almidón (un pocillo) · Pasas, coco, canela, nueces, clavos",
+      prep:"Colocar la leche al fuego en olla ancha. Cuando esté tibia disolver poco a poco el azúcar. Aparte diluir el almidón en un poco de leche y agregar a la olla; añadir clavos y canela. Mantener en el fogón agitando continuamente. La natilla está lista cuando al colocar unas gotas en un plato frío se desprende sin dejar residuo. Retirar sin dejar de agitar y servir caliente. Las pasas y el coco se agregan antes de bajar la olla o para decorar al servir." },
+    { n:"Burro de maíz", e:"🌽", bg:"linear-gradient(135deg,#2a0808,#7a1a10)",
+      img:"img/GASTRONOMIA/burro.png",
+      ing:"1 libra de maíz · 2 litros de suero · ¼ de panela · Hierbas aromáticas: limoncillo, hoja de naranjo, congonilla",
+      prep:"Tostar el maíz y molerlo hasta obtener harina. Poner a hervir el suero con la panela y las hierbas aromáticas. Diluir la harina en suero frío. Al ebullir el suero con panela, agregar la harina diluida. Revolver constantemente y dejar hervir unos 15 minutos, cuidando que no quede muy espeso." },
+    { n:"Colada de choclo quiquesito", e:"🍲", bg:"linear-gradient(135deg,#2a1e04,#8a5808)",
+      img:"img/GASTRONOMIA/colada de choclo quiquesito.png",
+      ing:"Choclo quiquesito · 3 hojas de coles · ½ taza fríjol verde · 1 taza haba verde · ½ taza arveja · ½ taza ullucos · Pangador o hueso (o 1 libra carne ahumada) · Cebolla · Sal y ajos · 1 arracacha · Cilantro · ½ taza papa parda · ½ taza papa criolla o chaucha · 1 zanahoria · Tomillo y orégano",
+      prep:"Poner la olla al fuego con sal, cebolla y el pangador o carne. Al hervir agregar coles, fríjol, habas, arvejas, ullucos, arracacha y papa parda picada. Cuando estén blandos agregar la papa chaucha. Mientras tanto desgranar el choclo, moler y cernir. Al final agregar el almidón del choclo molido cernido; esperar que hierva 10 minutos y bajar. Decorar con cilantro y servir." },
+    { n:"Tamales con fríjol cacha", e:"🫘", bg:"linear-gradient(135deg,#251408,#6a3a18)",
+      img:"img/GASTRONOMIA/tamales-con-frijol-cacha.png",
+      ing:"1 kilo de mote · 2 libras de papa criolla o chaucha · ½ libra de fríjol · 2 tallos de cebolla · 2 dientes de ajo · Hojas de achira o plátano",
+      prep:"Cocinar los fríjoles, la papa, la cebolla, el ajo y la sal. Dejar enfriar. Remojar el mote hasta obtener una masa blanda. Colocar en cada hoja una cucharada de masa, extender bien y agregar una cucharada de guiso de fríjol. Armar los tamales y cocinar en un poco de agua durante media hora." },
+    { n:"Arroz con verduras", e:"🍚", bg:"linear-gradient(135deg,#041820,#0a4050)",
+      img:"img/GASTRONOMIA/arroz-con-verduras_1.png",
+      ing:"1 libra de arroz · ½ libra de habichuela · 1 zanahoria pequeña · ½ cebolleta · 1 tallo de cebolla larga · ½ libra de fríjol plancho o cacha · Aceite · Tomillo y orégano",
+      prep:"Hervir el fríjol previamente. Sofreír la habichuela, la zanahoria y las cebollas. Colocar la cantidad de agua necesaria, agregar el arroz y el fríjol, y dejar secar. Tapar con hojas de achira para mejor sabor." },
+    { n:"Huevos rellenos", e:"🥚", bg:"linear-gradient(135deg,#2a2004,#806008)",
+      img:"img/GASTRONOMIA/huevos rellenos.png",
+      ing:"6 huevos · Un vasito de hojas de espinacas · 2 cebolletas · 1 rama de tomillo · ½ libra de harina de trigo · 3 papas manzana · 2 tomates · Un atadito de cebolla larga · 2 ajos · 1 taza de leche de vaca · Aceite y sal al gusto",
+      prep:"Lavar y cocinar papas, espinacas y los 6 huevos bien duros. Cortar los huevos en mitades y extraer las yemas (triturarlas). Picar tomates, cebollas y tomillo; triturar los ajos; agregar caldo de espinaca y guisar. Añadir papas, yemas y espinacas con sal; cocinar 10 minutos. Rellenar las claras y unir las mitades. Pasar por mezcla de leche con harina y freír en aceite caliente hasta dorar. Servir calientes con arroz y ensalada." },
+    { n:"Indios de repollo", e:"🥬", bg:"linear-gradient(135deg,#0a1e04,#205010)",
+      img:"img/gastronomia/indios-de-repollo.png",
+      ing:"1 repollo · 1½ libras de papa manzana · 1½ libras de papa parda · 1 libra de carne · 2 tallos de cebolla larga · 1 libra de tomate · ½ libra de cebolleta · 1 atado de apio · Sal, aceite, tomillo y orégano al gusto",
+      prep:"Hacer el guiso sofriendo la cebolla y el tomate. Picar las papas en cuadritos muy pequeños y cocinar; al ablandarse mezclar con parte del guiso. Cocinar la carne aparte. Perdigar las hojas de repollo 8-10 minutos para que sean manejables. Moler o cortar la carne y mezclar con el guiso. Colocar en cada hoja, enrollar y acomodar en paila. Verter el guiso restante encima, tapar y cocinar a fuego lento hasta concentrar. Servir calientes." },
+    { n:"Pan de maíz", e:"🌽", bg:"linear-gradient(135deg,#201804,#604808)",
+      img:"img/pan_de_maiz.png",
+      ing:"6 libras de maíz · Arracacha o yuca · Suero · Hojas de achira · 2 quesos medianos · 1 calabacita tierna pequeña · Sal al gusto",
+      prep:"Pelar el maíz y dejar en agua unos tres días para quitarle la lejía. Lavar bien y moler grueso. Agregar la calabaza cocida y escurrida, también la arracacha, el queso y la sal. Revolver bien hasta obtener masa blanda y dejar reposar hasta el otro día. Repasar bien fino y armar el pan en hojas de achira de a cuatro. Asar en horno de leña bien caliente." },
+    { n:"Sopa de calabaza", e:"🎃", bg:"linear-gradient(135deg,#1a1206,#4a3010)",
+      img:"img/gastronomia/sopa de calabaza.png",
+      ing:"½ taza de quinua · ½ taza de col · 1 libra de papa parda · 1 taza de choclo · ½ libra de papa amarilla (chaucha) · 1 zanahoria · 2 tallos de cebolla larga · Espinaca · ½ libra de fríjol · Ajos · ½ libra de habas · 1 calabaza tierna pequeña · 1 arracacha pequeña · 1 libra de carne ahumada",
+      prep:"Colocar en la olla el agua con sal y cebolla. Pelar la calabaza, lavarla, quitarle la tripa y picar en cuadritos pequeños. Al hervir adicionar los fríjoles, las coles y la calabaza. Agregar también las papas, la zanahoria y la arracacha previamente lavadas, peladas y picadas en cuadritos. Añadir el choclo, las habas, la quinua, la espinaca y la carne ahumada. Cocinar hasta que todo esté blando." },
+    { n:"Ollucos", e:"🫛", bg:"linear-gradient(135deg,#120806,#3a1a10)",
+      img:"img/GASTRONOMIA/arroz con ullucos.png",
+      ing:"1 tomate grande · 1 libra de ullucos · Cilantro · 2 tallos cebolla larga · 1 cebolla cabezona · 2 dientes de ajo · ½ libra de papa manzana · 2-3 huevos",
+      prep:"Lavar bien los ullucos y las papas; poner a cocinar. Cuando los ullucos estén blandos, escurrir. Picar ullucos y papas en trocitos. Cocinar los huevos y picarlos en cuadritos. Escaldar el tomate, retirarle la piel y picar en cuadritos. Pelar cebollas y ajo, picar y sofreír con el tomate. Adicionar los demás ingredientes, mezclar y servir." },
+    { n:"Mazamorra de calabaza", e:"🍖", bg:"linear-gradient(135deg,#2a1004,#7a2808)",
+      img:"img/gastronomia/mazamorra-de-calabaza.png",
+      ing:"½ Calabaza (madura). ½ taza de Maíz native (arroz). ½ Panela. Plantes aromática (Congonilla, cedrón, conela y claves). 1 litro de leche. Una pizca de sal.",
+      prep:"Pelar la calabaza y picar en cuadritos pequeños. colocar a hervir en un recipiente con agua de acuerdo a la cantidad de calabaza hasta ablandar, agregar una pizca de sal de la cocina. Sacar la pepo o tripa y colocarla encima de los cuadritos con el propósito de que desprendan el dulce. Hacerlo por aproximadamente 30 minutos. Retirar la tripa y agregar el maíz molido, en un tamaño regular. Solamente el arroz. Dejar cocinar hasta que este blando, luego revolver y poco a poco agregar la panela y los montes aromáticos. Retirar del fuego, dejar reposar y servir con leche." },
+    { n:"Colada de quinua", e:"🍖", bg:"linear-gradient(135deg,#2a1004,#7a2808)",
+      img:"img/gastronomia/colada de quinua.png",
+      ing:"2 litros de leche. taza de quinua molida.	15 taza de quinua entera (grano). 1 panela. 15 litro de agua. Canela, claves, menta y orégano.",
+      prep:"Se lava muy bien la quinua entera y se pone a hervir por 20 minutos con el agua, se retira del fuego. se deja enfriar un poco y se licua con un poco de leche. Licuar por 2-3 minutos. El resto de la leche se coloca al fuego con la panela, la canela (3 astillas), los clavos (3), la menta (2 hojas) y el orégano (una ramita). Cuando la leche este hirviendo se agrega la quinua tanto la molida como la que se licuó (no cernir). revolviendo continuamente con el fin de que no se pegue, no se formen grumos y no se ahumé. Se deja cocinar por 30 minutos y al cabo de este tiempo se retira del fuego, se sirve caliente o fría. Se la puede acompañar con galletas, pan o solamente le agrega más canela. Nota: Si se desea se le puede agregar una pequeña cantidad de avena o pulpa de fruta licuada para obtener colada con otro sabor. La colada esta lista cuando ya no tiene sabor y no se siente la textura de la harina." },
+    { n:"BBebida (cafe) de Granos Tradicionales", e:"🍖", bg:"linear-gradient(135deg,#2a1004,#7a2808)",
+      img:"img/gastronomia/cafe.png",
+      ing:".Haba .Quinua .Trigo .Arveja .Maíz",
+      prep:"Se pone al fuego el tiesto de barro para que se caliente y así tostar y separa los granos. Los granos se agregan al tiesto y se revuelven constantemente hasta que lleguen a un color cercano al negro, cuidando que no se quemen. Después de tostados los granos, se mezclan para molerlos, también pueden molerse por separado para después mezclar las harinas. El resultado de la moltura (tamaño) debe ser semejante al del café. Una vez obtenido la mezcla de harinas, se prepara la bebida. Se hace un aguapanela mezclando o disolviendo (hasta hervir) por cada litro de agua un trozo (1/8) de panela. Colocar en un colador la mezcla de harinas (1 cucharada por vaso de agua) y al hervir el aguapanela verter uniformemente remojando la mezcla. Servir caliente acompañado de queso y arepas." },
+  ];
+
+  const ptLB = document.getElementById('pt-lightbox');
+
+  function ptOpen(i) {
+    const p = ptData[i];
+    const imgWrap = document.getElementById('pt-lb-img');
+    const emoji   = document.getElementById('pt-lb-emoji');
+    const num     = document.getElementById('pt-lb-num');
+    const name    = document.getElementById('pt-lb-name');
+    const ingEl   = document.getElementById('pt-lb-ing');
+    const desc    = document.getElementById('pt-lb-desc');
+
+    const prev = imgWrap.querySelector('img');
+    if (prev) prev.remove();
+
+    emoji.textContent = p.e;
+    imgWrap.style.background = p.bg;
+    num.textContent  = 'Plato ' + String(i+1).padStart(2,'0');
+    name.textContent = p.n;
+    ingEl.textContent = p.ing;
+    desc.textContent  = p.prep;
+
+    const img = new Image();
+    img.onload = () => { imgWrap.prepend(img); };
+    img.src = p.img;
+
+    ptLB.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function ptClose() {
+    ptLB.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if(e.key==='Escape') ptClose(); });
+
+
+</script>
+
+<!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+     📁 Pon tu canción en: audio/musica.mp3
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title">Música del Macizo</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px;color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="bgMusic.volume=this.value;sessionStorage.setItem('musicVol',this.value)">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10,25,15,0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0 !important; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  /* ========================
+     MÚSICA — CONTINUIDAD ENTRE PÁGINAS
+     sessionStorage guarda: tiempo, estado play/pausa,
+     volumen y visibilidad del widget.
+     Al cargar la página, se restaura todo.
+  ======================== */
+  const bgMusic    = document.getElementById('bgMusic');
+  const musicIcon  = document.getElementById('musicIcon');
+  const musicWaves = document.getElementById('musicWaves');
+  const musicVolEl = document.getElementById('musicVol');
+
+  // Restaurar volumen
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  musicVolEl.value = savedVol;
+
+  // Restaurar visibilidad del widget
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+
+  // Restaurar posición y reproducir si estaba sonando
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play()
+      .then(() => {
+        musicIcon.className = 'fas fa-pause';
+        musicWaves.classList.add('playing');
+      })
+      .catch(() => { /* autoplay bloqueado por el navegador — OK */ });
+  }
+
+  // Guardar estado antes de salir (navegar a otra página)
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+
+  // Controles
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play()
+        .then(() => {
+          musicIcon.className = 'fas fa-pause';
+          musicWaves.classList.add('playing');
+        }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      musicIcon.className = 'fas fa-play';
+      musicWaves.classList.remove('playing');
+    }
+  }
+
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+
+  bgMusic.addEventListener('pause', () => {
+    musicIcon.className = 'fas fa-play';
+    musicWaves.classList.remove('playing');
+  });
+  bgMusic.addEventListener('play', () => {
+    musicIcon.className = 'fas fa-pause';
+    musicWaves.classList.add('playing');
+  });
+</script>
+
+</body>
+</html>

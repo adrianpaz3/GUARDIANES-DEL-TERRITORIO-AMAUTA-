@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Acceso Admin · Macizo Colombiano</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Montserrat:wght@400;600;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ══ VARIABLES ══ */
+:root {
+  --verde-profundo: #1b4332;
+  --verde-primario: #2d6a4f;
+  --verde-medio:    #40916c;
+  --verde-claro:    #74c69d;
+  --menta:          #95d5b2;
+  --maiz:           #e9c46a;
+  --naranja:        #e76f51;
+  --t: 0.38s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ══ BODY / FONDO ══ */
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d2b1f;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Capas de fondo */
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 25%,  rgba(64,145,108,0.40) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 75%,  rgba(233,196,106,0.20) 0%, transparent 50%),
+    radial-gradient(ellipse at 55%  5%,  rgba(149,213,178,0.15) 0%, transparent 45%),
+    linear-gradient(160deg, #0a1f14 0%, #1b4332 45%, #0a1f14 100%);
+}
+.bg-pattern {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    repeating-linear-gradient( 45deg, rgba(149,213,178,0.035) 0px, rgba(149,213,178,0.035) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(-45deg, rgba(233,196,106,0.030) 0px, rgba(233,196,106,0.030) 1px, transparent 1px, transparent 30px);
+}
+
+/* Orbes flotantes */
+.orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; animation: orbFloat linear infinite; }
+.orb1 { width:500px;height:500px; top:-150px; left:-120px; background:radial-gradient(circle,rgba(64,145,108,0.20),transparent 70%); animation-duration:24s; }
+.orb2 { width:380px;height:380px; bottom:-100px;right:-80px; background:radial-gradient(circle,rgba(233,196,106,0.16),transparent 70%); animation-duration:20s;animation-delay:-10s; }
+.orb3 { width:220px;height:220px; top:35%;left:60%; background:radial-gradient(circle,rgba(149,213,178,0.12),transparent 70%); animation-duration:30s;animation-delay:-6s; }
+@keyframes orbFloat {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%    { transform:translate(20px,-24px) scale(1.04); }
+  66%    { transform:translate(-16px,16px) scale(0.97); }
+}
+
+/* Partículas decorativas flotantes (hojas) */
+.leaf { position:fixed; font-size:18px; pointer-events:none; z-index:0; opacity:0.12; animation: leafDrift linear infinite; }
+.leaf:nth-child(1)  { left:8%;   top:10%; animation-duration:18s; animation-delay:0s;   font-size:22px; }
+.leaf:nth-child(2)  { left:88%;  top:20%; animation-duration:22s; animation-delay:-4s;  }
+.leaf:nth-child(3)  { left:20%;  top:80%; animation-duration:16s; animation-delay:-8s;  font-size:14px; }
+.leaf:nth-child(4)  { left:75%;  top:65%; animation-duration:20s; animation-delay:-2s;  font-size:20px; }
+.leaf:nth-child(5)  { left:45%;  top:90%; animation-duration:25s; animation-delay:-12s; font-size:16px; }
+@keyframes leafDrift {
+  0%   { transform:translateY(0)   rotate(0deg)   scale(1); }
+  50%  { transform:translateY(-30px) rotate(20deg) scale(1.1); }
+  100% { transform:translateY(0)   rotate(0deg)   scale(1); }
+}
+
+/* ══ CARD LOGIN ══ */
+.login-wrap {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 420px;
+  margin: 20px;
+  animation: cardEntrance 0.8s var(--t) both;
+}
+@keyframes cardEntrance {
+  from { opacity:0; transform:translateY(36px) scale(0.95); }
+  to   { opacity:1; transform:none; }
+}
+
+.login-card {
+  background: rgba(255,255,255,0.055);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(149,213,178,0.16);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* Franja superior animada */
+.card-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--verde-primario), var(--menta), var(--maiz), var(--naranja), var(--menta), var(--verde-primario));
+  background-size: 300% 100%;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:300% 0} 100%{background-position:-300% 0} }
+
+/* ── CABECERA ── */
+.card-header {
+  padding: 36px 36px 24px;
+  text-align: center;
+}
+
+/* Ícono central */
+.login-icon-wrap {
+  width: 72px; height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 8px 28px rgba(45,106,79,0.55), 0 0 0 8px rgba(149,213,178,0.08);
+  animation: iconPulse 3s ease-in-out infinite;
+  position: relative;
+}
+.login-icon-wrap::after {
+  content:'';
+  position:absolute; inset:-6px;
+  border-radius:26px;
+  border: 1.5px solid rgba(149,213,178,0.2);
+  animation: ringExpand 3s ease-in-out infinite;
+}
+@keyframes iconPulse  { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+@keyframes ringExpand { 0%,100%{opacity:0.6;transform:scale(1)} 50%{opacity:0.2;transform:scale(1.15)} }
+
+/* Eyebrow */
+.login-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--menta);
+  margin-bottom: 10px;
+}
+.login-eyebrow::before,
+.login-eyebrow::after { content:''; display:block; width:20px; height:1px; background:var(--menta); opacity:0.5; }
+
+/* Título */
+.login-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; line-height: 1.15;
+  background: linear-gradient(135deg, #fff 30%, var(--menta) 75%, var(--maiz) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+.login-title em { font-style: italic; }
+
+.login-sub {
+  font-size: 12px; color: rgba(255,255,255,0.42);
+  letter-spacing: 0.4px;
+}
+
+/* Separador tejido */
+.tejido-sep {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 16px auto 0; opacity: 0.5;
+}
+.tejido-sep span { display:block; height:2px; border-radius:2px; }
+.tejido-sep .t1 { width:32px; background:var(--verde-claro); }
+.tejido-sep .t2 { width:10px; background:var(--maiz); }
+.tejido-sep .t3 { width:18px; background:var(--naranja); }
+.tejido-sep .t4 { width:10px; background:var(--maiz); }
+.tejido-sep .t5 { width:32px; background:var(--verde-claro); }
+
+/* ── FORMULARIO ── */
+.card-form {
+  padding: 8px 36px 36px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* Grupo input */
+.input-group {
+  display: flex; flex-direction: column; gap: 6px;
+  animation: fadeSlideUp 0.5s var(--t) both;
+}
+.input-group:nth-child(1) { animation-delay: 0.15s; }
+.input-group:nth-child(2) { animation-delay: 0.25s; }
+.input-group:nth-child(3) { animation-delay: 0.35s; }
+
+.input-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  padding-left: 4px;
+}
+
+/* Input wrapper con ícono */
+.input-wrap {
+  position: relative;
+  display: flex; align-items: center;
+}
+.input-wrap .input-icon {
+  position: absolute; left: 16px;
+  color: rgba(149,213,178,0.5); font-size: 14px;
+  transition: color var(--t);
+  pointer-events: none;
+}
+.input-wrap input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(149,213,178,0.15);
+  border-radius: 14px;
+  padding: 14px 16px 14px 44px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  color: white;
+  outline: none;
+  transition: border-color var(--t), background var(--t), box-shadow var(--t);
+  -webkit-appearance: none;
+}
+.input-wrap input::placeholder { color: rgba(255,255,255,0.25); font-weight: 400; }
+.input-wrap input:focus {
+  border-color: var(--menta);
+  background: rgba(149,213,178,0.08);
+  box-shadow: 0 0 0 4px rgba(149,213,178,0.1);
+}
+.input-wrap input:focus + .input-icon,
+.input-wrap:focus-within .input-icon { color: var(--menta); }
+
+/* Ícono ojo contraseña */
+.toggle-pass {
+  position: absolute; right: 14px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.25); font-size: 14px;
+  transition: color var(--t); padding: 4px;
+}
+.toggle-pass:hover { color: var(--menta); }
+
+/* Error */
+.error-msg {
+  display: none;
+  align-items: center; gap: 8px;
+  background: rgba(231,111,81,0.15);
+  border: 1px solid rgba(231,111,81,0.3);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 12.5px; color: #f4a28c;
+  animation: shake 0.4s ease;
+}
+.error-msg.show { display: flex; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  20%    {transform:translateX(-6px)}
+  40%    {transform:translateX(6px)}
+  60%    {transform:translateX(-4px)}
+  80%    {transform:translateX(4px)}
+}
+
+/* ── BOTÓN ENTRAR ── */
+.btn-login {
+  width: 100%;
+  padding: 15px;
+  border: none; border-radius: 16px;
+  background: linear-gradient(135deg, var(--verde-primario) 0%, var(--verde-claro) 100%);
+  color: white; font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer;
+  position: relative; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(45,106,79,0.45);
+  transition: transform var(--t), box-shadow var(--t), filter var(--t);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  animation: fadeSlideUp 0.5s 0.4s var(--t) both;
+}
+/* Brillo deslizante al hover */
+.btn-login::before {
+  content:'';
+  position: absolute; top:0; left:-100%;
+  width:60%; height:100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+.btn-login:hover::before { left: 160%; }
+.btn-login:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(45,106,79,0.6);
+  filter: brightness(1.08);
+}
+.btn-login:active { transform: scale(0.98); }
+.btn-login .btn-icon { font-size: 15px; transition: transform var(--t); }
+.btn-login:hover .btn-icon { transform: translateX(4px); }
+
+/* Spinner dentro del botón */
+.btn-login .spinner {
+  display: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+.btn-login.loading .spinner  { display: block; }
+.btn-login.loading .btn-text { display: none; }
+.btn-login.loading .btn-icon { display: none; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* ── LINK volver ── */
+.card-footer {
+  padding: 0 36px 28px;
+  text-align: center;
+  animation: fadeSlideUp 0.5s 0.5s var(--t) both;
+}
+.back-link {
+  font-size: 12px; color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color var(--t);
+  letter-spacing: 0.3px;
+}
+.back-link:hover { color: var(--menta); }
+.back-link i { font-size: 11px; transition: transform var(--t); }
+.back-link:hover i { transform: translateX(-3px); }
+
+/* ── FIRMA ── */
+.login-signature {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 10.5px; color: rgba(255,255,255,0.2);
+  letter-spacing: 1px;
+  animation: fadeSlideUp 0.5s 0.6s var(--t) both;
+}
+
+@keyframes fadeSlideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+</style>
+</head>
+
+<body>
+
+<!-- Fondo -->
+<div class="bg-gradient"></div>
+<div class="bg-pattern"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="leaf">🌿</div>
+<div class="leaf">🍃</div>
+<div class="leaf">🌿</div>
+<div class="leaf">🍃</div>
+<div class="leaf">🌿</div>
+
+<!-- ══ CARD LOGIN ══ -->
+<div class="login-wrap">
+  <div class="login-card">
+
+    <!-- Franja animada -->
+    <div class="card-stripe"></div>
+
+    <!-- Cabecera -->
+    <div class="card-header">
+      <div class="login-icon-wrap">🛡️</div>
+      <div class="login-eyebrow"><span>Acceso restringido</span></div>
+      <h1 class="login-title"><em>Panel</em> Administrativo</h1>
+      <p class="login-sub">Macizo Colombiano · Rioblanco Sotará</p>
+      <div class="tejido-sep">
+        <span class="t1"></span><span class="t2"></span><span class="t3"></span><span class="t4"></span><span class="t5"></span>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card-form">
+
+      <!-- Email -->
+      <div class="input-group">
+        <label class="input-label" for="email">Correo electrónico</label>
+        <div class="input-wrap">
+          <input type="email" id="email" placeholder="admin@ejemplo.com" autocomplete="email">
+          <i class="fas fa-envelope input-icon"></i>
+        </div>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="input-group">
+        <label class="input-label" for="password">Contraseña</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+          <i class="fas fa-lock input-icon"></i>
+          <button class="toggle-pass" type="button" onclick="togglePass()" tabindex="-1" id="eyeBtn">
+            <i class="fas fa-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="error-msg" id="errorMsg">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorText">Correo o contraseña incorrectos</span>
+      </div>
+
+      <!-- Botón -->
+      <div class="input-group">
+        <button class="btn-login" id="btnLogin" onclick="login()">
+          <span class="btn-text">Ingresar al panel</span>
+          <i class="fas fa-arrow-right btn-icon"></i>
+          <div class="spinner"></div>
+        </button>
+      </div>
+
+    </div><!-- /card-form -->
+
+    <!-- Footer card -->
+    <div class="card-footer">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Volver al sitio principal
+      </a>
+    </div>
+
+  </div><!-- /login-card -->
+
+  <p class="login-signature">🌿 Macizo Colombiano · Panel Administrativo</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyClfQTEAqySi0Shxqj9NGx1mQzgOptLd2Y",
+  authDomain: "nutri-pluss-proyect.firebaseapp.com",
+  projectId: "nutri-pluss-proyect",
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+/* Mostrar/ocultar contraseña */
+window.togglePass = function() {
+  const input   = document.getElementById('password');
+  const icon    = document.getElementById('eyeIcon');
+  const visible = input.type === 'text';
+  input.type    = visible ? 'password' : 'text';
+  icon.className = visible ? 'fas fa-eye' : 'fas fa-eye-slash';
+};
+
+/* Login */
+window.login = function() {
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const btn      = document.getElementById('btnLogin');
+  const errMsg   = document.getElementById('errorMsg');
+  const errText  = document.getElementById('errorText');
+
+  errMsg.classList.remove('show');
+
+  if (!email || !password) {
+    errText.textContent = 'Por favor completa todos los campos';
+    errMsg.classList.add('show');
+    return;
+  }
+
+  /* Estado loading */
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then(() => {
+      window.location.href = 'admin.html';
+    })
+    .catch(err => {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      const msgs = {
+        'auth/user-not-found':   'No existe una cuenta con ese correo',
+        'auth/wrong-password':   'Contraseña incorrecta',
+        'auth/invalid-email':    'El formato del correo no es válido',
+        'auth/too-many-requests':'Demasiados intentos. Intenta más tarde',
+        'auth/invalid-credential':'Correo o contraseña incorrectos',
+      };
+      errText.textContent = msgs[err.code] || 'Error al iniciar sesión';
+      errMsg.classList.add('show');
+    });
+};
+
+/* Enter para enviar */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') window.login();
+});
+</script>
+
+</body>
+</html>

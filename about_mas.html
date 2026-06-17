@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cómo Llegar — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,700;1,300;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --verde-profundo: #1b4332;
+      --verde-primario: #2d6a4f;
+      --verde-medio:    #40916c;
+      --verde-claro:    #74c69d;
+      --menta:          #95d5b2;
+      --arena:          #f4faf7;
+      --blanco:         #ffffff;
+      --texto-oscuro:   #1a1a2e;
+      --texto-gris:     #5a6a5e;
+      --glow: 0 0 24px rgba(116,198,157,0.35);
+      --transicion: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--arena);
+      color: var(--texto-oscuro);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ═══════════════ LOADER ═══════════════ */
+    #page-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #040f08 0%, #071510 50%, #0a1f14 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 28px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-globe-wrap {
+      position: relative; width: 120px; height: 120px;
+    }
+    #loader-canvas {
+      width: 120px !important; height: 120px !important;
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(30,100,200,0.4), 0 0 80px rgba(116,198,157,0.15);
+    }
+    .loader-ring {
+      position: absolute; inset: -14px; border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: rgba(116,198,157,0.8);
+      border-right-color: rgba(116,198,157,0.3);
+      animation: lspin 1.4s linear infinite;
+    }
+    .loader-ring-2 {
+      position: absolute; inset: -22px; border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(116,198,157,0.4);
+      border-left-color: rgba(116,198,157,0.15);
+      animation: lspin 2.4s linear infinite reverse;
+    }
+    @keyframes lspin { to { transform: rotate(360deg); } }
+
+    .loader-text-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .loader-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(116,198,157,0.5);
+    }
+    .loader-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 4vw, 26px); color: #fff;
+      font-weight: 300; letter-spacing: 1px;
+      overflow: hidden; white-space: nowrap;
+      border-right: 2px solid var(--verde-claro);
+      width: 0;
+      animation: ltyping 2s steps(30, end) 0.5s forwards, lblink 0.7s step-end infinite;
+    }
+    @keyframes ltyping { from { width: 0; } to { width: 24ch; } }
+    @keyframes lblink { 0%,100% { border-color: var(--verde-claro); } 50% { border-color: transparent; } }
+
+    .loader-dots { display: flex; gap: 6px; align-items: center; }
+    .loader-dots span {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--verde-claro); opacity: 0;
+      animation: ldot 1.4s ease-in-out infinite;
+    }
+    .loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes ldot { 0%,80%,100% { opacity:0; transform:scale(0.6); } 40% { opacity:1; transform:scale(1); } }
+
+    .loader-bar-wrap {
+      width: 200px; height: 2px;
+      background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--verde-primario), var(--verde-claro));
+      border-radius: 2px;
+      animation: lbar 2.6s ease-out 0.3s forwards;
+      box-shadow: 0 0 8px rgba(116,198,157,0.6);
+    }
+    @keyframes lbar { 0%{width:0%} 60%{width:70%} 100%{width:100%} }
+
+    body.loading > *:not(#page-loader) { opacity: 0; }
+    body.ready > *:not(#page-loader) { opacity: 1; transition: opacity 0.8s ease 0.1s; }
+
+    /* ═══════════════ TOPBAR ═══════════════ */
+    .topbar {
+      background: var(--verde-profundo);
+      padding: 8px 0; font-size: 13px; color: rgba(255,255,255,0.7);
+    }
+    .topbar .inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar a { color: rgba(255,255,255,0.7); transition: color var(--transicion); }
+    .topbar a:hover { color: var(--menta); }
+    .topbar .contact-info { display: flex; gap: 20px; align-items: center; }
+    .topbar .social-links { display: flex; gap: 14px; }
+    @media(max-width:640px){ .topbar { display: none; } }
+
+    /* ═══════════════ NAVBAR ═══════════════ */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(45,106,79,0.12);
+      transition: all var(--transicion);
+    }
+    .navbar.scrolled { box-shadow: 0 4px 16px rgba(27,67,50,0.10); }
+    .navbar .inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .navbar-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro));
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 20px;
+    }
+    .brand-text .main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px; color: var(--verde-profundo); }
+    .brand-text .sub { font-size: 10px; font-weight: 600; color: var(--verde-medio); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; color: var(--texto-gris);
+      transition: all var(--transicion); position: relative;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--verde-primario); background: rgba(45,106,79,0.07); }
+    .nav-link.active::after {
+      content: ''; position: absolute; bottom: 4px; left: 50%;
+      transform: translateX(-50%); width: 20px; height: 2px;
+      background: var(--verde-primario); border-radius: 2px;
+    }
+    .nav-cta {
+      background: var(--verde-primario); color: white !important;
+      padding: 9px 20px; border-radius: 24px; font-size: 13px; font-weight: 700;
+      transition: all var(--transicion); margin-left: 8px;
+    }
+    .nav-cta:hover { background: var(--verde-profundo); transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--verde-profundo); margin: 5px 0; border-radius: 2px; }
+    @media(max-width:640px) { .nav-links { display: none; } .nav-toggle { display: block; } }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0;
+      background: white; z-index: 2000; padding: 80px 32px 32px;
+      flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; }
+    .mobile-menu a { display: block; padding: 14px 16px; font-size: 18px; font-weight: 700; color: var(--texto-oscuro); border-radius: 8px; }
+    .mobile-menu a:hover { background: var(--arena); color: var(--verde-primario); }
+
+    /* ═══════════════ HERO — DOS COLUMNAS ═══════════════ */
+    .hero-strip {
+      background: linear-gradient(135deg, #0a1f14 0%, #071510 50%, #0d2818 100%);
+      position: relative; overflow: hidden;
+      min-height: 100vh; display: flex; align-items: center;
+    }
+    .hero-strip::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(116,198,157,0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(64,145,108,0.05) 0%, transparent 40%),
+        radial-gradient(circle at 60% 90%, rgba(149,213,178,0.04) 0%, transparent 35%);
+    }
+    .hero-strip::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(circle, rgba(116,198,157,0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-inner {
+      max-width: 1300px; margin: 0 auto;
+      padding: 80px 40px 60px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 1; width: 100%;
+    }
+
+    /* — Columna animación — */
+    .hero-animation {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; height: 520px;
+    }
+
+    .planet-wrapper {
+      position: absolute; width: 320px; height: 320px;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+    #earth-canvas {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px !important; height: 320px !important;
+      border-radius: 50%; z-index: 1;
+    }
+    .planet-glow {
+      position: absolute; width: 360px; height: 360px;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,100,180,0.18) 0%, transparent 70%);
+      filter: blur(22px);
+      animation: glow-pulse 4s ease-in-out infinite;
+    }
+    @keyframes glow-pulse {
+      0%,100% { opacity:0.6; transform:translate(-50%,-50%) scale(1); }
+      50%      { opacity:1;   transform:translate(-50%,-50%) scale(1.05); }
+    }
+    .planet-ring {
+      position: absolute; width: 380px; height: 380px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotateX(75deg);
+      border-radius: 50%;
+      border: 1.5px solid rgba(116,198,157,0.22);
+      box-shadow: 0 0 20px rgba(116,198,157,0.1);
+      animation: orbit-ring 10s linear infinite;
+    }
+    .planet-ring-2 {
+      position: absolute; width: 430px; height: 430px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotateX(75deg);
+      border-radius: 50%;
+      border: 1px dashed rgba(116,198,157,0.1);
+      animation: orbit-ring 16s linear infinite reverse;
+    }
+    @keyframes orbit-ring {
+      from { transform: translate(-50%,-50%) rotateX(75deg) rotateZ(0deg); }
+      to   { transform: translate(-50%,-50%) rotateX(75deg) rotateZ(360deg); }
+    }
+    .orbit-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--verde-claro);
+      box-shadow: 0 0 12px var(--verde-claro), 0 0 24px rgba(116,198,157,0.5);
+      top: 50%; left: 50%;
+      animation: odot1 10s linear infinite;
+    }
+    .orbit-dot-2 {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 0 0 8px rgba(255,255,255,0.5);
+      top: 50%; left: 50%;
+      animation: odot2 16s linear infinite reverse;
+    }
+    @keyframes odot1 {
+      from { transform: translate(-50%,-50%) rotate(0deg) translateX(190px); }
+      to   { transform: translate(-50%,-50%) rotate(360deg) translateX(190px); }
+    }
+    @keyframes odot2 {
+      from { transform: translate(-50%,-50%) rotate(0deg) translateX(215px); }
+      to   { transform: translate(-50%,-50%) rotate(360deg) translateX(215px); }
+    }
+
+    /* Personaje */
+    .character-container {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 10;
+      animation: float-char 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(116,198,157,0.2));
+    }
+    @keyframes float-char {
+      0%,100% { transform: translateX(-50%) translateY(0px); }
+      50%      { transform: translateX(-50%) translateY(-14px); }
+    }
+    .phone-screen-glow {
+      position: absolute; width: 60px; height: 80px;
+      background: radial-gradient(ellipse, rgba(116,198,157,0.6) 0%, transparent 70%);
+      filter: blur(12px);
+      animation: screen-flicker 2.5s ease-in-out infinite;
+      z-index: 9; bottom: 95px; left: 50%; transform: translateX(-70%);
+    }
+    @keyframes screen-flicker {
+      0%,100%{opacity:0.6} 30%{opacity:1} 60%{opacity:0.7} 80%{opacity:0.9}
+    }
+
+    /* Etiquetas flotantes */
+    .float-label {
+      position: absolute;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(116,198,157,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 12px; padding: 8px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8);
+      display: flex; align-items: center; gap: 8px;
+      animation: label-float 5s ease-in-out infinite;
+      white-space: nowrap; z-index: 20;
+    }
+    .float-label.right { animation-name: label-float-r; animation-delay: -2.5s; }
+    @keyframes label-float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes label-float-r { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+    .fl-icon { font-size: 16px; }
+    .fl-text { font-size: 10px; color: rgba(255,255,255,0.55); }
+    .fl-title { font-size: 12px; color: var(--verde-claro); }
+
+    /* Partículas */
+    @keyframes particle-float {
+      0%   { transform:translateY(0) translateX(0) scale(1); opacity:0; }
+      10%  { opacity:1; }
+      90%  { opacity:0.5; }
+      100% { transform:translateY(-120px) translateX(20px) scale(0.3); opacity:0; }
+    }
+
+    /* — Columna texto — */
+    .hero-text { display: flex; flex-direction: column; gap: 20px; }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+      color: rgba(116,198,157,0.7);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(116,198,157,0.6));
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(116,198,157,0.08); border: 1px solid rgba(116,198,157,0.2);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--verde-claro); width: fit-content; backdrop-filter: blur(10px);
+      animation: badge-pulse 3s ease-in-out infinite;
+    }
+    @keyframes badge-pulse {
+      0%,100%{box-shadow:0 0 0 0 rgba(116,198,157,0);border-color:rgba(116,198,157,0.2)}
+      50%{box-shadow:0 0 20px rgba(116,198,157,0.15);border-color:rgba(116,198,157,0.4)}
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--verde-claro); box-shadow: 0 0 8px var(--verde-claro);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100%{box-shadow:0 0 6px rgba(116,198,157,0.6)}
+      50%{box-shadow:0 0 18px rgba(116,198,157,1)}
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5vw, 70px); font-weight: 700;
+      color: #fff; line-height: 1.05; letter-spacing: -1px;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--menta), var(--verde-claro));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-title .title-line2 {
+      display: block; font-size: clamp(28px, 3.5vw, 50px);
+      color: rgba(255,255,255,0.4); font-weight: 300;
+    }
+    .hero-desc {
+      font-size: 15px; color: rgba(255,255,255,0.5);
+      line-height: 1.9; font-weight: 300; max-width: 480px;
+      border-left: 2px solid rgba(116,198,157,0.25); padding-left: 20px;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-chip {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px; padding: 7px 14px;
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.55);
+      backdrop-filter: blur(8px); transition: all 0.3s ease;
+    }
+    .hero-chip i { color: var(--verde-claro); font-size: 11px; }
+    .hero-chip:hover {
+      border-color: rgba(116,198,157,0.3); color: rgba(255,255,255,0.8);
+      background: rgba(116,198,157,0.06);
+    }
+
+    /* Responsive Hero */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr; gap: 40px;
+        padding: 100px 24px 60px; text-align: center;
+      }
+      .hero-text { align-items: center; order: 2; }
+      .hero-animation { order: 1; height: 380px; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-desc { border-left: none; padding-left: 0; border-top: 2px solid rgba(116,198,157,0.25); padding-top: 16px; }
+      .hero-chips { justify-content: center; }
+      .planet-wrapper { width: 250px; height: 250px; }
+      #earth-canvas { width: 250px !important; height: 250px !important; }
+      .planet-ring { width: 300px; height: 300px; }
+      .planet-ring-2 { width: 340px; height: 340px; }
+      .planet-glow { width: 280px; height: 280px; }
+      .float-label { display: none; }
+    }
+
+    /* ═══════════════ MAIN SECTION ═══════════════ */
+    .main-section { padding: 64px 24px 80px; background: var(--arena); position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Stats */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-bottom: 48px;
+    }
+    .stat-card {
+      background: linear-gradient(145deg, var(--verde-profundo), #163320);
+      border: 1px solid rgba(116,198,157,0.18); border-radius: 20px;
+      padding: 24px 20px; text-align: center;
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--verde-claro), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-icon { font-size: 22px; color: var(--verde-claro); margin-bottom: 10px; display: block; }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 4px;
+    }
+    .stat-lbl { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(116,198,157,0.55); }
+
+    /* Map */
+    .map-wrapper {
+      background: linear-gradient(145deg, var(--verde-profundo), #0d2818);
+      border: 1px solid rgba(116,198,157,0.2); border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(27,67,50,0.3), var(--glow);
+      position: relative; margin-bottom: 40px;
+    }
+    .map-header {
+      padding: 20px 28px;
+      background: rgba(0,0,0,0.15);
+      border-bottom: 1px solid rgba(116,198,157,0.1);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .map-title { display: flex; align-items: center; gap: 12px; }
+    .map-title-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--verde-claro);
+      box-shadow: 0 0 10px rgba(116,198,157,0.8);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    .map-title h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+    }
+    .map-coord {
+      font-family: 'Montserrat', sans-serif; font-size: 11px;
+      color: rgba(116,198,157,0.6); letter-spacing: 1px;
+      background: rgba(116,198,157,0.06); border: 1px solid rgba(116,198,157,0.12);
+      padding: 6px 14px; border-radius: 20px;
+    }
+    #experience-map { width: 100%; height: 500px; }
+    .leaflet-container { background: #1a2e20 !important; font-family: 'Nunito', sans-serif !important; }
+    .leaflet-popup-content-wrapper {
+      background: #1b4332 !important; border: 1px solid rgba(116,198,157,0.3) !important;
+      border-radius: 14px !important; box-shadow: 0 8px 32px rgba(0,0,0,0.4), var(--glow) !important;
+    }
+    .leaflet-popup-tip { background: #1b4332 !important; }
+    .leaflet-popup-content { color: #fff !important; font-family: 'Nunito', sans-serif !important; margin: 14px 18px !important; }
+    .popup-inner h4 { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--menta); text-transform: uppercase; margin-bottom: 4px; }
+    .popup-inner p { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    .leaflet-control-zoom a { background: #1b4332 !important; color: var(--verde-claro) !important; border: 1px solid rgba(116,198,157,0.25) !important; }
+    .leaflet-control-zoom a:hover { background: var(--verde-primario) !important; color: #fff !important; }
+    .leaflet-control-attribution { background: rgba(10,31,20,0.8) !important; color: rgba(116,198,157,0.4) !important; font-size: 10px !important; }
+    .leaflet-control-attribution a { color: rgba(116,198,157,0.55) !important; }
+
+    /* Map legend */
+    .map-legend {
+      padding: 16px 28px; background: rgba(0,0,0,0.12);
+      border-top: 1px solid rgba(116,198,157,0.08);
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 600; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .legend-line { width: 28px; height: 2px; background: repeating-linear-gradient(90deg, #74c69d 0, #74c69d 6px, transparent 6px, transparent 10px); }
+
+    /* Botones */
+    .btns-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
+    .btn-primary-custom {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--verde-medio), var(--verde-primario));
+      color: #fff; padding: 15px 32px; border-radius: 40px;
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(45,106,79,0.35); transition: all var(--transicion);
+    }
+    .btn-primary-custom:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(45,106,79,0.45), var(--glow); }
+    .btn-outline-custom {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--verde-primario);
+      padding: 13px 30px; border-radius: 40px;
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: 2px solid var(--verde-medio); cursor: pointer; transition: all var(--transicion);
+    }
+    .btn-outline-custom:hover { background: var(--verde-primario); color: #fff; border-color: var(--verde-primario); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(45,106,79,0.25); }
+
+    /* Info cards */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .info-card {
+      background: linear-gradient(145deg, var(--verde-profundo), #163320);
+      border: 1px solid rgba(116,198,157,0.15); border-radius: 22px;
+      padding: 28px 24px; transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .info-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--verde-claro), transparent);
+      transform: scaleX(0); transition: transform 0.4s;
+    }
+    .info-card:hover { transform: translateY(-5px); box-shadow: var(--glow), 0 16px 40px rgba(0,0,0,0.2); }
+    .info-card:hover::after { transform: scaleX(1); }
+    .info-card-icon {
+      width: 52px; height: 52px;
+      background: rgba(116,198,157,0.1); border: 1px solid rgba(116,198,157,0.2);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: var(--verde-claro); margin-bottom: 18px;
+    }
+    .info-card h4 { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--menta); margin-bottom: 10px; }
+    .info-card p, .info-card li { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.75; }
+    .info-card ul { padding-left: 0; list-style: none; }
+    .info-card ul li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .info-card ul li::before { content: '›'; color: var(--verde-claro); font-weight: 700; flex-shrink: 0; }
+
+    /* Section divider */
+    .section-label-row { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .section-label-row span { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--verde-medio); white-space: nowrap; }
+    .section-label-row::before { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(45,106,79,0.25), transparent); }
+    .section-label-row::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(45,106,79,0.25)); }
+
+    /* Footer */
+    footer { background: #0a1f14; color: rgba(255,255,255,0.55); padding: 56px 24px 24px; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 32px; padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand .logo { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 900; color: white; margin-bottom: 10px; }
+    .footer-brand .logo span { color: var(--menta); }
+    .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 16px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 13px; transition: all var(--transicion);
+    }
+    .footer-social a:hover { border-color: var(--menta); color: var(--menta); }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links h5 { font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: white; margin-bottom: 8px; }
+    .footer-links a { font-size: 13px; transition: color var(--transicion); }
+    .footer-links a:hover { color: var(--menta); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom a { color: var(--menta); }
+
+    /* Fade-up */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up   { animation: fadeUp 0.7s ease both; }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.2s; }
+    .fade-up-3 { animation-delay: 0.3s; }
+    .fade-up-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body class="loading">
+
+<!-- ═══ PANTALLA DE CARGA ═══ -->
+<div id="page-loader">
+  <div class="loader-globe-wrap">
+    <canvas id="loader-canvas"></canvas>
+    <div class="loader-ring"></div>
+    <div class="loader-ring-2"></div>
+  </div>
+  <div class="loader-text-wrap">
+    <div class="loader-label">Guardianes del Territorio</div>
+    <div class="loader-title">Cargando cómo llegar...</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope" style="margin-right:6px;"></i>guardianes@rioblanco.co</span>
+      <span><i class="fas fa-phone" style="margin-right:6px;"></i>+57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color:var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- HERO STRIP -->
+<section class="hero-strip">
+  <div class="hero-inner">
+
+    <!-- COLUMNA IZQUIERDA: Animación -->
+    <div class="hero-animation fade-up">
+
+      <!-- Etiquetas flotantes -->
+      <div class="float-label" style="top:30px;left:0;">
+        <span class="fl-icon">🌿</span>
+        <div><div class="fl-title">Guardianes</div><div class="fl-text">del Territorio</div></div>
+      </div>
+      <div class="float-label right" style="top:80px;right:0;">
+        <span class="fl-icon">📍</span>
+        <div><div class="fl-title">2.1667° N</div><div class="fl-text">76.6167° O</div></div>
+      </div>
+      <div class="float-label" style="bottom:50px;left:10px;">
+        <span class="fl-icon">🏔️</span>
+        <div><div class="fl-title">Macizo Colombiano</div><div class="fl-text">Cauca, Colombia</div></div>
+      </div>
+
+      <!-- Planeta Three.js -->
+      <div class="planet-wrapper">
+        <div class="planet-glow"></div>
+        <canvas id="earth-canvas"></canvas>
+        <div class="planet-ring"></div>
+        <div class="planet-ring-2"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot-2"></div>
+      </div>
+
+      <!-- Brillo pantalla -->
+      <div class="phone-screen-glow"></div>
+
+      <!-- Personaje SVG -->
+      <div class="character-container">
+        <svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="272" rx="55" ry="8" fill="rgba(0,0,0,0.3)"/>
+          <rect x="62" y="128" width="76" height="90" rx="22" fill="url(#bodyG)"/>
+          <rect x="85" y="115" width="30" height="22" rx="10" fill="#FDBCB4"/>
+          <ellipse cx="100" cy="96" rx="40" ry="42" fill="#FDBCB4"/>
+          <path d="M62 88 Q60 55 80 50 Q100 42 120 50 Q140 58 138 88 Q130 65 100 68 Q70 65 62 88Z" fill="#2C1810"/>
+          <path d="M62 88 Q58 100 62 110 Q65 95 68 90Z" fill="#2C1810"/>
+          <path d="M138 88 Q142 100 138 110 Q135 95 132 90Z" fill="#2C1810"/>
+          <ellipse cx="84" cy="95" rx="8" ry="9" fill="white"/>
+          <ellipse cx="84" cy="96" rx="5" ry="6" fill="#3D2B1F"/>
+          <ellipse cx="84" cy="96" rx="3" ry="3.5" fill="#1a1008"/>
+          <ellipse cx="86" cy="94" rx="1.5" ry="1.5" fill="white"/>
+          <ellipse cx="116" cy="95" rx="8" ry="9" fill="white"/>
+          <ellipse cx="116" cy="96" rx="5" ry="6" fill="#3D2B1F"/>
+          <ellipse cx="116" cy="96" rx="3" ry="3.5" fill="#1a1008"/>
+          <ellipse cx="118" cy="94" rx="1.5" ry="1.5" fill="white"/>
+          <rect x="76" y="87" width="16" height="0" rx="7" fill="#FDBCB4">
+            <animate attributeName="height" values="0;0;0;14;0;0;0;0;14;0" dur="6s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="108" y="87" width="16" height="0" rx="7" fill="#FDBCB4">
+            <animate attributeName="height" values="0;0;0;14;0;0;0;0;14;0" dur="6s" repeatCount="indefinite"/>
+          </rect>
+          <path d="M76 84 Q84 80 92 83" stroke="#2C1810" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M108 83 Q116 80 124 84" stroke="#2C1810" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="100" cy="108" rx="4" ry="3" fill="rgba(200,120,100,0.4)"/>
+          <path d="M90 118 Q100 126 110 118" stroke="#C47A6A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="76" cy="112" rx="9" ry="6" fill="rgba(255,150,130,0.25)"/>
+          <ellipse cx="124" cy="112" rx="9" ry="6" fill="rgba(255,150,130,0.25)"/>
+          <rect x="36" y="132" width="28" height="18" rx="9" fill="url(#sleeveG)" transform="rotate(-15 50 141)"/>
+          <ellipse cx="40" cy="155" rx="12" ry="10" fill="#FDBCB4"/>
+          <rect x="136" y="128" width="28" height="22" rx="10" fill="url(#sleeveG)" transform="rotate(20 150 139)"/>
+          <ellipse cx="158" cy="158" rx="14" ry="12" fill="#FDBCB4"/>
+          <rect x="152" y="145" width="6" height="16" rx="3" fill="#FDBCB4" transform="rotate(-10 155 153)"/>
+          <rect x="159" y="143" width="6" height="17" rx="3" fill="#FDBCB4" transform="rotate(-5 162 151)"/>
+          <rect x="166" y="145" width="6" height="15" rx="3" fill="#FDBCB4" transform="rotate(5 169 152)"/>
+          <rect x="172" y="150" width="5" height="13" rx="3" fill="#FDBCB4" transform="rotate(15 174 156)"/>
+          <rect x="138" y="142" width="28" height="48" rx="6" fill="#1a1a2e"/>
+          <rect x="140" y="144" width="24" height="44" rx="5" fill="url(#screenG)"/>
+          <rect x="148" y="143" width="8" height="3" rx="2" fill="#111"/>
+          <rect x="143" y="150" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          <rect x="143" y="156" width="14" height="2" rx="1" fill="rgba(255,255,255,0.2)"/>
+          <rect x="143" y="161" width="18" height="14" rx="2" fill="rgba(45,150,100,0.3)"/>
+          <circle cx="152" cy="168" r="3" fill="rgba(116,198,157,0.9)"/>
+          <circle cx="152" cy="168" r="5" fill="rgba(116,198,157,0.2)"/>
+          <rect x="146" y="178" width="12" height="2" rx="1" fill="rgba(255,255,255,0.2)"/>
+          <rect x="140" y="144" width="24" height="44" rx="5" fill="rgba(116,198,157,0.04)">
+            <animate attributeName="fill" values="rgba(116,198,157,0.04);rgba(116,198,157,0.13);rgba(116,198,157,0.04)" dur="2.5s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="72" y="208" width="24" height="60" rx="12" fill="url(#pantG)"/>
+          <rect x="104" y="208" width="24" height="60" rx="12" fill="url(#pantG)"/>
+          <ellipse cx="84" cy="268" rx="14" ry="7" fill="#2C1810"/>
+          <ellipse cx="116" cy="268" rx="14" ry="7" fill="#2C1810"/>
+          <defs>
+            <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a8a6e"/><stop offset="100%" stop-color="#2d6a4f"/>
+            </linearGradient>
+            <linearGradient id="sleeveG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a8a6e"/><stop offset="100%" stop-color="#2d6a4f"/>
+            </linearGradient>
+            <linearGradient id="pantG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b4332"/><stop offset="100%" stop-color="#0d2818"/>
+            </linearGradient>
+            <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d2028"/><stop offset="100%" stop-color="#0a1a20"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Partículas -->
+      <div id="particles-hero" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;"></div>
+    </div>
+
+    <!-- COLUMNA DERECHA: Texto -->
+    <div class="hero-text fade-up fade-up-1">
+      <div class="hero-eyebrow">Macizo Colombiano · Cauca · Colombia</div>
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Resguardo Indígena Yanacona
+      </div>
+      <h1 class="hero-title">
+        Cómo llegar a
+        <em>Rioblanco</em>
+        <span class="title-line2">Sotará</span>
+      </h1>
+      <p class="hero-desc">
+        Ubicado en el corazón del Macizo Colombiano, Rioblanco te espera con paisajes únicos,
+        tradiciones vivas y una conexión profunda con la naturaleza. Explora la ruta y planea tu visita.
+      </p>
+      <div class="hero-chips">
+        <div class="hero-chip"><i class="fas fa-mountain"></i> 2.800 m de altitud</div>
+        <div class="hero-chip"><i class="fas fa-road"></i> ~60 km desde Popayán</div>
+        <div class="hero-chip"><i class="fas fa-clock"></i> ~2 horas de viaje</div>
+        <div class="hero-chip"><i class="fas fa-leaf"></i> Naturaleza & Cultura</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN SECTION -->
+<div class="main-section">
+  <div class="container">
+
+    <!-- Stats -->
+    <div class="stats-row fade-up fade-up-1">
+      <div class="stat-card">
+        <span class="stat-icon"><i class="fas fa-road"></i></span>
+        <div class="stat-val">~60 km</div>
+        <div class="stat-lbl">Desde Popayán</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon"><i class="fas fa-clock"></i></span>
+        <div class="stat-val">~2 h</div>
+        <div class="stat-lbl">Tiempo estimado</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon"><i class="fas fa-mountain"></i></span>
+        <div class="stat-val">2.800 m</div>
+        <div class="stat-lbl">Altitud promedio</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon"><i class="fas fa-thermometer-half"></i></span>
+        <div class="stat-val">14 – 20°</div>
+        <div class="stat-lbl">Temperatura</div>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="map-wrapper fade-up fade-up-2">
+      <div class="map-header">
+        <div class="map-title">
+          <div class="map-title-dot"></div>
+          <h3>Mapa interactivo de ruta</h3>
+        </div>
+        <div class="map-coord">2.1667° N · 76.6167° O</div>
+      </div>
+      <div id="experience-map"></div>
+      <div class="map-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#4ade80;box-shadow:0 0 8px #4ade80;"></div>
+          Rioblanco Sotará (Destino)
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#60a5fa;box-shadow:0 0 8px #60a5fa;"></div>
+          Popayán (Punto de partida)
+        </div>
+        <div class="legend-item">
+          <div class="legend-line"></div>
+          Ruta aproximada
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="btns-row fade-up fade-up-3">
+      <a href="https://www.google.com/maps/dir/Popayán,+Cauca/Rioblanco,+Sotará,+Cauca"
+         target="_blank" class="btn-primary-custom">
+        <i class="fas fa-map-marked-alt"></i> Ver ruta desde Popayán
+      </a>
+      <button id="openMyLocation" class="btn-outline-custom">
+        <i class="fas fa-location-arrow"></i> Ruta desde mi ubicación
+      </button>
+    </div>
+
+    <!-- Info cards -->
+    <div class="section-label-row">
+      <span>Información de viaje</span>
+    </div>
+    <div class="info-grid fade-up fade-up-4">
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-car"></i></div>
+        <h4>Cómo llegar en vehículo</h4>
+        <ul>
+          <li>Salir de Popayán hacia el sur por la vía Panamericana</li>
+          <li>Tomar la desviación hacia Sotará en El Bordo</li>
+          <li>Continuar por vía destapada hacia Rioblanco</li>
+          <li>Se recomienda vehículo 4×4 para los últimos tramos</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-bus"></i></div>
+        <h4>Transporte público</h4>
+        <ul>
+          <li>Buses desde el terminal de Popayán diariamente</li>
+          <li>Empresas: Sotará, Timbío o Cooperativa del Sur</li>
+          <li>Frecuencia: mañanas y mediodía</li>
+          <li>Precio aproximado: $12.000 – $18.000 COP</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-lightbulb"></i></div>
+        <h4>Recomendaciones</h4>
+        <ul>
+          <li>Llevar ropa abrigada y impermeable</li>
+          <li>Viajar en horas de la mañana para mejor visibilidad</li>
+          <li>Contactar guías locales antes de subir al páramo</li>
+          <li>Llevar alimentos y agua suficiente</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto dedicado a visibilizar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h5>Explorar</h5>
+      <a href="index.html">Cultura</a>
+      <a href="about.html">Gastronomía</a>
+      <a href="service.html">Sitios Turísticos</a>
+      <a href="guide.html">Guías Locales</a>
+      <a href="hospedaje.html">Hospedaje</a>
+    </div>
+    <div class="footer-links">
+      <h5>Contacto</h5>
+      <a href="#">📍 Rioblanco, Sotará, Cauca</a>
+      <a href="#">📞 +57 314 537 4061</a>
+      <a href="#">✉️ guardianes@rioblanco.co</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<script>
+// ════════════════════════════════════════════
+// FUNCIÓN: construir globo Three.js
+// ════════════════════════════════════════════
+function buildEarth(canvasId, sizePx, isLoader) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas || !window.THREE) return;
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(sizePx, sizePx);
+  renderer.setClearColor(0x000000, 0);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.z = 2.5;
+
+  // Textura procedural
+  var ts = isLoader ? 256 : 1024;
+  var tc = document.createElement('canvas');
+  tc.width = ts; tc.height = ts / 2;
+  var ctx = tc.getContext('2d');
+
+  // Océano
+  var og = ctx.createLinearGradient(0, 0, 0, ts / 2);
+  og.addColorStop(0,   '#08246e');
+  og.addColorStop(0.3, '#0c3490');
+  og.addColorStop(0.5, '#0e4aaa');
+  og.addColorStop(0.7, '#0c3490');
+  og.addColorStop(1,   '#08246e');
+  ctx.fillStyle = og;
+  ctx.fillRect(0, 0, ts, ts / 2);
+
+  // Continentes
+  var W = ts, H = ts / 2;
+  var conts = [
+    {x:0.08, y:0.20, w:0.15, h:0.24, c:'#2a7840', r:-0.3},
+    {x:0.15, y:0.48, w:0.10, h:0.24, c:'#1e6e30', r:0.2},
+    {x:0.45, y:0.16, w:0.09, h:0.20, c:'#36883e', r:0.1},
+    {x:0.47, y:0.36, w:0.11, h:0.32, c:'#2c7c38', r:0.0},
+    {x:0.54, y:0.10, w:0.30, h:0.32, c:'#30763c', r:0.15},
+    {x:0.71, y:0.56, w:0.11, h:0.12, c:'#489038', r:0.4},
+  ];
+  conts.forEach(function(c) {
+    ctx.save();
+    ctx.translate(c.x*W + c.w*W/2, c.y*H + c.h*H/2);
+    ctx.rotate(c.r);
+    var g2 = ctx.createRadialGradient(0,0,0, 0,0,c.w*W/2);
+    g2.addColorStop(0, c.c);
+    g2.addColorStop(1, c.c + '99');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.ellipse(0,0, c.w*W/2, c.h*H/2, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Casquetes polares
+  ctx.fillStyle = 'rgba(220,240,255,0.9)';
+  ctx.fillRect(0, 0, W, H*0.06);
+  ctx.fillRect(0, H*0.94, W, H);
+
+  // Nubes (solo globo principal)
+  if (!isLoader) {
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = '#ffffff';
+    for (var i = 0; i < 20; i++) {
+      var cx2 = Math.random()*W, cy2 = Math.random()*H;
+      ctx.beginPath();
+      ctx.ellipse(cx2, cy2, Math.random()*55+15, Math.random()*16+5, Math.random()*Math.PI, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var tex = new THREE.CanvasTexture(tc);
+  var geo = new THREE.SphereGeometry(1, isLoader ? 24 : 64, isLoader ? 16 : 48);
+  var mat = new THREE.MeshPhongMaterial({ map: tex, specular: new THREE.Color(0x224488), shininess: 30 });
+  var globe = new THREE.Mesh(geo, mat);
+  scene.add(globe);
+
+  if (!isLoader) {
+    // Atmósfera exterior
+    var ag = new THREE.SphereGeometry(1.032, 48, 32);
+    var am = new THREE.MeshPhongMaterial({ color: 0x4488ff, transparent: true, opacity: 0.07 });
+    scene.add(new THREE.Mesh(ag, am));
+    // Halo
+    var hg = new THREE.SphereGeometry(1.06, 32, 24);
+    var hm = new THREE.MeshPhongMaterial({ color: 0x2266cc, transparent: true, opacity: 0.035, side: THREE.BackSide });
+    scene.add(new THREE.Mesh(hg, hm));
+  }
+
+  // Luces
+  scene.add(new THREE.AmbientLight(0xffffff, isLoader ? 0.45 : 0.38));
+  var sun = new THREE.DirectionalLight(0xfff8e8, isLoader ? 1.2 : 1.6);
+  sun.position.set(3, 2, 2);
+  scene.add(sun);
+  if (!isLoader) {
+    var fill = new THREE.DirectionalLight(0x3366ff, 0.12);
+    fill.position.set(-3, -1, -2);
+    scene.add(fill);
+  }
+
+  var speed = isLoader ? 0.008 : 0.0018;
+  (function tick() {
+    requestAnimationFrame(tick);
+    globe.rotation.y += speed;
+    renderer.render(scene, camera);
+  })();
+}
+
+// ════════════════════════════════════════════
+// LOADER: mostrar mini-globo, luego ocultar
+// ════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', function() {
+  // Mini globo en loader
+  buildEarth('loader-canvas', 120, true);
+
+  // Ocultar loader tras ~2.8 s
+  setTimeout(function() {
+    var loader = document.getElementById('page-loader');
+    loader.classList.add('hidden');
+    document.body.classList.remove('loading');
+    document.body.classList.add('ready');
+
+    // Construir globo principal después de que el loader desaparece
+    setTimeout(function() {
+      buildEarth('earth-canvas', 320, false);
+    }, 300);
+  }, 2800);
+});
+
+// ════════════════════════════════════════════
+// PARTÍCULAS HÉROE
+// ════════════════════════════════════════════
+(function() {
+  var container = document.getElementById('particles-hero');
+  if (!container) return;
+  var colors = ['rgba(116,198,157,0.7)','rgba(149,213,178,0.5)','rgba(255,255,255,0.4)','rgba(64,145,108,0.6)'];
+  for (var i = 0; i < 22; i++) {
+    (function() {
+      var p = document.createElement('div');
+      var size = Math.random()*5 + 2;
+      var color = colors[Math.floor(Math.random()*colors.length)];
+      p.style.cssText = [
+        'position:absolute','border-radius:50%',
+        'width:'+size+'px','height:'+size+'px',
+        'background:'+color,
+        'left:'+(Math.random()*100)+'%','bottom:-10px',
+        'box-shadow:0 0 '+(size*2)+'px '+color,
+        'animation:particle-float '+(Math.random()*5+4)+'s '+(Math.random()*5)+'s linear infinite'
+      ].join(';');
+      container.appendChild(p);
+    })();
+  }
+})();
+
+// ════════════════════════════════════════════
+// NAVBAR SCROLL
+// ════════════════════════════════════════════
+window.addEventListener('scroll', function() {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+document.getElementById('navToggle').addEventListener('click', function() {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click', function() {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+
+// ════════════════════════════════════════════
+// MAPA LEAFLET
+// ════════════════════════════════════════════
+var rioblanco = [2.1667, -76.6167];
+var popayan   = [2.4448, -76.6122];
+
+var map = L.map('experience-map', {
+  center: [2.3, -76.614], zoom: 10,
+  zoomControl: true, scrollWheelZoom: true
+});
+
+L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenTopoMap contributors', maxZoom: 17, opacity: 0.85
+}).addTo(map);
+
+var iconDestino = L.divIcon({
+  html: '<div style="width:18px;height:18px;border-radius:50%;background:#4ade80;border:3px solid #fff;box-shadow:0 0 0 3px #4ade80,0 0 16px #4ade80;"></div>',
+  iconSize: [18,18], iconAnchor: [9,9], className: ''
+});
+var iconOrigen = L.divIcon({
+  html: '<div style="width:18px;height:18px;border-radius:50%;background:#60a5fa;border:3px solid #fff;box-shadow:0 0 0 3px #60a5fa,0 0 16px #60a5fa;"></div>',
+  iconSize: [18,18], iconAnchor: [9,9], className: ''
+});
+
+L.marker(rioblanco, {icon: iconDestino}).addTo(map)
+  .bindPopup('<div class="popup-inner"><h4>🏔️ Rioblanco Sotará</h4><p>Resguardo Indígena Yanacona<br>Macizo Colombiano, Cauca</p></div>')
+  .openPopup();
+
+L.marker(popayan, {icon: iconOrigen}).addTo(map)
+  .bindPopup('<div class="popup-inner"><h4>🏙️ Popayán</h4><p>Ciudad Blanca de Colombia<br>Punto de partida recomendado</p></div>');
+
+L.polyline([popayan,[2.38,-76.62],[2.33,-76.63],[2.28,-76.625],[2.22,-76.62],rioblanco], {
+  color: '#74c69d', weight: 3, opacity: 0.8, dashArray: '8,8'
+}).addTo(map);
+
+// ════════════════════════════════════════════
+// BOTÓN UBICACIÓN ACTUAL
+// ════════════════════════════════════════════
+document.getElementById('openMyLocation').addEventListener('click', function() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        window.open('https://www.google.com/maps/dir/'+lat+','+lng+'/Rioblanco,+Sotará,+Cauca', '_blank');
+      },
+      function() {
+        alert('No se pudo obtener tu ubicación. Por favor permite el acceso en tu navegador.');
+      }
+    );
+  } else {
+    alert('Tu navegador no soporta geolocalización.');
+  }
+});
+</script><!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10, 25, 15, 0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; transition: height 0.3s; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-sub { display: none; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+  bgMusic.volume  = 0.35;
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+    } else {
+      bgMusic.pause(); musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing');
+    }
+  }
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  bgMusic.addEventListener('pause', () => { musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing'); });
+  bgMusic.addEventListener('play',  () => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); });
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+  }
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+
+</body>
+</html>

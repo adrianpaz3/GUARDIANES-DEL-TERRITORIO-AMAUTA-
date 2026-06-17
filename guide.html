@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Guías Locales — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guías locales del Resguardo Indígena Rioblanco Sotará — Expertos del territorio Yanacona">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    /* ══════════════════════════════════════
+       ESTILOS BASE ORIGINALES — sin tocar
+    ══════════════════════════════════════ */
+    :root{
+      --verde-profundo:#1b4332;--verde-primario:#2d6a4f;--verde-medio:#40916c;
+      --verde-claro:#74c69d;--menta:#95d5b2;--arcilla:#e76f51;--sol:#e9c46a;
+      --arena:#f8f4ee;--blanco:#ffffff;--texto-oscuro:#1a1a2e;--texto-gris:#5a6a5e;
+      --sombra:0 8px 32px rgba(27,67,50,0.18);--sombra-suave:0 4px 16px rgba(27,67,50,0.10);
+      --transicion:0.35s cubic-bezier(.4,0,.2,1);
+      /* Colores cálidos chirimía */
+      --ocre:#c8882a;--terracota:#b5522a;--miel:#e9b44c;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',sans-serif;background:var(--blanco);color:var(--texto-oscuro);overflow-x:hidden;}
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;color:inherit;}
+
+    /* TOPBAR */
+    .topbar{background:var(--verde-profundo);padding:8px 0;font-size:13px;color:rgba(255,255,255,0.75);}
+    .topbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;}
+    .topbar a{color:rgba(255,255,255,0.75);transition:color var(--transicion);}
+    .topbar a:hover{color:var(--menta);}
+    .topbar .contact-info{display:flex;gap:20px;}
+    .topbar .social-links{display:flex;gap:14px;}
+    @media(max-width:640px){.topbar{display:none;}}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(45,106,79,0.12);transition:all var(--transicion);}
+    .navbar.scrolled{box-shadow:0 4px 16px rgba(27,67,50,0.10);}
+    .navbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;}
+    .navbar-brand{display:flex;align-items:center;gap:10px;}
+    .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--verde-primario),var(--verde-claro));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;}
+    .brand-text .main{font-family:'Montserrat',sans-serif;font-weight:900;font-size:17px;color:var(--verde-profundo);}
+    .brand-text .sub{font-size:10px;font-weight:600;color:var(--verde-medio);letter-spacing:2px;text-transform:uppercase;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-link{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--texto-gris);transition:all var(--transicion);position:relative;}
+    .nav-link:hover,.nav-link.active{color:var(--verde-primario);background:rgba(45,106,79,0.07);}
+    .nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--verde-primario);border-radius:2px;}
+    .nav-cta{background:var(--verde-primario);color:white!important;padding:9px 20px;border-radius:24px;font-size:13px;font-weight:700;transition:all var(--transicion);margin-left:8px;}
+    .nav-cta:hover{background:var(--verde-profundo);transform:translateY(-1px);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--verde-profundo);margin:5px 0;border-radius:2px;}
+    @media(max-width:640px){.nav-links{display:none;}.nav-toggle{display:block;}}
+
+    /* MOBILE MENU */
+    .mobile-menu{display:none;position:fixed;inset:0;background:white;z-index:2000;padding:80px 32px 32px;flex-direction:column;gap:8px;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:28px;cursor:pointer;}
+    .mobile-menu a{display:block;padding:14px 16px;font-size:18px;font-weight:700;color:var(--texto-oscuro);border-radius:8px;transition:background var(--transicion);}
+    .mobile-menu a:hover{background:var(--arena);color:var(--verde-primario);}
+
+    /* BASE */
+    section{padding:96px 24px;}
+    .container{max-width:1200px;margin:0 auto;}
+    .section-label{font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--verde-medio);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .section-label::before{content:'';width:28px;height:2px;background:var(--verde-medio);border-radius:2px;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--texto-oscuro);line-height:1.15;margin-bottom:16px;}
+    .section-desc{font-size:16px;color:var(--texto-gris);line-height:1.8;max-width:580px;}
+
+    /* (sección calificación eliminada) */
+
+    /* FOOTER */
+    footer{background:#0a1f14;color:rgba(255,255,255,0.6);padding:80px 24px 0;}
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .footer-brand .logo{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:900;color:white;margin-bottom:14px;}
+    .footer-brand .logo span{color:var(--menta);}
+    .footer-brand p{font-size:14px;line-height:1.7;margin-bottom:20px;}
+    .footer-social{display:flex;gap:10px;}
+    .footer-social a{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:14px;transition:all var(--transicion);}
+    .footer-social a:hover{border-color:var(--menta);color:var(--menta);}
+    .footer-col h5{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:white;margin-bottom:20px;}
+    .footer-col ul li{margin-bottom:10px;}
+    .footer-col ul li a{font-size:14px;transition:color var(--transicion);}
+    .footer-col ul li a:hover{color:var(--menta);}
+    .footer-contact p{font-size:14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+    .footer-contact i{color:var(--menta);margin-top:3px;}
+    .footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+    .footer-bottom a{color:var(--menta);}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}}
+    @media(max-width:640px){.footer-inner{grid-template-columns:1fr;}}
+    .back-top{position:fixed;bottom:28px;right:28px;z-index:999;width:46px;height:46px;border-radius:50%;background:var(--verde-primario);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(16px);transition:all var(--transicion);box-shadow:var(--sombra);}
+    .back-top.visible{opacity:1;transform:translateY(0);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ══════════════════════════════════════════════
+       HERO CHIRIMÍA — Three.js (reemplaza carrusel)
+    ══════════════════════════════════════════════ */
+    #hero-chirimia {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      background: #1a0e05;
+    }
+    #chiriCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    /* Loader */
+    #chiri-loader {
+      position: absolute;
+      inset: 0;
+      background: #1a0e05;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .chiri-loader-icon {
+      font-size: 36px;
+      animation: drumPulse 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes drumPulse { from{transform:scale(1)} to{transform:scale(1.15)} }
+    .chiri-loader-txt {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      color: rgba(200,136,42,0.65);
+      text-transform: uppercase;
+    }
+    .chiri-bar-wrap { width: 150px; height: 1px; background: rgba(200,136,42,0.18); }
+    .chiri-bar { height: 100%; width: 0%; background: linear-gradient(90deg, transparent, #c8882a, transparent); transition: width 0.3s; }
+
+    /* Cinematic bars */
+    .chiri-bars { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .chiri-bar-top, .chiri-bar-bot {
+      position: absolute; left: 0; right: 0;
+      background: #1a0e05;
+      transition: height 1.4s cubic-bezier(0.76,0,0.24,1);
+    }
+    .chiri-bar-top { top: 0; height: 12%; }
+    .chiri-bar-bot { bottom: 0; height: 12%; }
+    .chiri-bars.open .chiri-bar-top,
+    .chiri-bars.open .chiri-bar-bot { height: 0%; }
+
+    /* Color grade — warm golden */
+    .chiri-grade {
+      position: absolute; inset: 0; z-index: 11; pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(30,12,3,0.4) 0%,
+        rgba(80,40,5,0.08) 40%,
+        rgba(15,20,10,0.2) 75%,
+        rgba(10,8,3,0.6) 100%
+      );
+    }
+    .chiri-vignette {
+      position: absolute; inset: 0; z-index: 12; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%,
+        transparent 30%, rgba(8,4,1,0.65) 80%, rgba(5,2,0,0.9) 100%
+      );
+    }
+    .chiri-grain {
+      position: absolute; inset: 0; z-index: 13; pointer-events: none; opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+      animation: grainCh 0.14s steps(1) infinite;
+    }
+    @keyframes grainCh{0%{background-position:0 0}25%{background-position:-38px -12px}50%{background-position:22px 33px}75%{background-position:-12px 52px}100%{background-position:8px -22px}}
+
+    /* Nota musicales flotantes (CSS) */
+    .music-notes-wrap {
+      position: absolute; inset: 0; z-index: 14; pointer-events: none; overflow: hidden;
+    }
+    .mnote {
+      position: absolute;
+      color: rgba(200,136,42,0.55);
+      font-size: 20px;
+      animation: floatNote linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatNote {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-120px) rotate(20deg); opacity: 0; }
+    }
+
+    /* UI texto */
+    .chiri-ui {
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 0 6% 8%;
+      pointer-events: none;
+    }
+    .chiri-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(8px,0.9vw,10px); letter-spacing: 0.42em;
+      color: rgba(200,136,42,0.7); text-transform: uppercase;
+      margin-bottom: 14px; opacity: 0;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chiri-eyebrow::before {
+      content:''; display:inline-block;
+      width:26px; height:1px; background:rgba(200,136,42,0.45); flex-shrink:0;
+    }
+    .chiri-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px,6.5vw,88px); font-weight: 700;
+      color: #fff; line-height: 0.95; letter-spacing: -0.02em;
+      opacity: 0; margin-bottom: 16px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+    .chiri-title em { font-style: italic; color: #e9b44c; }
+    .chiri-sub {
+      font-size: clamp(13px,1.3vw,16px); color: rgba(255,255,255,0.5);
+      font-weight: 300; max-width: 430px; line-height: 1.8;
+      opacity: 0; margin-bottom: 28px; letter-spacing: 0.04em;
+    }
+    .chiri-actions { display: flex; align-items: center; gap: 20px; opacity: 0; pointer-events: all; }
+    .chiri-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(200,136,42,0.12); border: 1px solid rgba(200,136,42,0.35);
+      color: #e9b44c; font-family: 'Montserrat', sans-serif; font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase; padding: 13px 26px;
+      backdrop-filter: blur(8px); transition: all 0.3s; text-decoration: none;
+    }
+    .chiri-btn:hover { background: rgba(200,136,42,0.22); border-color: rgba(200,136,42,0.65); color: #f5cc70; transform: translateX(4px); }
+    .chiri-ghost { font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0.22em;color:rgba(255,255,255,0.3);text-transform:uppercase;cursor:pointer;transition:color 0.3s; }
+    .chiri-ghost:hover{color:rgba(255,255,255,0.65);}
+
+    /* Scroll hint */
+    .chiri-scroll { position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0;pointer-events:none; }
+    .chiri-sdot { width:5px;height:5px;border-radius:50%;background:rgba(200,136,42,0.5);animation:sdotA 1.8s ease-in-out infinite; }
+    .chiri-sdot:nth-child(2){animation-delay:0.3s;opacity:0.3}.chiri-sdot:nth-child(3){animation-delay:0.6s;opacity:0.15}
+    @keyframes sdotA{0%,100%{transform:translateY(0);opacity:0.5}50%{transform:translateY(5px);opacity:1}}
+    .chiri-slbl{font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:0.4em;color:rgba(200,136,42,0.4);text-transform:uppercase;margin-top:3px;}
+
+    /* ══════════════════════════════════════════
+       SECCIÓN EQUIPO — 1 guía + 1 cocinera
+    ══════════════════════════════════════════ */
+    .equipo-section {
+      background: linear-gradient(180deg, var(--verde-profundo) 0%, #0d2818 100%);
+      position: relative; overflow: hidden;
+    }
+    .equipo-section::before {
+      content:''; position:absolute; inset:0; opacity:0.04;
+      background-image:
+        repeating-linear-gradient(45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%),
+        repeating-linear-gradient(-45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%);
+      background-size:28px 28px;
+    }
+    .equipo-section .section-label{color:var(--menta);}
+    .equipo-section .section-label::before{background:var(--menta);}
+    .equipo-section .section-title{color:white;}
+    .equipo-section .section-desc{color:rgba(255,255,255,0.6);}
+
+    /* Grid de 3 columnas centradas */
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 360px));
+      gap: 28px;
+      margin-top: 56px;
+      justify-content: center;
+      position: relative; z-index: 1;
+    }
+    @media(max-width:1000px){
+      .equipo-grid { grid-template-columns: repeat(2, minmax(260px, 400px)); }
+    }
+    @media(max-width:640px){
+      .equipo-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+    }
+
+    /* Tarjeta de persona */
+    .persona-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all var(--transicion);
+      backdrop-filter: blur(8px);
+    }
+    .persona-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--menta);
+      transform: translateY(-10px);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.35);
+    }
+
+    /* Foto */
+    .persona-foto {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #0d2818, #1b4332, #2d6a4f);
+      overflow: hidden;
+      position: relative;
+    }
+    .persona-foto img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .persona-card:hover .persona-foto img { transform: scale(1.06); }
+
+    /* Placeholder si no hay foto */
+    .persona-ph {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .persona-ph-ring {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 2px dashed rgba(149,213,178,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(149,213,178,0.4); font-size: 32px;
+    }
+    .persona-ph-txt {
+      font-size: 10px; color: rgba(149,213,178,0.35);
+      letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    }
+
+    /* Badge de rol sobre la foto */
+    .persona-rol {
+      position: absolute; bottom: 14px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(27,67,50,0.92);
+      border: 1px solid rgba(149,213,178,0.3);
+      color: var(--menta);
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px;
+      white-space: nowrap; backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    /* Info */
+    .persona-info { padding: 28px; }
+
+    .persona-nombre {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 700;
+      color: white; line-height: 1.1; margin-bottom: 4px;
+    }
+    .persona-esp {
+      font-size: 12px; color: var(--menta);
+      font-weight: 700; letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .persona-esp::before {
+      content:''; width:18px; height:2px;
+      background: var(--menta); border-radius: 2px; flex-shrink:0;
+    }
+    .persona-desc {
+      font-size: 14px; color: rgba(255,255,255,0.6);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+
+    /* Divider */
+    .persona-div {
+      height: 1px; background: rgba(255,255,255,0.08);
+      margin-bottom: 18px;
+    }
+
+    /* Contacto */
+    .persona-contacto {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .persona-tel {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      font-weight: 700; font-family: 'Montserrat', sans-serif;
+    }
+    .persona-tel i { color: var(--menta); }
+    .persona-wa {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(37,211,102,0.14);
+      border: 1px solid rgba(37,211,102,0.3);
+      color: #25d166; font-size: 12px; font-weight: 700;
+      padding: 7px 16px; border-radius: 20px;
+      transition: all 0.3s; white-space: nowrap;
+      text-decoration: none;
+    }
+    .persona-wa:hover { background: rgba(37,211,102,0.25); transform: scale(1.04); }
+
+    @media(max-width:540px){
+      .persona-contacto { flex-direction: column; align-items: flex-start; }
+      .persona-info { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── TOPBAR ─── -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3255475340565b535c574172405b5d505e535c515d1c515d">[email&#160;protected]</a></span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link active">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color:var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO CHIRIMÍA — Three.js (reemplaza el carrusel)
+═════════════════════════════════════════════════════════ -->
+<div id="hero-chirimia">
+  <canvas id="chiriCanvas"></canvas>
+
+  <!-- Overlays post-procesado -->
+  <div class="chiri-grade"></div>
+  <div class="chiri-vignette"></div>
+  <div class="chiri-grain"></div>
+
+  <!-- Notas musicales flotantes -->
+  <div class="music-notes-wrap" id="musicNotes"></div>
+
+  <!-- Barras cinematográficas -->
+  <div class="chiri-bars" id="chiriBars">
+    <div class="chiri-bar-top"></div>
+    <div class="chiri-bar-bot"></div>
+  </div>
+
+  <!-- Loader -->
+  <div id="chiri-loader">
+    <div class="chiri-loader-icon">🥁</div>
+    <div class="chiri-loader-txt">Preparando la chirimía</div>
+    <div class="chiri-bar-wrap"><div class="chiri-bar" id="chiriBar"></div></div>
+  </div>
+
+  <!-- Texto UI -->
+  <div class="chiri-ui">
+    <div class="chiri-eyebrow" id="chiriEye">Resguardo Yanacona · Rioblanco Sotará · Macizo Colombiano</div>
+    <h1 class="chiri-title" id="chiriTitle">
+      Conoce a nuestros<br><em>Guías</em> y la mejor<br><em>Chirimía Rioblanqueña</em>
+    </h1>
+    <p class="chiri-sub" id="chiriSub">
+      Sumérgete en la riqueza viva del pueblo Yanacona. Nuestros guías locales te llevarán por senderos sagrados del Macizo, mientras la chirimía tradicional — con su tambor, flauta y maracas — despierta el alma del territorio en cada celebración.
+    </p>
+    <div class="chiri-actions" id="chiriAct">
+      <a href="#equipo" class="chiri-btn">Conoce el equipo <span>→</span></a>
+      <a href="comunidad.html" class="chiri-ghost">Ver comunidad</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="chiri-scroll" id="chiriScroll">
+    <div class="chiri-sdot"></div>
+    <div class="chiri-sdot"></div>
+    <div class="chiri-sdot"></div>
+    <span class="chiri-slbl">Scroll</span>
+  </div>
+</div>
+<!-- FIN HERO CHIRIMÍA -->
+
+<!-- ══════════════════════════════════════════════════════
+     EQUIPO — 1 Guía Local + 1 Cocinera Tradicional
+═════════════════════════════════════════════════════════ -->
+<section class="equipo-section" id="equipo">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center; position:relative; z-index:1;">
+      <div class="section-label" style="justify-content:center;">Nuestro equipo</div>
+      <h2 class="section-title">Las personas del territorio</h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Guardianes del saber ancestral Yanacona. Cada uno lleva en sus manos el conocimiento del territorio, la naturaleza y la gastronomía tradicional.
+      </p>
+    </div>
+
+    <div class="equipo-grid">
+
+      <!-- ── GUÍA LOCAL ── -->
+      <div class="persona-card" data-aos="fade-right">
+        <div class="persona-foto">
+          <!-- Reemplaza src con tu foto del guía -->
+          <img src="img/walter.jpg" alt="Guía local José Miguel" onerror="this.style.display='none'">
+          
+          <div class="persona-rol">🧭 Guía Local</div>
+        </div>
+        <div class="persona-info">
+          <div class="persona-nombre">Walter Maca</div>
+          <div class="persona-esp">Senderismo · Flora · Historia Yanacona</div>
+          <p class="persona-desc">
+            Guía indígena del Resguardo Rioblanco Sotará con más de 4 años liderando recorridos por el Macizo Colombiano. Su nombre en la lengua Yanacona es <strong style="color:var(--menta);">Kechua</strong>. Conoce cada sendero, planta medicinal e historia del territorio.
+          </p>
+          <div class="persona-div"></div>
+          <div class="persona-contacto">
+            <span class="persona-tel"><i class="fas fa-phone"></i> +57 314 537 4061</span>
+            <a href="https://wa.me/573145374061" target="_blank" class="persona-wa">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COCINERA TRADICIONAL ── -->
+      <div class="persona-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="persona-foto">
+          <!-- Reemplaza src con tu foto de la cocinera -->
+          <img src="img/cocinera.jpeg" alt="Cocinera tradicional" onerror="this.style.display='none'">
+          
+          <div class="persona-rol">🍲 Cocinera Tradicional</div>
+        </div>
+        <div class="persona-info">
+          <div class="persona-nombre">Deyssy Chicangana</div>
+          <div class="persona-esp">Gastronomía · Plantas · Saberes ancestrales</div>
+          <p class="persona-desc">
+            Portadora viva de la gastronomía tradicional Yanacona. Prepara mote, colada de quinua, pringapata y otros platos ancestrales con ingredientes cultivados en el resguardo. Su cocina es un acto de identidad y resistencia cultural.
+          </p>
+          <div class="persona-div"></div>
+          <div class="persona-contacto">
+            <span class="persona-tel"><i class="fas fa-phone"></i> +57 3117647909</span>
+            <a href="https://wa.me/573145374061" target="_blank" class="persona-wa">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHIRIMÍA RIOBLANQUEÑA ── -->
+      <div class="persona-card" data-aos="fade-left" data-aos-delay="240">
+        <div class="persona-foto">
+          <!-- Usa la foto Foto_3_-_Chirimia.jpg de tu carpeta img/ -->
+          <img src="img/CHIRIMIA.jpg" alt="Chirimía Rioblanqueña" onerror="this.style.display='none'">
+          
+          <div class="persona-rol">🎶 Chirimía Rioblanqueña</div>
+        </div>
+        <div class="persona-info">
+          <div class="persona-nombre">Chirimía Rioblanqueña</div>
+          <div class="persona-esp">Tambor · Flauta · Maracas · Tradición</div>
+          <p class="persona-desc">
+            La chirimía es el corazón musical del pueblo Yanacona. Este conjunto tradicional anima festividades, rituales y bienvenidas con el sonido del tambor, la flauta y las maracas. Una expresión viva del patrimonio cultural inmaterial del Resguardo Rioblanco.
+          </p>
+          <div class="persona-div"></div>
+          <div class="persona-contacto">
+            <span class="persona-tel"><i class="fas fa-phone"></i> +57 314 537 4061</span>
+            <a href="https://wa.me/573145374061" target="_blank" class="persona-wa">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</p>
+      <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="791e0c180b1d1018171c0a390b10161b1518171a16571a16">[email&#160;protected]</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- AOS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({duration:700, easing:'ease-out-cubic', once:true, offset:60});
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click',  () => document.getElementById('mobileMenu').classList.remove('open'));
+</script>
+
+<!-- ══════════════════════════════════════════════════════
+     THREE.JS — ESCENA CHIRIMÍA ANIMADA
+     Muñecos low-poly tocando: tambor, flauta, maracas
+═════════════════════════════════════════════════════════ -->
+<script>
+/*
+ * Chirimía Three.js — 3 músicos low-poly Yanacona
+ * Instrumento 1: Tambor  | Instrumento 2: Flauta | Instrumento 3: Maracas
+ */
+
+// ─── RENDERER ──────────────────────────────────────────
+const canvas   = document.getElementById('chiriCanvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
+renderer.toneMapping       = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene  = new THREE.Scene();
+scene.background = new THREE.Color(0x1a0e05);
+scene.fog        = new THREE.FogExp2(0x3a1e08, 0.022);
+
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+camera.position.set(0, 5, 18);
+camera.lookAt(0, 2.5, 0);
+
+function resize() {
+  const el = document.getElementById('hero-chirimia');
+  const W = el.clientWidth, H = el.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ─── MATERIALES COMPARTIDOS ────────────────────────────
+const MAT = {
+  skin:    new THREE.MeshLambertMaterial({ color: 0xb5724a }),
+  ruana:   new THREE.MeshLambertMaterial({ color: 0xf0e8d0 }),
+  ruanaDk: new THREE.MeshLambertMaterial({ color: 0xd4c8a8 }),
+  pant:    new THREE.MeshLambertMaterial({ color: 0x3a3028 }),
+  hat:     new THREE.MeshLambertMaterial({ color: 0xe8e0c0 }),
+  hatBand: new THREE.MeshLambertMaterial({ color: 0x7a1818 }),
+  boot:    new THREE.MeshLambertMaterial({ color: 0x282018 }),
+  drum:    new THREE.MeshLambertMaterial({ color: 0x3a6030 }),
+  drumSkin:new THREE.MeshLambertMaterial({ color: 0xd4a870 }),
+  drumRim: new THREE.MeshLambertMaterial({ color: 0x8b1c1c }),
+  flute:   new THREE.MeshLambertMaterial({ color: 0x8b6020 }),
+  maraca:  new THREE.MeshLambertMaterial({ color: 0xc89030 }),
+  maracaH: new THREE.MeshLambertMaterial({ color: 0x7a5018 }),
+  stick:   new THREE.MeshLambertMaterial({ color: 0x7a5020 }),
+  hair:    new THREE.MeshLambertMaterial({ color: 0x1a0e06 }),
+  ground:  new THREE.MeshLambertMaterial({ color: 0x2a4a1a, side: THREE.FrontSide }),
+};
+
+// ─── CONSTRUCTOR DE MÚSICO ─────────────────────────────
+/*
+ * Cada músico es un THREE.Group con:
+ *  .body, .head, .armL, .armR (subgrupos para animación)
+ *  .userData.beat  → contador de ritmo
+ *  .userData.phase → offset de fase para variedad
+ */
+function buildMusician(type) {
+  const root = new THREE.Group();
+
+  // — Piernas —
+  [-0.22, 0.22].forEach(x => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.9, 0.22), MAT.pant);
+    leg.position.set(x, 0.45, 0);
+    leg.castShadow = true;
+    root.add(leg);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.32), MAT.boot);
+    boot.position.set(x, 0.05, 0.05);
+    root.add(boot);
+  });
+
+  // — Torso + ruana —
+  const torso = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.85, 0.45), MAT.ruana);
+  body.position.y = 1.32;
+  body.castShadow = true;
+  torso.add(body);
+  // Ruana draping sides
+  const ruanaL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.7, 0.42), MAT.ruanaDk);
+  ruanaL.position.set(-0.44, 1.28, 0);
+  torso.add(ruanaL);
+  const ruanaR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.7, 0.42), MAT.ruanaDk);
+  ruanaR.position.set(0.44, 1.28, 0);
+  torso.add(ruanaR);
+
+  // — Cuello —
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.2, 8), MAT.skin);
+  neck.position.y = 1.82;
+  neck.castShadow = true;
+  torso.add(neck);
+  root.add(torso);
+
+  // — Cabeza —
+  const headG = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.5, 0.44), MAT.skin);
+  head.position.y = 2.1;
+  head.castShadow = true;
+  headG.add(head);
+  // Cabello
+  const hair = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.18, 0.46), MAT.hair);
+  hair.position.y = 2.32;
+  headG.add(hair);
+  // Sombrero de paja
+  const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.06, 12), MAT.hat);
+  hatBrim.position.y = 2.38;
+  headG.add(hatBrim);
+  const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.3, 12), MAT.hat);
+  hatCrown.position.y = 2.55;
+  headG.add(hatCrown);
+  const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.275, 0.08, 12), MAT.hatBand);
+  hatBand.position.y = 2.41;
+  headG.add(hatBand);
+  // Ojos (esferas pequeñas)
+  [-0.12, 0.12].forEach(x => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), new THREE.MeshLambertMaterial({color:0x1a0e06}));
+    eye.position.set(x, 2.1, 0.22);
+    headG.add(eye);
+  });
+  root.add(headG);
+  root.userData.headG = headG;
+
+  // — Brazos —
+  const armL = new THREE.Group();
+  const armR = new THREE.Group();
+
+  // Brazo izquierdo
+  const uAL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 0.18), MAT.ruana);
+  uAL.position.set(0, -0.27, 0);
+  armL.add(uAL);
+  const handL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.16), MAT.skin);
+  handL.position.set(0, -0.6, 0);
+  armL.add(handL);
+  armL.position.set(-0.48, 1.7, 0);
+  root.add(armL);
+
+  // Brazo derecho
+  const uAR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 0.18), MAT.ruana);
+  uAR.position.set(0, -0.27, 0);
+  armR.add(uAR);
+  const handR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.16), MAT.skin);
+  handR.position.set(0, -0.6, 0);
+  armR.add(handR);
+  armR.position.set(0.48, 1.7, 0);
+  root.add(armR);
+
+  root.userData.armL  = armL;
+  root.userData.armR  = armR;
+  root.userData.torso = torso;
+  root.userData.headG = headG;
+  root.userData.type  = type;
+
+  // — Instrumento específico —
+  if (type === 'drum') {
+    // Tambor atado al frente
+    const drumGroup = new THREE.Group();
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.55, 16), MAT.drum);
+    barrel.rotation.x = Math.PI / 2;
+    drumGroup.add(barrel);
+    const topSkin = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.04, 16), MAT.drumSkin);
+    topSkin.rotation.x = Math.PI / 2;
+    topSkin.position.z = 0.3;
+    drumGroup.add(topSkin);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.04, 8, 20), MAT.drumRim);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.z = 0.3;
+    drumGroup.add(rim);
+    drumGroup.position.set(0, 1.1, 0.55);
+    drumGroup.rotation.x = 0.18;
+    root.add(drumGroup);
+
+    // Palillo en mano derecha
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 6), MAT.stick);
+    stick.position.set(0, -0.3, 0.1);
+    stick.rotation.z = -0.4;
+    armR.add(stick);
+    root.userData.stick = stick;
+    root.userData.drumGroup = drumGroup;
+  }
+
+  if (type === 'flute') {
+    // Flauta travesera (gaita andina)
+    const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 8), MAT.flute);
+    flute.rotation.z = Math.PI / 2;
+    flute.position.set(0.5, -0.3, 0.2);
+    armL.add(flute);
+    // Agujeros decorativos
+    for (let i = 0; i < 5; i++) {
+      const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.06, 6), new THREE.MeshLambertMaterial({color:0x5a3808}));
+      hole.rotation.x = Math.PI / 2;
+      hole.position.set(0.5 + (i - 2) * 0.22, -0.3, 0.24);
+      armL.add(hole);
+    }
+    root.userData.flute = flute;
+    // Postura brazos para flauta
+    armL.rotation.z =  0.5;
+    armL.rotation.x = -0.6;
+    armR.rotation.z = -0.4;
+    armR.rotation.x = -0.5;
+  }
+
+  if (type === 'maraca') {
+    // Dos maracas — una en cada mano
+    function makeMaraca(side) {
+      const mg = new THREE.Group();
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), MAT.maraca);
+      ball.position.y = -0.22;
+      mg.add(ball);
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.45, 8), MAT.maracaH);
+      handle.position.y = -0.55;
+      mg.add(handle);
+      // Decoración líneas
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 6, 16), MAT.stick);
+      band.position.y = -0.22;
+      mg.add(band);
+      return mg;
+    }
+    const mL = makeMaraca('L');
+    mL.position.set(0, -0.55, 0);
+    armL.add(mL);
+    const mR = makeMaraca('R');
+    mR.position.set(0, -0.55, 0);
+    armR.add(mR);
+    root.userData.maracaL = mL;
+    root.userData.maracaR = mR;
+  }
+
+  return root;
+}
+
+// ─── CREAR LOS 3 MÚSICOS ──────────────────────────────
+const musiciansData = [
+  { type: 'maraca', x: -3.0, phase: 0.0,   label: 'Maracas' },
+  { type: 'drum',   x:  0.0, phase: 0.6,   label: 'Tambor' },
+  { type: 'flute',  x:  3.0, phase: 1.2,   label: 'Flauta' },
+];
+
+const musicians = [];
+const musicianGroup = new THREE.Group();
+scene.add(musicianGroup);
+
+musiciansData.forEach(d => {
+  const m = buildMusician(d.type);
+  m.position.set(d.x, -8, 0); // start underground for entrance animation
+  m.userData.phase   = d.phase;
+  m.userData.finalY  = 0;
+  m.scale.setScalar(0);
+  musicianGroup.add(m);
+  musicians.push(m);
+
+  // Small rotation to face slightly toward camera
+  m.rotation.y = d.x * -0.08;
+});
+
+// ─── SUELO / ESCENARIO ────────────────────────────────
+// Plaza de tierra / pasto bajo los músicos
+const groundGeo = new THREE.CircleGeometry(9, 36);
+const ground = new THREE.Mesh(groundGeo, MAT.ground);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+ground.position.y = 0.01;
+scene.add(ground);
+
+// Anillo decorativo exterior (como borde de plaza)
+const ringGeo = new THREE.TorusGeometry(9, 0.12, 8, 48);
+const ring = new THREE.Mesh(ringGeo, new THREE.MeshLambertMaterial({color:0x4a3010}));
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.02;
+scene.add(ring);
+
+// Fondo — montañas simplificadas (bajo poly)
+function addBgMtn(x, z, scale, col) {
+  const geo = new THREE.ConeGeometry(scale, scale * 1.6, 5);
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({color: col, fog: true}));
+  m.position.set(x, scale * 0.8, z);
+  m.rotation.y = Math.random() * Math.PI;
+  scene.add(m);
+}
+addBgMtn(-14, -20, 6,  0x1a3a22);
+addBgMtn( -6, -22, 8,  0x1e4228);
+addBgMtn(  4, -18, 7,  0x22472a);
+addBgMtn( 12, -20, 6,  0x1a3a22);
+addBgMtn(-20, -16, 5,  0x162e1a);
+addBgMtn( 20, -15, 5,  0x162e1a);
+
+// ─── CIELO ────────────────────────────────────────────
+const skyGeo = new THREE.SphereGeometry(150, 24, 12);
+skyGeo.scale(-1,1,1);
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: {
+    topCol:    { value: new THREE.Color(0x0d0805) },
+    botCol:    { value: new THREE.Color(0x3a1e08) },
+    sunCol:    { value: new THREE.Color(0xd48030) },
+    sunPos:    { value: new THREE.Vector3(0.5, 0.3, -1).normalize() },
+  },
+  vertexShader: `varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `
+    uniform vec3 topCol,botCol,sunCol,sunPos; varying vec3 vP;
+    void main(){
+      vec3 d=normalize(vP); float h=d.y*.5+.5;
+      vec3 sky=mix(botCol,topCol,smoothstep(0.2,0.85,h));
+      float sd=max(0.,dot(d,sunPos));
+      sky+=sunCol*pow(sd,14.)*0.8 + sunCol*pow(sd,4.)*0.12;
+      float hz=smoothstep(0.28,0.45,h)*(1.-smoothstep(0.45,0.62,h));
+      sky=mix(sky,vec3(0.55,0.32,0.08),hz*0.35);
+      gl_FragColor=vec4(sky,1.);
+    }`,
+  side: THREE.BackSide
+});
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+// ─── ILUMINACIÓN ──────────────────────────────────────
+// Luz ambiente cálida (tarde / antorcha)
+scene.add(new THREE.AmbientLight(0x7a4820, 1.0));
+
+// Luz principal — sol bajo (hora dorada)
+const sunLight = new THREE.DirectionalLight(0xffa050, 2.5);
+sunLight.position.set(8, 12, 5);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 0.5;
+sunLight.shadow.camera.far = 80;
+sunLight.shadow.camera.left = -15; sunLight.shadow.camera.right = 15;
+sunLight.shadow.camera.top  =  12; sunLight.shadow.camera.bottom = -12;
+sunLight.shadow.bias = -0.001;
+scene.add(sunLight);
+
+// Relleno frío
+const fillL = new THREE.DirectionalLight(0x4060a0, 0.5);
+fillL.position.set(-10, 6, 8);
+scene.add(fillL);
+
+// ─── NOTAS MUSICALES CSS ──────────────────────────────
+const notes   = ['♩','♪','♫','♬','🎵','🎶'];
+const noteWrap = document.getElementById('musicNotes');
+function spawnNote() {
+  const el = document.createElement('div');
+  el.className = 'mnote';
+  el.textContent = notes[Math.floor(Math.random() * notes.length)];
+  el.style.left   = (20 + Math.random() * 60) + '%';
+  el.style.bottom = (20 + Math.random() * 40) + '%';
+  el.style.fontSize = (14 + Math.random() * 14) + 'px';
+  const dur = 3 + Math.random() * 4;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay    = (Math.random() * 2) + 's';
+  noteWrap.appendChild(el);
+  setTimeout(() => el.remove(), (dur + 2) * 1000);
+}
+setInterval(spawnNote, 800);
+
+// ─── ESTADO DE CÁMARA ─────────────────────────────────
+const cs = { px: 0, py: 5, pz: 18, lx: 0, ly: 2.5, lz: 0, mx: 0, my: 0 };
+
+document.getElementById('hero-chirimia').addEventListener('mousemove', e => {
+  const r = document.getElementById('hero-chirimia').getBoundingClientRect();
+  cs.mx = ((e.clientX - r.left) / r.width  - 0.5) * 2;
+  cs.my = ((e.clientY - r.top)  / r.height - 0.5) * 2;
+});
+document.getElementById('hero-chirimia').addEventListener('mouseleave', () => { cs.mx = 0; cs.my = 0; });
+
+// ─── CÁMARA DRIFT ─────────────────────────────────────
+const camPoses = [
+  { px: 0,  py: 5, pz: 18, lx: 0, ly: 2.5, lz: 0 },
+  { px:-3,  py: 4, pz: 16, lx: 0, ly: 2.2, lz: 0 },
+  { px: 3,  py: 4.5, pz: 15, lx: 0, ly: 2.4, lz: 0 },
+  { px: 0,  py: 6, pz: 14, lx: 0, ly: 2.8, lz: 0 },
+];
+let camIdx = 0;
+function driftCam() {
+  camIdx = (camIdx + 1) % camPoses.length;
+  const p = camPoses[camIdx];
+  gsap.to(cs, { px: p.px, py: p.py, pz: p.pz, lx: p.lx, ly: p.ly, lz: p.lz,
+    duration: 9 + Math.random() * 5, ease: 'power1.inOut', onComplete: driftCam });
+}
+
+// ─── FAKE LOADER ──────────────────────────────────────
+function fakeLoad(cb) {
+  let p = 0;
+  const bar = document.getElementById('chiriBar');
+  const iv  = setInterval(() => {
+    p += Math.random() * 22;
+    if (p >= 100) { p = 100; clearInterval(iv); setTimeout(cb, 200); }
+    bar.style.width = p + '%';
+  }, 70);
+}
+
+// ─── ENTRADA ANIMADA ──────────────────────────────────
+function startScene() {
+  // Ocultar loader
+  gsap.to('#chiri-loader', { opacity: 0, duration: 0.7, onComplete: () => {
+    document.getElementById('chiri-loader').style.display = 'none';
+  }});
+
+  // Abrir barras cinematográficas
+  setTimeout(() => document.getElementById('chiriBars').classList.add('open'), 400);
+
+  const tl = gsap.timeline({ delay: 0.9 });
+
+  // 1. Suelo aparece
+  tl.add(() => {
+    gsap.fromTo(ground.material, { opacity: 0 }, { opacity: 1, duration: 1.5 });
+  }, 0);
+
+  // 2. Músicos emergen uno por uno con escalado y rise
+  musicians.forEach((m, i) => {
+    tl.add(() => {
+      gsap.to(m.position, { y: 0, duration: 1.3, ease: 'back.out(1.6)' });
+      gsap.to(m.scale, { x: 1, y: 1, z: 1, duration: 1.1, ease: 'back.out(1.8)' });
+    }, 0.6 + i * 0.55);
+  });
+
+  // 3. Cámara push-in
+  tl.add(() => {
+    gsap.to(cs, { pz: 15, py: 4.5, duration: 4, ease: 'power2.inOut' });
+  }, 0.5);
+
+  // 4. Texto UI aparece
+  tl.add(() => gsap.to('#chiriEye', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }), 2.4);
+  tl.add(() => gsap.fromTo('#chiriTitle', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }), 2.8);
+  tl.add(() => gsap.to('#chiriSub', { opacity: 1, duration: 0.9, ease: 'power2.out' }), 3.3);
+  tl.add(() => {
+    gsap.to('#chiriAct', { opacity: 1, duration: 0.8, ease: 'power2.out' });
+    gsap.to('#chiriScroll', { opacity: 1, duration: 1.0 });
+  }, 3.7);
+
+  // 5. Inicio drift de cámara
+  tl.add(driftCam, 5.0);
+
+  // Pre-state texto
+  gsap.set(['#chiriEye', '#chiriSub', '#chiriAct', '#chiriScroll'], { opacity: 0 });
+  gsap.set('#chiriEye', { y: 20 });
+}
+
+// ─── RENDER LOOP ──────────────────────────────────────
+const clock = new THREE.Clock();
+let smX = 0, smY = 0;
+// BPM del tambor (ritmo chirimía ~120 bpm)
+const BPM = 120;
+const beatInterval = 60 / BPM; // segundos por beat
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t   = clock.getElapsedTime();
+  const beat = (t % beatInterval) / beatInterval; // 0→1 por beat
+
+  // Suavizar mouse
+  smX += (cs.mx - smX) * 0.04;
+  smY += (cs.my - smY) * 0.04;
+
+  // Actualizar cámara
+  camera.position.set(cs.px + smX * 1.8, cs.py + smY * -0.6, cs.pz);
+  camera.lookAt(cs.lx + smX * 0.5, cs.ly + smY * -0.3, cs.lz);
+
+  // Animar cada músico
+  musicians.forEach(m => {
+    const ph  = m.userData.phase;
+    const tp  = m.userData.type;
+    const arm = m.userData.armL;
+    const armR = m.userData.armR;
+    const head = m.userData.headG;
+
+    // Balanceo corporal sutil (todos)
+    m.userData.torso.rotation.z = Math.sin(t * 2.0 + ph) * 0.04;
+    m.rotation.y = Math.sin(t * 0.4 + ph) * 0.06 + (m.position.x * -0.08);
+
+    // Movimiento de cabeza (asintiendo levemente)
+    if (head) head.rotation.x = Math.sin(t * BPM / 30 * Math.PI + ph) * 0.05;
+
+    // — TAMBOR —
+    if (tp === 'drum') {
+      // El brazo derecho golpea al ritmo (bounce)
+      const drumHit = Math.pow(Math.max(0, Math.sin((t + ph * 0.5) * Math.PI * BPM / 30)), 3);
+      armR.rotation.x = -0.3 - drumHit * 0.7;
+      armR.rotation.z = -0.15;
+      // Brazo izquierdo sostiene el otro lado
+      arm.rotation.x = -0.2;
+      arm.rotation.z =  0.2;
+      // Vibración leve del tambor al golpe
+      if (m.userData.drumGroup) {
+        m.userData.drumGroup.position.y = 1.1 + drumHit * 0.02;
+      }
+    }
+
+    // — FLAUTA —
+    if (tp === 'flute') {
+      // Respiración — levantamiento sutil
+      arm.rotation.x  = -0.6 + Math.sin(t * 1.5 + ph) * 0.06;
+      arm.rotation.z  =  0.5 + Math.sin(t * 2.2 + ph) * 0.04;
+      armR.rotation.x = -0.5 + Math.sin(t * 1.8 + ph) * 0.05;
+      armR.rotation.z = -0.4;
+      // Dedos (rotación del antebrazo) simulando digitación
+      if (m.userData.flute) {
+        m.userData.flute.rotation.y = Math.sin(t * 4 + ph) * 0.05;
+      }
+    }
+
+    // — MARACAS —
+    if (tp === 'maraca') {
+      // Sacudir alternando brazos al ritmo
+      const sh = Math.sin(t * Math.PI * BPM / 30 + ph);
+      arm.rotation.x  = -0.3 - Math.max(0, sh) * 0.5;
+      armR.rotation.x = -0.3 - Math.max(0, -sh) * 0.5;
+      arm.rotation.z  =  0.2 + Math.sin(t * 2 + ph) * 0.06;
+      armR.rotation.z = -0.2 - Math.sin(t * 2 + ph) * 0.06;
+    }
+
+    // Renderer render
+  });
+
+  renderer.render(scene, camera);
+}
+
+// ─── INICIO ────────────────────────────────────────────
+fakeLoad(() => {
+  startScene();
+  animate();
+});
+
+</script><!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10, 25, 15, 0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; transition: height 0.3s; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-sub { display: none; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+  bgMusic.volume  = 0.35;
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+    } else {
+      bgMusic.pause(); musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing');
+    }
+  }
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  bgMusic.addEventListener('pause', () => { musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing'); });
+  bgMusic.addEventListener('play',  () => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); });
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+  }
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+
+</body>
+</html>

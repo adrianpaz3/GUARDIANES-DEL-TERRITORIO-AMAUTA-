@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Hospedaje — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hospedaje y transporte en Rioblanco Sotará — Descansa en el corazón del Macizo Colombiano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    /* ===================================
+       VARIABLES Y RESET
+    =================================== */
+    :root {
+      --verde-profundo: #1b4332;
+      --verde-primario: #2d6a4f;
+      --verde-medio:    #40916c;
+      --verde-claro:    #74c69d;
+      --menta:          #95d5b2;
+      --arcilla:        #e76f51;
+      --sol:            #e9c46a;
+      --tierra:         #8b6914;
+      --arena:          #f8f4ee;
+      --blanco:         #ffffff;
+      --texto-oscuro:   #1a1a2e;
+      --texto-gris:     #5a6a5e;
+      --sombra:         0 8px 32px rgba(27,67,50,0.18);
+      --sombra-suave:   0 4px 16px rgba(27,67,50,0.10);
+      --transicion:     0.35s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--blanco); color: var(--texto-oscuro); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===================================
+       TOPBAR
+    =================================== */
+    .topbar { background: var(--verde-profundo); padding: 8px 0; font-size: 13px; color: rgba(255,255,255,0.75); }
+    .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transicion); }
+    .topbar a:hover { color: var(--menta); }
+    .topbar .contact-info { display: flex; gap: 20px; }
+    .topbar .social-links { display: flex; gap: 14px; }
+    @media(max-width:640px) { .topbar { display: none; } }
+
+    /* ===================================
+       NAVBAR
+    =================================== */
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.93); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(45,106,79,0.12); transition: all var(--transicion); }
+    .navbar.scrolled { box-shadow: 0 4px 16px rgba(27,67,50,0.10); }
+    .navbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .navbar-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
+    .brand-text .main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px; color: var(--verde-profundo); }
+    .brand-text .sub { font-size: 10px; font-weight: 600; color: var(--verde-medio); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--texto-gris); transition: all var(--transicion); position: relative; }
+    .nav-link:hover, .nav-link.active { color: var(--verde-primario); background: rgba(45,106,79,0.07); }
+    .nav-link.active::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 20px; height: 2px; background: var(--verde-primario); border-radius: 2px; }
+    .nav-cta { background: var(--verde-primario); color: white !important; padding: 9px 20px; border-radius: 24px; font-size: 13px; font-weight: 700; transition: all var(--transicion); margin-left: 8px; }
+    .nav-cta:hover { background: var(--verde-profundo); transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--verde-profundo); margin: 5px 0; border-radius: 2px; }
+    @media(max-width:640px) { .nav-links { display: none; } .nav-toggle { display: block; } }
+
+    /* MOBILE MENU */
+    .mobile-menu { display: none; position: fixed; inset: 0; background: white; z-index: 2000; padding: 80px 32px 32px; flex-direction: column; gap: 8px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; }
+    .mobile-menu a { display: block; padding: 14px 16px; font-size: 18px; font-weight: 700; color: var(--texto-oscuro); border-radius: 8px; transition: background var(--transicion); }
+    .mobile-menu a:hover { background: var(--arena); color: var(--verde-primario); }
+
+    /* ===================================
+       HERO 3D — PUEBLO CON HOTEL, CHIVA Y CAMIONETA
+    =================================== */
+    .hero-3d {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: linear-gradient(180deg,
+        #a8c8e8 0%,      /* cielo */
+        #c5dff5 25%,     /* cielo claro */
+        #6b9e5e 55%,     /* montañas */
+        #3d7a45 70%,     /* prados */
+        #5a4a2a 85%,     /* tierra / camino */
+        #4a3a20 100%     /* suelo */
+      );
+    }
+
+    /* Canvas SVG para la escena 3D */
+    .scene-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Contenido de texto encima */
+    .hero-3d-content {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+    .hero-3d-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(27,67,50,0.75);
+      border: 1px solid rgba(149,213,178,0.4);
+      color: var(--menta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+    .hero-3d-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s ease forwards;
+    }
+    .hero-3d-title em { color: var(--menta); font-style: italic; }
+    .hero-3d-sub {
+      font-size: clamp(13px, 1.6vw, 17px);
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.9s ease forwards;
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.4);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s ease forwards;
+    }
+    .hero-scroll .wheel { width: 18px; height: 30px; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 9px; display: flex; justify-content: center; padding-top: 4px; }
+    .hero-scroll .wheel::after { content: ''; width: 3px; height: 6px; background: rgba(255,255,255,0.6); border-radius: 2px; animation: scrollBounce 1.5s infinite; }
+
+    /* ===================================
+       BASE SECCIONES
+    =================================== */
+    section { padding: 96px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--verde-medio); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .section-label::before { content: ''; width: 28px; height: 2px; background: var(--verde-medio); border-radius: 2px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 48px); font-weight: 700; color: var(--texto-oscuro); line-height: 1.15; margin-bottom: 16px; }
+    .section-desc { font-size: 16px; color: var(--texto-gris); line-height: 1.8; max-width: 580px; }
+
+    /* ===================================
+       HOSPEDAJE — TARJETA PRINCIPAL
+    =================================== */
+    .hospedaje-section { background: var(--arena); }
+    .hospedaje-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      margin-top: 48px;
+      min-height: 500px;
+    }
+
+    /* Carrusel del hospedaje */
+    .hosp-carousel { position: relative; overflow: hidden; min-height: 420px; background: var(--verde-primario); }
+    .hosp-slides { position: relative; width: 100%; height: 100%; }
+    .hosp-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; cursor: pointer; }
+    .hosp-slide.active { opacity: 1; z-index: 1; }
+    .hosp-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .hosp-slide:hover img { transform: scale(1.03); }
+    /* Placeholder elegante */
+    .hosp-slide-ph {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--verde-profundo), var(--verde-primario));
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .hosp-slide-ph svg { opacity: 0.25; }
+    .hosp-slide-ph span { font-size: 11px; letter-spacing: 2px; color: rgba(149,213,178,0.4); text-transform: uppercase; font-weight: 700; }
+    /* Zoom icon */
+    .hosp-slide::after {
+      content: '\f00e';
+      font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.7);
+      font-size: 30px; color: white; opacity: 0;
+      transition: all 0.3s; pointer-events: none; z-index: 2;
+    }
+    .hosp-slide:hover::after { opacity: 0.85; transform: translate(-50%,-50%) scale(1); }
+    /* Flechas */
+    .hosp-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.88); border: none; font-size: 12px; color: var(--verde-primario); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.2); transition: all 0.3s; }
+    .hosp-arrow:hover { background: var(--verde-primario); color: white; transform: translateY(-50%) scale(1.08); }
+    .hosp-arrow.prev { left: 10px; } .hosp-arrow.next { right: 10px; }
+    /* Dots */
+    .hosp-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+    .hosp-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.45); border: none; cursor: pointer; transition: all 0.3s; }
+    .hosp-dot.active { width: 20px; border-radius: 4px; background: white; }
+    /* Contador */
+    .hosp-counter { position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(0,0,0,0.45); color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-family: 'Montserrat', sans-serif; backdrop-filter: blur(4px); }
+
+    /* Info hospedaje */
+    .hosp-info { padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .hosp-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(45,106,79,0.08); color: var(--verde-primario); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; width: fit-content; }
+    .hosp-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--texto-oscuro); line-height: 1.1; margin-bottom: 16px; }
+    .hosp-desc { font-size: 15px; color: var(--texto-gris); line-height: 1.75; margin-bottom: 28px; }
+    /* Amenidades */
+    .hosp-amenidades { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .hosp-amenidad { display: flex; align-items: center; gap: 6px; background: var(--arena); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--texto-gris); }
+    .hosp-amenidad i { color: var(--verde-medio); font-size: 12px; }
+    /* Precio */
+    .hosp-precio-wrap { background: linear-gradient(135deg, var(--verde-profundo), var(--verde-primario)); border-radius: 16px; padding: 20px 24px; margin-bottom: 24px; }
+    .hosp-precio-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(149,213,178,0.7); margin-bottom: 4px; }
+    .hosp-precio { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 900; color: white; line-height: 1; }
+    .hosp-precio sup { font-size: 16px; vertical-align: super; font-weight: 700; }
+    .hosp-precio span { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.6); margin-left: 4px; }
+    .hosp-precio-nota { font-size: 11px; color: rgba(149,213,178,0.7); margin-top: 6px; }
+    /* Teléfono */
+    .hosp-tel { display: flex; align-items: center; gap: 12px; background: var(--arena); border-radius: 12px; padding: 14px 18px; }
+    .hosp-tel i { font-size: 18px; color: var(--verde-primario); }
+    .hosp-tel .tel-label { font-size: 10px; font-weight: 700; color: var(--texto-gris); letter-spacing: 1px; text-transform: uppercase; }
+    .hosp-tel .tel-num { font-size: 16px; font-weight: 800; color: var(--texto-oscuro); font-family: 'Montserrat', sans-serif; }
+    .hosp-tel a { color: var(--verde-primario); }
+    .hosp-tel a:hover { text-decoration: underline; }
+
+    @media(max-width:900px) {
+      .hospedaje-card { grid-template-columns: 1fr; }
+      .hosp-carousel { min-height: 320px; }
+      .hosp-info { padding: 32px 28px; }
+    }
+
+    /* ===================================
+       MODAL LIGHTBOX
+    =================================== */
+    .lightbox { position: fixed; inset: 0; z-index: 9990; background: rgba(0,0,0,0.94); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; padding: 20px; }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; border-radius: 12px; object-fit: contain; transform: scale(0.9); transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+    .lightbox.open img { transform: scale(1); }
+    .lb-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.12); border: none; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lb-close:hover { background: rgba(255,255,255,0.22); }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.25s; }
+    .lb-prev { left: 14px; } .lb-next { right: 14px; }
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.2); }
+    .lb-caption { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 13px; color: rgba(255,255,255,0.6); font-family: 'Montserrat', sans-serif; letter-spacing: 1px; white-space: nowrap; }
+
+    /* ===================================
+       TRANSPORTE
+    =================================== */
+    .transporte-section { background: var(--blanco); }
+    .transporte-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+
+    /* Card de transporte */
+    .trans-card {
+      background: var(--blanco);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(45,106,79,0.10);
+      box-shadow: var(--sombra-suave);
+      transition: all var(--transicion);
+    }
+    .trans-card:hover { box-shadow: var(--sombra); transform: translateY(-4px); }
+
+    /* Header de la card */
+    .trans-header {
+      background: linear-gradient(135deg, var(--verde-profundo), var(--verde-primario));
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .trans-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%), repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 16px 16px;
+    }
+    .trans-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(149,213,178,0.15); border: 1px solid rgba(149,213,178,0.25); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; position: relative; z-index: 1; }
+    .trans-header h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; color: white; position: relative; z-index: 1; }
+    .trans-header p { font-size: 12px; color: rgba(149,213,178,0.75); position: relative; z-index: 1; letter-spacing: 1px; }
+
+    /* Carrusel de transporte */
+    .trans-carousel { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--verde-profundo); }
+    .trans-slides { position: relative; width: 100%; height: 100%; }
+    .trans-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease; cursor: pointer; }
+    .trans-slide.active { opacity: 1; z-index: 1; }
+    .trans-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .trans-slide:hover img { transform: scale(1.04); }
+    .trans-slide::after { content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.7); font-size: 24px; color: white; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 2; }
+    .trans-slide:hover::after { opacity: 0.8; transform: translate(-50%,-50%) scale(1); }
+    /* Placeholder */
+    .trans-ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .trans-ph-icon { font-size: 52px; opacity: 0.18; }
+    .trans-ph-txt { font-size: 10px; letter-spacing: 2px; color: rgba(149,213,178,0.3); text-transform: uppercase; font-weight: 700; }
+    /* Flechas */
+    .trans-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.85); border: none; font-size: 11px; color: var(--verde-primario); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .trans-arrow:hover { background: var(--verde-primario); color: white; }
+    .trans-arrow.prev { left: 8px; } .trans-arrow.next { right: 8px; }
+    /* Dots */
+    .trans-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 5; }
+    .trans-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.45); border: none; cursor: pointer; transition: all 0.3s; }
+    .trans-dot.active { width: 16px; border-radius: 3px; background: white; }
+
+    /* Info del transporte */
+    .trans-body { padding: 24px; }
+    .trans-desc { font-size: 14px; color: var(--texto-gris); line-height: 1.7; margin-bottom: 20px; }
+    .trans-precio-wrap { background: var(--arena); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .trans-precio-item { }
+    .trans-precio-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-gris); margin-bottom: 2px; }
+    .trans-precio-val { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: var(--verde-primario); }
+    .trans-precio-val span { font-size: 13px; font-weight: 500; color: var(--texto-gris); }
+    .trans-tel { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(45,106,79,0.12); border-radius: 12px; padding: 12px 16px; }
+    .trans-tel i { color: var(--verde-primario); font-size: 16px; }
+    .trans-tel-info .lbl { font-size: 10px; font-weight: 700; color: var(--texto-gris); text-transform: uppercase; letter-spacing: 1px; }
+    .trans-tel-info .num { font-size: 15px; font-weight: 800; color: var(--texto-oscuro); font-family: 'Montserrat', sans-serif; }
+    .trans-tel a { color: var(--verde-primario); }
+    .trans-tel a:hover { text-decoration: underline; }
+
+    @media(max-width:768px) { .transporte-grid { grid-template-columns: 1fr; } }
+
+    /* ===================================
+       FOOTER
+    =================================== */
+    footer { background: #0a1f14; color: rgba(255,255,255,0.6); padding: 80px 24px 0; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand .logo { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; color: white; margin-bottom: 14px; }
+    .footer-brand .logo span { color: var(--menta); }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 14px; transition: all var(--transicion); }
+    .footer-social a:hover { border-color: var(--menta); color: var(--menta); }
+    .footer-col h5 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: white; margin-bottom: 20px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 14px; transition: color var(--transicion); }
+    .footer-col ul li a:hover { color: var(--menta); }
+    .footer-contact p { font-size: 14px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact i { color: var(--menta); margin-top: 3px; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .footer-bottom a { color: var(--menta); }
+    @media(max-width:900px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:640px) { .footer-inner { grid-template-columns: 1fr; } }
+
+    /* BACK TO TOP */
+    .back-top { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; background: var(--verde-primario); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; transform: translateY(16px); transition: all var(--transicion); box-shadow: var(--sombra); }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--verde-profundo); }
+
+    /* ===================================
+       ANIMACIONES
+    =================================== */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+    @keyframes scrollBounce { 0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(10px);} }
+    @keyframes driveIn  { from { transform: translateX(-120%) translateY(0); opacity:0; } to { transform: translateX(0) translateY(0); opacity:1; } }
+    @keyframes driveIn2 { from { transform: translateX(120%) translateY(0); opacity:0; } to { transform: translateX(0) translateY(0); opacity:1; } }
+    @keyframes floatHotel { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+    @keyframes wheelSpin  { from{transform:rotate(0deg);}to{transform:rotate(360deg);} }
+    @keyframes cloudDrift { from{transform:translateX(0);}to{transform:translateX(60px);} }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);} }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link active">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color:var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- =============================================
+     HERO 3D — ESCENA DEL PUEBLO
+============================================= -->
+<div class="hero-3d" id="hero3d">
+
+  <!-- ESCENA SVG 3D PSEUDO-PERSPECTIVA -->
+  <svg class="scene-canvas" id="sceneCanvas" viewBox="0 0 1400 700"
+       xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <!-- Degradados cielo -->
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#6ba3c8"/>
+        <stop offset="55%"  stop-color="#b8d9ee"/>
+        <stop offset="100%" stop-color="#d4eaf7"/>
+      </linearGradient>
+      <!-- Montañas -->
+      <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#4a7c59"/>
+        <stop offset="100%" stop-color="#2d5a38"/>
+      </linearGradient>
+      <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#5a9468"/>
+        <stop offset="100%" stop-color="#3a6e4a"/>
+      </linearGradient>
+      <!-- Suelo -->
+      <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#4a7a38"/>
+        <stop offset="40%"  stop-color="#3d6830"/>
+        <stop offset="100%" stop-color="#2a4a20"/>
+      </linearGradient>
+      <!-- Camino -->
+      <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#7a6a4a"/>
+        <stop offset="100%" stop-color="#5a4e34"/>
+      </linearGradient>
+      <!-- Hotel fachada -->
+      <linearGradient id="hotelFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#f5e8d0"/>
+        <stop offset="100%" stop-color="#e8d5b0"/>
+      </linearGradient>
+      <!-- Hotel lado -->
+      <linearGradient id="hotelSide" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"  stop-color="#c8b88a"/>
+        <stop offset="100%" stop-color="#b8a070"/>
+      </linearGradient>
+      <!-- Techo hotel -->
+      <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#8b4513"/>
+        <stop offset="100%" stop-color="#6b3510"/>
+      </linearGradient>
+      <!-- Chiva colores -->
+      <linearGradient id="chivaBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#e63946"/>
+        <stop offset="100%" stop-color="#c1121f"/>
+      </linearGradient>
+      <!-- Camioneta -->
+      <linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#f0f0f0"/>
+        <stop offset="100%" stop-color="#d8d8d8"/>
+      </linearGradient>
+      <!-- Sombra suave -->
+      <filter id="softShadow">
+        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="rgba(0,0,0,0.35)"/>
+      </filter>
+      <filter id="buildingShadow">
+        <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="rgba(0,0,0,0.4)"/>
+      </filter>
+    </defs>
+
+    <!-- ── FONDO: CIELO ── -->
+    <rect width="1400" height="700" fill="url(#skyGrad)"/>
+
+    <!-- ── NUBES (animan lento) ── -->
+    <g id="clouds" style="animation:cloudDrift 18s ease-in-out infinite alternate;">
+      <ellipse cx="180"  cy="90"  rx="90" ry="28"  fill="white" opacity="0.7"/>
+      <ellipse cx="220"  cy="80"  rx="60" ry="20"  fill="white" opacity="0.8"/>
+      <ellipse cx="150"  cy="95"  rx="50" ry="18"  fill="white" opacity="0.6"/>
+      <ellipse cx="650"  cy="70"  rx="110" ry="30" fill="white" opacity="0.65"/>
+      <ellipse cx="700"  cy="60"  rx="75" ry="22"  fill="white" opacity="0.75"/>
+      <ellipse cx="620"  cy="78"  rx="55" ry="18"  fill="white" opacity="0.5"/>
+      <ellipse cx="1150" cy="85"  rx="95" ry="26"  fill="white" opacity="0.6"/>
+      <ellipse cx="1190" cy="75"  rx="65" ry="20"  fill="white" opacity="0.7"/>
+    </g>
+
+    <!-- ── MONTAÑAS LEJANAS (capa 1 — más oscuras, atrás) ── -->
+    <path d="M0 380 L120 210 L260 310 L380 170 L520 280 L640 150 L780 260 L900 130 L1040 250 L1160 140 L1300 240 L1400 160 L1400 440 L0 440 Z"
+          fill="url(#mtn1)" opacity="0.75"/>
+    <!-- Nieve en picos -->
+    <path d="M380 170 L400 200 L360 200 Z"   fill="white" opacity="0.6"/>
+    <path d="M640 150 L658 182 L622 182 Z"   fill="white" opacity="0.65"/>
+    <path d="M900 130 L920 166 L880 166 Z"   fill="white" opacity="0.7"/>
+    <path d="M1160 140 L1178 172 L1142 172 Z" fill="white" opacity="0.6"/>
+
+    <!-- ── MONTAÑAS MEDIAS (capa 2) ── -->
+    <path d="M-50 430 L100 280 L220 360 L360 240 L480 340 L600 210 L740 320 L860 200 L1000 310 L1120 200 L1260 310 L1400 220 L1400 480 L-50 480 Z"
+          fill="url(#mtn2)" opacity="0.9"/>
+
+    <!-- ── SUELO / PRADO ── -->
+    <path d="M0 520 Q350 480 700 510 Q1050 540 1400 510 L1400 700 L0 700 Z"
+          fill="url(#groundGrad)"/>
+    <!-- Hierba textura -->
+    <path d="M0 530 Q200 515 400 525 Q600 535 800 520 Q1000 505 1200 515 Q1300 520 1400 515 L1400 540 Q1200 530 1000 540 Q800 550 600 540 Q400 530 200 542 Q100 546 0 540 Z"
+          fill="#5a9444" opacity="0.4"/>
+
+    <!-- ── CAMINO CON PERSPECTIVA ── -->
+    <!-- Camino principal (perspectiva) -->
+    <path d="M550 700 L660 520 L740 520 L850 700 Z" fill="url(#roadGrad)"/>
+    <!-- Bordes del camino -->
+    <path d="M555 700 L663 523"  stroke="#8a7a5a" stroke-width="2" opacity="0.5"/>
+    <path d="M845 700 L737 523"  stroke="#8a7a5a" stroke-width="2" opacity="0.5"/>
+    <!-- Línea central punteada -->
+    <line x1="700" y1="520" x2="700" y2="700" stroke="#e8d870" stroke-width="3"
+          stroke-dasharray="18 14" opacity="0.6"/>
+
+    <!-- ── ÁRBOLES LATERALES ── -->
+    <!-- Izquierda -->
+    <g transform="translate(120,400) scale(0.9)">
+      <rect x="-8" y="60" width="16" height="55" fill="#5a3820"/>
+      <ellipse cx="0" cy="50" rx="38" ry="45" fill="#2d6a30" opacity="0.95"/>
+      <ellipse cx="0" cy="35" rx="28" ry="35" fill="#3a7a38" opacity="0.9"/>
+    </g>
+    <g transform="translate(200,420) scale(0.75)">
+      <rect x="-7" y="55" width="14" height="48" fill="#5a3820"/>
+      <ellipse cx="0" cy="45" rx="32" ry="40" fill="#265c28" opacity="0.9"/>
+      <ellipse cx="0" cy="30" rx="24" ry="30" fill="#328a35" opacity="0.85"/>
+    </g>
+    <g transform="translate(310,410) scale(0.82)">
+      <rect x="-7" y="58" width="14" height="50" fill="#5a3820"/>
+      <ellipse cx="0" cy="48" rx="34" ry="42" fill="#2e6e32" opacity="0.9"/>
+    </g>
+    <!-- Derecha -->
+    <g transform="translate(1100,400) scale(0.88)">
+      <rect x="-8" y="60" width="16" height="52" fill="#5a3820"/>
+      <ellipse cx="0" cy="50" rx="36" ry="44" fill="#2d6a30" opacity="0.95"/>
+      <ellipse cx="0" cy="35" rx="26" ry="33" fill="#3a7a38" opacity="0.88"/>
+    </g>
+    <g transform="translate(1200,415) scale(0.78)">
+      <rect x="-7" y="55" width="14" height="48" fill="#5a3820"/>
+      <ellipse cx="0" cy="44" rx="30" ry="38" fill="#265c28" opacity="0.9"/>
+    </g>
+    <g transform="translate(1280,395) scale(0.85)">
+      <rect x="-7" y="58" width="14" height="52" fill="#5a3820"/>
+      <ellipse cx="0" cy="48" rx="33" ry="42" fill="#306030" opacity="0.9"/>
+    </g>
+
+    <!-- ── CASAS DEL PUEBLO (fondo) ── -->
+    <!-- Casa 1 izq -->
+    <g transform="translate(380,360)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="80" height="90" fill="#e8d8b8"/>
+      <polygon points="0,0 40,-30 80,0" fill="#8b4513"/>
+      <rect x="28" y="50" width="24" height="40" fill="#7a6a3a"/>
+      <rect x="8"  y="15" width="20" height="18" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="52" y="15" width="20" height="18" fill="#a8d8f0" opacity="0.8"/>
+    </g>
+    <!-- Casa 2 -->
+    <g transform="translate(490,370)">
+      <rect x="0" y="0" width="70" height="80" fill="#f0e0c0"/>
+      <polygon points="0,0 35,-25 70,0" fill="#c06020"/>
+      <rect x="24" y="45" width="22" height="35" fill="#7a6a3a"/>
+      <rect x="5"  y="12" width="18" height="16" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="47" y="12" width="18" height="16" fill="#a8d8f0" opacity="0.8"/>
+    </g>
+    <!-- Casa 3 derecha del hotel -->
+    <g transform="translate(930,358)">
+      <rect x="0" y="0" width="75" height="85" fill="#e8d5b0"/>
+      <polygon points="0,0 37,-28 75,0" fill="#9a3515"/>
+      <rect x="26" y="48" width="22" height="37" fill="#6a5a2a"/>
+      <rect x="6"  y="12" width="18" height="16" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="50" y="12" width="18" height="16" fill="#a8d8f0" opacity="0.8"/>
+    </g>
+
+    <!-- ── HOTEL PRINCIPAL (3D isométrico pseudo) ── -->
+    <!-- Sombra proyectada -->
+    <ellipse cx="740" cy="512" rx="130" ry="18" fill="rgba(0,0,0,0.28)"/>
+
+    <g id="hotel3d" filter="url(#buildingShadow)"
+       style="animation: floatHotel 5s ease-in-out infinite; transform-origin: 740px 470px;">
+
+      <!-- Lado derecho (face lateral oscura — profundidad) -->
+      <path d="M840 285 L880 305 L880 480 L840 460 Z" fill="url(#hotelSide)"/>
+
+      <!-- Tejado lateral -->
+      <path d="M790 255 L840 275 L880 305 L830 285 Z" fill="#7a3010" opacity="0.85"/>
+
+      <!-- Fachada principal (frente) -->
+      <rect x="640" y="285" width="200" height="175" fill="url(#hotelFront)"/>
+
+      <!-- Tejado principal -->
+      <path d="M620 285 L740 240 L860 285 Z" fill="url(#roofGrad)"/>
+      <!-- Chimenea -->
+      <rect x="760" y="230" width="14" height="28" fill="#6b3510"/>
+      <rect x="757" y="225" width="20" height="8" fill="#5a2a0a"/>
+      <!-- Smoke -->
+      <ellipse cx="767" cy="215" rx="8" ry="10" fill="rgba(200,200,200,0.35)"
+               style="animation:floatHotel 2.5s ease-in-out infinite;"/>
+
+      <!-- Ventanas fachada — fila superior -->
+      <rect x="662" y="305" width="32" height="28" rx="3" fill="#a8d8f0" opacity="0.85"/>
+      <rect x="706" y="305" width="32" height="28" rx="3" fill="#a8d8f0" opacity="0.85"/>
+      <rect x="750" y="305" width="32" height="28" rx="3" fill="#a8d8f0" opacity="0.85"/>
+      <rect x="794" y="305" width="32" height="28" rx="3" fill="#a8d8f0" opacity="0.85"/>
+      <!-- Luz ventanas noche (sutil amarillo) -->
+      <rect x="662" y="305" width="32" height="28" rx="3" fill="#ffe066" opacity="0.25"/>
+      <rect x="750" y="305" width="32" height="28" rx="3" fill="#ffe066" opacity="0.25"/>
+
+      <!-- Ventanas fachada — fila inferior -->
+      <rect x="662" y="355" width="32" height="26" rx="3" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="706" y="355" width="32" height="26" rx="3" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="750" y="355" width="32" height="26" rx="3" fill="#a8d8f0" opacity="0.8"/>
+      <rect x="794" y="355" width="32" height="26" rx="3" fill="#a8d8f0" opacity="0.8"/>
+
+      <!-- Puerta principal -->
+      <rect x="706" y="400" width="68" height="60" rx="4" fill="#5a3a18"/>
+      <rect x="708" y="402" width="32" height="56" rx="3" fill="#7a5028"/>
+      <rect x="742" y="402" width="30" height="56" rx="3" fill="#7a5028"/>
+      <!-- Marcos de puerta -->
+      <rect x="704" y="398" width="72" height="4" rx="2" fill="#8b6030"/>
+      <!-- Cartel hotel -->
+      <rect x="685" y="380" width="110" height="18" rx="4" fill="#1b4332"/>
+      <text x="740" y="393" text-anchor="middle" font-family="Montserrat,sans-serif"
+            font-size="9" font-weight="700" fill="#95d5b2" letter-spacing="2">HOTEL</text>
+
+      <!-- Balcón central -->
+      <rect x="700" y="340" width="80" height="12" rx="2" fill="#c8a870"/>
+      <line x1="700" y1="340" x2="700" y2="355" stroke="#c8a870" stroke-width="2"/>
+      <line x1="720" y1="340" x2="720" y2="355" stroke="#c8a870" stroke-width="2"/>
+      <line x1="740" y1="340" x2="740" y2="355" stroke="#c8a870" stroke-width="2"/>
+      <line x1="760" y1="340" x2="760" y2="355" stroke="#c8a870" stroke-width="2"/>
+      <line x1="780" y1="340" x2="780" y2="355" stroke="#c8a870" stroke-width="2"/>
+
+      <!-- Líneas de piso (profundidad) -->
+      <line x1="640" y1="345" x2="840" y2="345" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+      <line x1="640" y1="395" x2="840" y2="395" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+
+      <!-- Bandera -->
+      <line x1="740" y1="240" x2="740" y2="210" stroke="#5a3010" stroke-width="2"/>
+      <path d="M740 210 L765 218 L740 226 Z" fill="#e63946"/>
+    </g>
+
+    <!-- ── FAROLES DEL PUEBLO ── -->
+    <g transform="translate(460,450)">
+      <rect x="-3" y="0" width="6" height="55" fill="#5a4a2a"/>
+      <rect x="-12" y="-8" width="24" height="12" rx="2" fill="#7a6a3a"/>
+      <rect x="-8" y="-20" width="16" height="12" rx="1" fill="#f0d870" opacity="0.8"/>
+    </g>
+    <g transform="translate(940,448)">
+      <rect x="-3" y="0" width="6" height="55" fill="#5a4a2a"/>
+      <rect x="-12" y="-8" width="24" height="12" rx="2" fill="#7a6a3a"/>
+      <rect x="-8" y="-20" width="16" height="12" rx="1" fill="#f0d870" opacity="0.8"/>
+    </g>
+
+    <!-- ── DEGRADADOS EXTRA PARA VEHÍCULOS REALISTAS ── -->
+    <defs>
+      <!-- Chiva gradientes adicionales -->
+      <linearGradient id="chivaBodyReal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#e84040"/>
+        <stop offset="40%"  stop-color="#c0271f"/>
+        <stop offset="100%" stop-color="#8b1a14"/>
+      </linearGradient>
+      <linearGradient id="chivaRoof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#d4a017"/>
+        <stop offset="100%" stop-color="#a07808"/>
+      </linearGradient>
+      <linearGradient id="chivaGlass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#c8e8ff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#7ab8e8" stop-opacity="0.7"/>
+      </linearGradient>
+      <linearGradient id="chivaBumper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#888"/>
+        <stop offset="100%" stop-color="#444"/>
+      </linearGradient>
+      <linearGradient id="tireGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"   stop-color="#2a2a2a"/>
+        <stop offset="100%" stop-color="#111"/>
+      </linearGradient>
+      <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"   stop-color="#ccc"/>
+        <stop offset="50%"  stop-color="#fff"/>
+        <stop offset="100%" stop-color="#888"/>
+      </linearGradient>
+      <radialGradient id="glassShine" cx="30%" cy="25%" r="60%">
+        <stop offset="0%"   stop-color="white" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="white" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Camioneta gradientes -->
+      <linearGradient id="truckBodyReal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#f5f5f5"/>
+        <stop offset="35%"  stop-color="#e8e8e8"/>
+        <stop offset="100%" stop-color="#c8c8c8"/>
+      </linearGradient>
+      <linearGradient id="truckCabin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#eeeeee"/>
+        <stop offset="100%" stop-color="#cccccc"/>
+      </linearGradient>
+      <linearGradient id="truckBed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#d8d8d8"/>
+        <stop offset="100%" stop-color="#b0b0b0"/>
+      </linearGradient>
+      <linearGradient id="truckGlass" x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0%"   stop-color="#d0ecff" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#7ab8e8" stop-opacity="0.75"/>
+      </linearGradient>
+      <linearGradient id="headlightGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#fffde0"/>
+        <stop offset="100%" stop-color="#ffe080"/>
+      </linearGradient>
+      <radialGradient id="headlightGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#fffde0" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#ffe080" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="vehicleShadow">
+        <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.45)"/>
+      </filter>
+      <filter id="glowLight">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- ══════════════════════════════════════════
+         CHIVA COLOMBIANA — DETALLADA Y REALISTA
+    ══════════════════════════════════════════ -->
+    <g id="chiva" style="animation: driveIn 1.8s 0.8s cubic-bezier(.16,1,.3,1) both; transform-origin: 280px 490px;" filter="url(#vehicleShadow)">
+      <g transform="translate(100,440)">
+
+        <!-- Sombra suelo -->
+        <ellipse cx="148" cy="82" rx="128" ry="11" fill="rgba(0,0,0,0.28)" opacity="0.6"/>
+
+        <!-- ── CARROCERÍA TRASERA (cuerpo bus) ── -->
+        <!-- Cuerpo principal -->
+        <rect x="42" y="8" width="210" height="58" rx="5" fill="url(#chivaBodyReal)"/>
+        <!-- Franja amarilla superior -->
+        <rect x="42" y="8"  width="210" height="12" rx="5" fill="#f4c430"/>
+        <rect x="42" y="14" width="210" height="6"  fill="#f4c430"/>
+        <!-- Franja azul -->
+        <rect x="42" y="20" width="210" height="7" fill="#1a6fad"/>
+        <!-- Franja verde -->
+        <rect x="42" y="55" width="210" height="5" fill="#1a8c3a"/>
+        <!-- Franja blanca inferior -->
+        <rect x="42" y="60" width="210" height="6" fill="#f0f0f0"/>
+
+        <!-- Estructura madera lateral (típica chiva) — listones verticales -->
+        <rect x="44"  y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="62"  y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="80"  y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="98"  y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="116" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="134" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="152" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="170" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="188" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="206" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="224" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.5"/>
+        <rect x="242" y="27" width="3" height="28" rx="1" fill="#8b4010" opacity="0.45"/>
+
+        <!-- Ventanas laterales (arco típico chiva) -->
+        <rect x="50"  y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="50"  y="28" width="20" height="20" rx="3" fill="url(#glassShine)"/>
+        <rect x="76"  y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="76"  y="28" width="20" height="20" rx="3" fill="url(#glassShine)"/>
+        <rect x="102" y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="102" y="28" width="20" height="20" rx="3" fill="url(#glassShine)"/>
+        <rect x="128" y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="128" y="28" width="20" height="20" rx="3" fill="url(#glassShine)"/>
+        <rect x="154" y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="154" y="28" width="20" height="20" rx="3" fill="url(#glassShine)"/>
+        <rect x="180" y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="206" y="28" width="20" height="20" rx="3" fill="url(#chivaGlass)"/>
+        <rect x="232" y="28" width="16" height="20" rx="3" fill="url(#chivaGlass)"/>
+
+        <!-- Decoraciones florales/geométricas típicas chiva -->
+        <circle cx="63"  cy="12" r="4" fill="#e63946"/>
+        <circle cx="63"  cy="12" r="2" fill="#fff"/>
+        <circle cx="80"  cy="12" r="4" fill="#2ecc71"/>
+        <circle cx="80"  cy="12" r="2" fill="#fff"/>
+        <circle cx="97"  cy="12" r="4" fill="#f4c430"/>
+        <circle cx="97"  cy="12" r="2" fill="#fff"/>
+        <circle cx="114" cy="12" r="4" fill="#9b59b6"/>
+        <circle cx="114" cy="12" r="2" fill="#fff"/>
+        <circle cx="131" cy="12" r="4" fill="#e63946"/>
+        <circle cx="131" cy="12" r="2" fill="#fff"/>
+        <circle cx="148" cy="12" r="4" fill="#2ecc71"/>
+        <circle cx="148" cy="12" r="2" fill="#fff"/>
+        <circle cx="165" cy="12" r="4" fill="#f4c430"/>
+        <circle cx="165" cy="12" r="2" fill="#fff"/>
+        <circle cx="182" cy="12" r="4" fill="#e63946"/>
+        <circle cx="182" cy="12" r="2" fill="#fff"/>
+        <circle cx="199" cy="12" r="4" fill="#9b59b6"/>
+        <circle cx="199" cy="12" r="2" fill="#fff"/>
+        <circle cx="216" cy="12" r="4" fill="#2ecc71"/>
+        <circle cx="216" cy="12" r="2" fill="#fff"/>
+        <circle cx="233" cy="12" r="4" fill="#f4c430"/>
+        <circle cx="233" cy="12" r="2" fill="#fff"/>
+
+        <!-- Letrero central -->
+        <rect x="90" y="54" width="96" height="10" rx="2" fill="#1a1a1a" opacity="0.7"/>
+        <text x="138" y="62" text-anchor="middle" font-family="sans-serif"
+              font-size="6.5" font-weight="800" fill="#f4c430" letter-spacing="1">RIOBLANCO · SOTARÁ</text>
+
+        <!-- ── CABINA DELANTERA ── -->
+        <!-- Cuerpo cabina -->
+        <path d="M0 6 Q2 0 12 0 L45 0 L45 66 L0 66 Z" fill="#b02020"/>
+        <!-- Techo cabina redondeado -->
+        <path d="M2 0 Q20 -14 44 -8 L44 0 L2 0 Z" fill="#c8a020"/>
+        <!-- Parabrisas (inclinado, con reflejo) -->
+        <path d="M6 2 L42 2 L42 36 Q38 38 6 38 Z" fill="url(#chivaGlass)"/>
+        <path d="M6 2 L42 2 L42 36 Q38 38 6 38 Z" fill="url(#glassShine)"/>
+        <!-- Marcos parabrisas -->
+        <path d="M6 2 L42 2 L42 36 Q38 38 6 38 Z" fill="none" stroke="#8b1a14" stroke-width="2"/>
+        <!-- División central parabrisas -->
+        <line x1="24" y1="2" x2="24" y2="38" stroke="#8b1a14" stroke-width="1.5"/>
+        <!-- Retrovisor -->
+        <rect x="-8" y="8" width="10" height="6" rx="1" fill="#888"/>
+        <rect x="-7" y="9" width="8"  height="4" rx="1" fill="#c0d8e8" opacity="0.8"/>
+
+        <!-- Parrilla delantera -->
+        <rect x="0" y="38" width="46" height="14" rx="2" fill="#7a1010"/>
+        <!-- Líneas parrilla -->
+        <line x1="0" y1="42" x2="46" y2="42" stroke="#600" stroke-width="1.2"/>
+        <line x1="0" y1="46" x2="46" y2="46" stroke="#600" stroke-width="1.2"/>
+        <line x1="8"  y1="38" x2="8"  y2="52" stroke="#600" stroke-width="1"/>
+        <line x1="16" y1="38" x2="16" y2="52" stroke="#600" stroke-width="1"/>
+        <line x1="24" y1="38" x2="24" y2="52" stroke="#600" stroke-width="1"/>
+        <line x1="32" y1="38" x2="32" y2="52" stroke="#600" stroke-width="1"/>
+        <line x1="40" y1="38" x2="40" y2="52" stroke="#600" stroke-width="1"/>
+        <!-- Faros delanteros -->
+        <rect x="2"  y="38" width="10" height="8" rx="2" fill="url(#headlightGrad)"/>
+        <rect x="2"  y="38" width="10" height="8" rx="2" fill="url(#headlightGlow)" opacity="0.7"/>
+        <rect x="34" y="38" width="10" height="8" rx="2" fill="url(#headlightGrad)"/>
+        <!-- Parachoques delantero cromado -->
+        <rect x="-4" y="50" width="52" height="10" rx="3" fill="url(#chivaBumper)"/>
+        <rect x="-4" y="50" width="52" height="4"  rx="3" fill="rgba(255,255,255,0.25)"/>
+        <!-- Matrícula -->
+        <rect x="8" y="53" width="28" height="6" rx="1" fill="#f0f0f0"/>
+        <text x="22" y="58" text-anchor="middle" font-family="sans-serif" font-size="4" fill="#333">ABC 123</text>
+
+        <!-- ── RUEDA DELANTERA ── -->
+        <circle cx="30"  cy="74" r="19" fill="url(#tireGrad)"/>
+        <!-- Banda de rodadura -->
+        <circle cx="30"  cy="74" r="19" fill="none" stroke="#111" stroke-width="3" opacity="0.5"/>
+        <circle cx="30"  cy="74" r="15" fill="#222"/>
+        <circle cx="30"  cy="74" r="13" fill="url(#rimGrad)"/>
+        <!-- Rayos llanta -->
+        <line x1="30" y1="61" x2="30" y2="67" stroke="#888" stroke-width="2.5"/>
+        <line x1="30" y1="81" x2="30" y2="87" stroke="#888" stroke-width="2.5"/>
+        <line x1="17" y1="74" x2="23" y2="74" stroke="#888" stroke-width="2.5"/>
+        <line x1="37" y1="74" x2="43" y2="74" stroke="#888" stroke-width="2.5"/>
+        <line x1="21" y1="65" x2="25" y2="69" stroke="#888" stroke-width="2"/>
+        <line x1="35" y1="79" x2="39" y2="83" stroke="#888" stroke-width="2"/>
+        <line x1="39" y1="65" x2="35" y2="69" stroke="#888" stroke-width="2"/>
+        <line x1="25" y1="79" x2="21" y2="83" stroke="#888" stroke-width="2"/>
+        <!-- Tuerca central -->
+        <circle cx="30" cy="74" r="4" fill="#666"/>
+        <circle cx="30" cy="74" r="2" fill="#aaa"/>
+
+        <!-- ── RUEDA TRASERA ── -->
+        <circle cx="215" cy="74" r="19" fill="url(#tireGrad)"/>
+        <circle cx="215" cy="74" r="19" fill="none" stroke="#111" stroke-width="3" opacity="0.5"/>
+        <circle cx="215" cy="74" r="15" fill="#222"/>
+        <circle cx="215" cy="74" r="13" fill="url(#rimGrad)"/>
+        <line x1="215" y1="61" x2="215" y2="67" stroke="#888" stroke-width="2.5"/>
+        <line x1="215" y1="81" x2="215" y2="87" stroke="#888" stroke-width="2.5"/>
+        <line x1="202" y1="74" x2="208" y2="74" stroke="#888" stroke-width="2.5"/>
+        <line x1="222" y1="74" x2="228" y2="74" stroke="#888" stroke-width="2.5"/>
+        <line x1="206" y1="65" x2="210" y2="69" stroke="#888" stroke-width="2"/>
+        <line x1="220" y1="79" x2="224" y2="83" stroke="#888" stroke-width="2"/>
+        <line x1="224" y1="65" x2="220" y2="69" stroke="#888" stroke-width="2"/>
+        <line x1="210" y1="79" x2="206" y2="83" stroke="#888" stroke-width="2"/>
+        <circle cx="215" cy="74" r="4" fill="#666"/>
+        <circle cx="215" cy="74" r="2" fill="#aaa"/>
+
+        <!-- Carrocería posterior -->
+        <rect x="248" y="8" width="8" height="58" rx="2" fill="#901818"/>
+        <!-- Luz trasera -->
+        <rect x="248" y="12" width="8" height="10" rx="1" fill="#e63946" opacity="0.9"/>
+        <rect x="248" y="14" width="8" height="6"  rx="1" fill="#ff6b6b"/>
+        <!-- Parachoques trasero -->
+        <rect x="248" y="52" width="10" height="10" rx="2" fill="url(#chivaBumper)"/>
+
+        <!-- Brillo superior carrocería -->
+        <rect x="42" y="26" width="208" height="4" rx="2" fill="rgba(255,255,255,0.12)"/>
+      </g>
+    </g>
+
+    <!-- ══════════════════════════════════════════
+         CAMIONETA PICKUP BLANCA — DETALLADA
+    ══════════════════════════════════════════ -->
+    <g id="camioneta" style="animation: driveIn2 2s 1.2s cubic-bezier(.16,1,.3,1) both; transform-origin: 1050px 488px;" filter="url(#vehicleShadow)">
+      <g transform="translate(940,450)">
+
+        <!-- Sombra suelo -->
+        <ellipse cx="115" cy="78" rx="108" ry="10" fill="rgba(0,0,0,0.25)" opacity="0.6"/>
+
+        <!-- ── BATEA TRASERA ── -->
+        <!-- Pared trasera batea -->
+        <rect x="130" y="14" width="102" height="48" rx="3" fill="url(#truckBed)"/>
+        <!-- Interior batea -->
+        <rect x="132" y="16" width="98" height="42" rx="2" fill="#b8b8b8"/>
+        <!-- Costillas batea -->
+        <rect x="136" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="150" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="164" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="178" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="192" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="206" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <rect x="220" y="16" width="3" height="42" fill="#a0a0a0"/>
+        <!-- Borde batea superior -->
+        <rect x="128" y="10" width="106" height="6" rx="2" fill="#c8c8c8"/>
+        <!-- Portón batea (línea de apertura) -->
+        <line x1="132" y1="54" x2="228" y2="54" stroke="#999" stroke-width="1.5"/>
+        <!-- Manija portón -->
+        <rect x="170" y="51" width="20" height="4" rx="2" fill="#888"/>
+        <!-- Luz trasera -->
+        <rect x="128" y="14" width="6" height="20" rx="2" fill="#e63946"/>
+        <rect x="128" y="14" width="6" height="10" rx="2" fill="#ff8888" opacity="0.8"/>
+
+        <!-- ── CABINA ── -->
+        <!-- Carrocería cabina base -->
+        <rect x="10" y="14" width="126" height="48" rx="5" fill="url(#truckBodyReal)"/>
+        <!-- Techo redondeado -->
+        <path d="M18 14 Q18 -2 100 -4 Q124 -4 130 14 Z" fill="url(#truckCabin)"/>
+        <path d="M18 14 Q18 -2 100 -4 Q124 -4 130 14 Z" fill="rgba(255,255,255,0.2)"/>
+
+        <!-- Parabrisas -->
+        <path d="M22 13 Q22 2 98 0 Q122 0 126 13 Z" fill="url(#truckGlass)"/>
+        <path d="M22 13 Q22 2 98 0 Q122 0 126 13 Z" fill="url(#glassShine)"/>
+        <!-- Marco parabrisas -->
+        <path d="M22 13 Q22 2 98 0 Q122 0 126 13 Z" fill="none" stroke="#bbb" stroke-width="2"/>
+        <!-- División parabrisas -->
+        <line x1="74" y1="1" x2="74" y2="13" stroke="#bbb" stroke-width="1.5"/>
+        <!-- Limpiaparabrisas -->
+        <line x1="30" y1="12" x2="68" y2="6"  stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="80" y1="6"  x2="118" y2="12" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Ventana lateral trasera cabina -->
+        <rect x="100" y="6"  width="28" height="22" rx="3" fill="url(#truckGlass)"/>
+        <rect x="100" y="6"  width="28" height="22" rx="3" fill="url(#glassShine)"/>
+        <rect x="100" y="6"  width="28" height="22" rx="3" fill="none" stroke="#bbb" stroke-width="1.5"/>
+        <!-- Línea separación puertas cabina -->
+        <line x1="98" y1="14" x2="98" y2="62" stroke="#c0c0c0" stroke-width="1.5"/>
+        <!-- Manija puerta delantera -->
+        <rect x="60" y="38" width="18" height="4" rx="2" fill="#aaa"/>
+        <rect x="61" y="37" width="16" height="2" rx="1" fill="#ccc"/>
+        <!-- Manija puerta trasera -->
+        <rect x="105" y="38" width="16" height="4" rx="2" fill="#aaa"/>
+        <rect x="106" y="37" width="14" height="2" rx="1" fill="#ccc"/>
+
+        <!-- Retrovisor -->
+        <rect x="6" y="16" width="10" height="6" rx="2" fill="#d0d0d0"/>
+        <rect x="7" y="17" width="8"  height="4" rx="1" fill="#b0ccdd" opacity="0.85"/>
+        <!-- Espejo triangular lateral -->
+        <polygon points="5,14 16,14 16,22" fill="#c0c0c0"/>
+
+        <!-- Frente cabina -->
+        <!-- Hood / capó con línea central -->
+        <rect x="0" y="14" width="14" height="48" rx="3" fill="url(#truckBodyReal)"/>
+        <line x1="0" y1="30" x2="14" y2="30" stroke="#d8d8d8" stroke-width="1"/>
+        <!-- Parrilla cromada -->
+        <rect x="0" y="36" width="14" height="20" rx="2" fill="#888"/>
+        <rect x="0" y="36" width="14" height="4"  rx="1" fill="#aaa"/>
+        <rect x="0" y="42" width="14" height="4"  rx="1" fill="#aaa"/>
+        <rect x="0" y="48" width="14" height="4"  rx="1" fill="#aaa"/>
+        <line x1="7" y1="36" x2="7" y2="56" stroke="#999" stroke-width="1"/>
+        <!-- Faros delanteros (dobles) -->
+        <rect x="0" y="16" width="13" height="8" rx="2" fill="url(#headlightGrad)"/>
+        <rect x="0" y="16" width="13" height="8" rx="2" fill="url(#headlightGlow)" opacity="0.8"/>
+        <rect x="0" y="26" width="13" height="6" rx="2" fill="#ffcc44" opacity="0.5"/>
+        <!-- Parachoques delantero cromado -->
+        <rect x="-5" y="54" width="20" height="8" rx="3" fill="url(#chivaBumper)"/>
+        <rect x="-5" y="54" width="20" height="3" rx="2" fill="rgba(255,255,255,0.3)"/>
+        <!-- Matrícula -->
+        <rect x="0" y="57" width="10" height="5" rx="1" fill="#f0f0f0"/>
+        <text x="5" y="61" text-anchor="middle" font-family="sans-serif" font-size="3" fill="#333">XYZ 09</text>
+
+        <!-- Línea de cintura (estilo pickup) -->
+        <line x1="10" y1="30" x2="232" y2="30" stroke="rgba(180,180,180,0.8)" stroke-width="1.5"/>
+        <!-- Brillo superior carrocería -->
+        <rect x="10" y="15" width="120" height="5" rx="2" fill="rgba(255,255,255,0.35)"/>
+        <rect x="130" y="11" width="102" height="3" rx="1" fill="rgba(255,255,255,0.25)"/>
+
+        <!-- ── RUEDA DELANTERA ── -->
+        <circle cx="48"  cy="70" r="20" fill="url(#tireGrad)"/>
+        <circle cx="48"  cy="70" r="20" fill="none" stroke="#0a0a0a" stroke-width="3.5" opacity="0.6"/>
+        <circle cx="48"  cy="70" r="15" fill="#1e1e1e"/>
+        <circle cx="48"  cy="70" r="13" fill="url(#rimGrad)"/>
+        <!-- Rayos 5 puntos -->
+        <line x1="48" y1="57" x2="48" y2="64" stroke="#999" stroke-width="3"/>
+        <line x1="48" y1="76" x2="48" y2="83" stroke="#999" stroke-width="3"/>
+        <line x1="35" y1="70" x2="42" y2="70" stroke="#999" stroke-width="3"/>
+        <line x1="54" y1="70" x2="61" y2="70" stroke="#999" stroke-width="3"/>
+        <line x1="39" y1="61" x2="43" y2="65" stroke="#999" stroke-width="2.5"/>
+        <line x1="53" y1="75" x2="57" y2="79" stroke="#999" stroke-width="2.5"/>
+        <line x1="57" y1="61" x2="53" y2="65" stroke="#999" stroke-width="2.5"/>
+        <line x1="43" y1="75" x2="39" y2="79" stroke="#999" stroke-width="2.5"/>
+        <circle cx="48" cy="70" r="5" fill="#555"/>
+        <circle cx="48" cy="70" r="2.5" fill="#aaa"/>
+
+        <!-- ── RUEDA TRASERA ── -->
+        <circle cx="178" cy="70" r="20" fill="url(#tireGrad)"/>
+        <circle cx="178" cy="70" r="20" fill="none" stroke="#0a0a0a" stroke-width="3.5" opacity="0.6"/>
+        <circle cx="178" cy="70" r="15" fill="#1e1e1e"/>
+        <circle cx="178" cy="70" r="13" fill="url(#rimGrad)"/>
+        <line x1="178" y1="57" x2="178" y2="64" stroke="#999" stroke-width="3"/>
+        <line x1="178" y1="76" x2="178" y2="83" stroke="#999" stroke-width="3"/>
+        <line x1="165" y1="70" x2="172" y2="70" stroke="#999" stroke-width="3"/>
+        <line x1="184" y1="70" x2="191" y2="70" stroke="#999" stroke-width="3"/>
+        <line x1="169" y1="61" x2="173" y2="65" stroke="#999" stroke-width="2.5"/>
+        <line x1="183" y1="75" x2="187" y2="79" stroke="#999" stroke-width="2.5"/>
+        <line x1="187" y1="61" x2="183" y2="65" stroke="#999" stroke-width="2.5"/>
+        <line x1="173" y1="75" x2="169" y2="79" stroke="#999" stroke-width="2.5"/>
+        <circle cx="178" cy="70" r="5" fill="#555"/>
+        <circle cx="178" cy="70" r="2.5" fill="#aaa"/>
+
+        <!-- Parachoques trasero -->
+        <rect x="228" y="54" width="8" height="8" rx="2" fill="url(#chivaBumper)"/>
+        <!-- Caño de escape -->
+        <ellipse cx="236" cy="68" rx="4" ry="3" fill="#555"/>
+        <ellipse cx="236" cy="68" rx="3" ry="2" fill="#333"/>
+      </g>
+    </g>
+
+    <!-- ── PERSONAS EN LA CALLE ── -->
+    <g transform="translate(530,490)" opacity="0.7">
+      <ellipse cx="0" cy="28" rx="8" ry="4" fill="rgba(0,0,0,0.15)"/>
+      <circle cx="0" cy="0" r="7" fill="#c8a070"/>
+      <rect x="-6" y="7" width="12" height="16" rx="2" fill="#3a5a8a"/>
+      <line x1="-6" y1="10" x2="-12" y2="22" stroke="#c8a070" stroke-width="2.5"/>
+      <line x1="6"  y1="10" x2="12"  y2="22" stroke="#c8a070" stroke-width="2.5"/>
+      <line x1="-4" y1="23" x2="-5"  y2="38" stroke="#2a3a5a" stroke-width="3"/>
+      <line x1="4"  y1="23" x2="5"   y2="38" stroke="#2a3a5a" stroke-width="3"/>
+    </g>
+    <g transform="translate(875,492)" opacity="0.7">
+      <ellipse cx="0" cy="28" rx="8" ry="4" fill="rgba(0,0,0,0.15)"/>
+      <circle cx="0" cy="0" r="7" fill="#b89070"/>
+      <rect x="-5" y="7" width="10" height="16" rx="2" fill="#7a3a8a"/>
+      <line x1="-5" y1="10" x2="-11" y2="22" stroke="#b89070" stroke-width="2.5"/>
+      <line x1="5"  y1="10" x2="11"  y2="22" stroke="#b89070" stroke-width="2.5"/>
+      <line x1="-3" y1="23" x2="-4"  y2="38" stroke="#5a2a6a" stroke-width="3"/>
+      <line x1="3"  y1="23" x2="4"   y2="38" stroke="#5a2a6a" stroke-width="3"/>
+    </g>
+  </svg>
+
+  <!-- Contenido de texto -->
+  <div class="hero-3d-content">
+    <div class="hero-3d-badge">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--menta);animation:pulse 2s infinite;display:inline-block;"></span>
+      Rioblanco Sotará · Alojamiento &amp; Transporte
+    </div>
+    <h1 class="hero-3d-title">
+      Descansa en el corazón<br><em>del Macizo</em>
+    </h1>
+    <p class="hero-3d-sub">
+      Hospedaje acogedor y transporte seguro en el territorio Yanacona.<br>
+      Todo lo que necesitas para una experiencia inolvidable.
+    </p>
+  </div>
+
+  <!-- Scroll -->
+  <div class="hero-scroll">
+    <div class="wheel"></div>
+    <span></span>
+  </div>
+</div><!-- /hero-3d -->
+
+<!-- =============================================
+     LIGHTBOX (compartido)
+============================================= -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <button class="lb-close" onclick="closeLBBtn()"><i class="fas fa-times"></i></button>
+  <button class="lb-prev" onclick="lbNav(-1);event.stopPropagation()"><i class="fas fa-chevron-left"></i></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1);event.stopPropagation()"><i class="fas fa-chevron-right"></i></button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- =============================================
+     SECCIÓN HOSPEDAJE
+============================================= -->
+<section class="hospedaje-section" id="hospedaje">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Alójate con nosotros</div>
+      <h2 class="section-title">Nuestro hospedaje</h2>
+      <p class="section-desc" style="margin:0 auto;">Un espacio cómodo y tranquilo en el corazón de Rioblanco, rodeado de naturaleza y hospitalidad Yanacona.</p>
+    </div>
+
+    <!-- TARJETA DE HOSPEDAJE -->
+    <div class="hospedaje-card" data-aos="fade-up" data-aos-delay="100">
+
+      <!-- Carrusel de fotos -->
+      <!-- 📁 Agrega tus fotos del hospedaje en img/HOSPEDAJE/ -->
+      <div class="hosp-carousel">
+        <div class="hosp-slides" id="hospSlides">
+
+          <div class="hosp-slide active" onclick="openLB('hospedaje',0)">
+            <img src="img/hospedaje1.jpg" alt="Hospedaje - Vista exterior"
+              onerror="this.parentElement.innerHTML=hospPH('Vista exterior')">
+          </div>
+          <div class="hosp-slide" onclick="openLB('hospedaje',1)">
+            <img src="img/hospedaje2.jpg" alt="Hospedaje - Habitación"
+              onerror="this.parentElement.innerHTML=hospPH('Habitación')">
+          </div>
+          <div class="hosp-slide" onclick="openLB('hospedaje',2)">
+            <img src="img/hospedaje3.jpg" alt="Hospedaje - Zona común"
+              onerror="this.parentElement.innerHTML=hospPH('Zona común')">
+          </div>
+          <div class="hosp-slide" onclick="openLB('hospedaje',3)">
+            <img src="img/hospedaje4.jpg" alt="Hospedaje - Comedor"
+              onerror="this.parentElement.innerHTML=hospPH('Comedor')">
+          </div>
+
+        </div>
+        <button class="hosp-arrow prev" onclick="hospGo(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="hosp-arrow next" onclick="hospGo(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="hosp-dots" id="hospDots"></div>
+        <div class="hosp-counter" id="hospCounter">1 / 4</div>
+      </div>
+
+      <!-- Información -->
+      <div class="hosp-info">
+        <div class="hosp-badge"><i class="fas fa-star" style="color:var(--sol);"></i> Hospedaje del Territorio</div>
+        <h2 class="hosp-name">Casa de Hospedaje<br>Rioblanco Sotará</h2>
+        <p class="hosp-desc">
+          Disfruta de una estadía auténtica en el corazón del Macizo Colombiano.
+          Habitaciones limpias y acogedoras con vistas privilegiadas al volcán Sotará
+          y al valle de Rioblanco. Desayuno típico incluido, preparado con ingredientes
+          frescos de la región por nuestra cocinera tradicional.
+        </p>
+
+        <!-- Amenidades -->
+        <div class="hosp-amenidades">
+          <div class="hosp-amenidad"><i class="fas fa-coffee"></i> Desayuno incluido</div>
+          <div class="hosp-amenidad"><i class="fas fa-wifi"></i> WiFi</div>
+          <div class="hosp-amenidad"><i class="fas fa-shower"></i> Baño privado</div>
+          <div class="hosp-amenidad"><i class="fas fa-mountain"></i> Vista al volcán</div>
+          <div class="hosp-amenidad"><i class="fas fa-parking"></i> Parqueadero</div>
+          <div class="hosp-amenidad"><i class="fas fa-fire"></i> Chimenea</div>
+        </div>
+
+        <!-- Precio -->
+        <div class="hosp-precio-wrap">
+          <div class="hosp-precio-label">Precio por noche</div>
+          <div class="hosp-precio">
+            <sup>$</sup><!-- ✏️ Cambia el precio aquí -->
+            <span id="hospPrecio">XX.000</span>
+            <span>COP / persona</span>
+          </div>
+          <div class="hosp-precio-nota">✓ Incluye desayuno típico · Consultar por grupos</div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="hosp-tel">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <div class="tel-label">Reservas y consultas</div>
+            <!-- ✏️ Cambia el teléfono aquí -->
+            <div class="tel-num">
+              <a href="tel:+573145374061">+57 314 537 4061</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /hospedaje-card -->
+  </div>
+</section>
+
+<!-- =============================================
+     SECCIÓN TRANSPORTE
+============================================= -->
+<section class="transporte-section" id="transporte">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Movilízate con nosotros</div>
+      <h2 class="section-title">Nuestros servicios de transporte</h2>
+      <p class="section-desc" style="margin:0 auto;">Llega cómodo y seguro a Rioblanco. Contamos con dos opciones de transporte para grupos e individuos.</p>
+    </div>
+
+    <div class="transporte-grid">
+
+      <!-- ── CHIVA ── -->
+      <div class="trans-card" data-aos="fade-right">
+        <div class="trans-header">
+          <div class="trans-icon">🚐</div>
+          <div>
+            <h3>La Chiva</h3>
+            <p>Transporte tradicional del Macizo</p>
+          </div>
+        </div>
+
+        <!-- Carrusel chiva -->
+        <!-- 📁 Agrega tus fotos de la chiva en img/TRANSPORTE/CHIVA/ -->
+        <div class="trans-carousel">
+          <div class="trans-slides" id="chivaSlides">
+            <div class="trans-slide active" onclick="openLB('chiva',0)">
+              <img src="img/chiva rioblanco.jpg" alt="Chiva 1"
+                onerror="this.parentElement.innerHTML=transPH('🚐','Vista lateral')">
+            </div>
+            <div class="trans-slide" onclick="openLB('chiva',1)">
+              <img src="img/chiva rioblanco 2.jpg" alt="Chiva 2"
+                onerror="this.parentElement.innerHTML=transPH('🚐','Interior')">
+            </div>
+            <div class="trans-slide" onclick="openLB('chiva',2)">
+              <img src="img/chiva rioblanco 3.jpg" alt="Chiva 3"
+                onerror="this.parentElement.innerHTML=transPH('🚐','En ruta')">
+            </div>
+          </div>
+          <button class="trans-arrow prev" onclick="transGo('chiva',-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="trans-arrow next" onclick="transGo('chiva',1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="trans-dots" id="chivaDots"></div>
+        </div>
+
+        <!-- Info chiva -->
+        <div class="trans-body">
+          <p class="trans-desc">
+            La chiva es el transporte tradicional del Macizo Colombiano. Colorida, alegre y auténtica,
+            es perfecta para grupos que quieren vivir una experiencia local única mientras recorren
+            los caminos del territorio Yanacona. Capacidad para grupos de hasta 20 personas.
+          </p>
+          <div class="trans-precio-wrap">
+            <div class="trans-precio-item">
+              <div class="trans-precio-label">Precio por viaje</div>
+              <!-- ✏️ Cambia el precio de la chiva -->
+              <div class="trans-precio-val">$ <span id="chivaPrecio">22.000</span> <span>COP</span></div>
+            </div>
+            <div class="trans-precio-item">
+              <div class="trans-precio-label">Capacidad</div>
+              <div class="trans-precio-val" style="font-size:16px; color:var(--texto-gris);">Hasta 30 personas</div>
+            </div>
+          </div>
+          <div class="trans-tel">
+            <i class="fas fa-phone-alt"></i>
+            <div class="trans-tel-info">
+              <div class="lbl">Reservas</div>
+              <!-- ✏️ Cambia el teléfono de la chiva -->
+              <div class="num"><a href="tel:+573145374061">+57 314 537 4061</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAMIONETA ── -->
+      <div class="trans-card" data-aos="fade-left">
+        <div class="trans-header">
+          <div class="trans-icon">🚗</div>
+          <div>
+            <h3>Camioneta</h3>
+            <p>Transporte rápido y cómodo</p>
+          </div>
+        </div>
+
+        <!-- Carrusel camioneta -->
+        <!-- 📁 Agrega tus fotos de la camioneta en img/TRANSPORTE/CAMIONETA/ -->
+        <div class="trans-carousel">
+          <div class="trans-slides" id="camiSlides">
+            <div class="trans-slide active" onclick="openLB('cami',0)">
+              <img src="img/cotransotara 1.jpg" alt="Camioneta 1"
+                onerror="this.parentElement.innerHTML=transPH('🚗','Vista exterior')">
+            </div>
+            <div class="trans-slide" onclick="openLB('cami',1)">
+              <img src="img/camioneta2.jpg" alt="Camioneta 2"
+                onerror="this.parentElement.innerHTML=transPH('🚗','Interior')">
+            </div>
+            <div class="trans-slide" onclick="openLB('cami',2)">
+              <img src="img/camioneta3.jpg" alt="Camioneta 3"
+                onerror="this.parentElement.innerHTML=transPH('🚗','En ruta')">
+            </div>
+          </div>
+          <button class="trans-arrow prev" onclick="transGo('cami',-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="trans-arrow next" onclick="transGo('cami',1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="trans-dots" id="camiDots"></div>
+        </div>
+
+        <!-- Info camioneta -->
+        <div class="trans-body">
+          <p class="trans-desc">
+            Camioneta 4×4 blanca ideal para familias o grupos pequeños que desean recorrer
+            las vías y senderos del Macizo Colombiano con mayor comodidad y rapidez.
+            Conductor local con amplio conocimiento del territorio. Capacidad para 6 personas.
+          </p>
+          <div class="trans-precio-wrap">
+            <div class="trans-precio-item">
+              <div class="trans-precio-label">Precio por viaje</div>
+              <!-- ✏️ Cambia el precio de la camioneta -->
+              <div class="trans-precio-val">$ <span id="camiPrecio">25.000</span> <span>COP</span></div>
+            </div>
+            <div class="trans-precio-item">
+              <div class="trans-precio-label">Capacidad</div>
+              <div class="trans-precio-val" style="font-size:16px; color:var(--texto-gris);">Hasta 13 personas</div>
+            </div>
+          </div>
+          <div class="trans-tel">
+            <i class="fas fa-phone-alt"></i>
+            <div class="trans-tel-info">
+              <div class="lbl">Reservas</div>
+              <!-- ✏️ Cambia el teléfono de la camioneta -->
+              <div class="num"><a href="tel:+573145374061">+57 314 537 4061</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /transporte-grid -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</p>
+      <p><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  /* AOS */
+  AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+  /* Navbar */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+
+  /* Ruedas de la chiva girando */
+  function animateWheels() {
+    ['chiva-w1','chiva-w2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.animation = 'wheelSpin 0.6s linear infinite';
+    });
+  }
+  setTimeout(animateWheels, 1000);
+
+  /* ===================================
+     HELPERS — Placeholders elegantes
+  =================================== */
+  function hospPH(label) {
+    return `<div class="hosp-slide-ph">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+        <path d="M3 9L12 3L21 9V21H15V15H9V21H3V9Z" stroke="#95d5b2" stroke-width="1.2" fill="none"/>
+        <rect x="9" y="11" width="6" height="5" stroke="#95d5b2" stroke-width="1" fill="none"/>
+      </svg>
+      <span>${label}</span>
+    </div>`;
+  }
+  function transPH(icon, label) {
+    return `<div class="trans-ph"><div class="trans-ph-icon">${icon}</div><span class="trans-ph-txt">${label}</span></div>`;
+  }
+
+  /* ===================================
+     CARRUSEL HOSPEDAJE
+  =================================== */
+  (function initHospCarousel() {
+    const slides = document.querySelectorAll('#hospSlides .hosp-slide');
+    const dotsEl = document.getElementById('hospDots');
+    const counterEl = document.getElementById('hospCounter');
+    let idx = 0, timer;
+
+    slides.forEach((_,i) => {
+      const d = document.createElement('button');
+      d.className = 'hosp-dot' + (i===0?' active':'');
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      document.querySelectorAll('#hospDots .hosp-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+      counterEl.textContent = (idx+1) + ' / ' + slides.length;
+      clearInterval(timer);
+      timer = setInterval(() => goTo(idx+1), 4500);
+    }
+    window.hospGo = (dir) => goTo(idx + dir);
+    timer = setInterval(() => goTo(idx+1), 4500);
+  })();
+
+  /* ===================================
+     CARRUSEL TRANSPORTE (genérico)
+  =================================== */
+  function initTransCarousel(id, dotsId) {
+    const slides = document.querySelectorAll('#' + id + ' .trans-slide');
+    const dotsEl = document.getElementById(dotsId);
+    let idx = 0, timer;
+
+    slides.forEach((_,i) => {
+      const d = document.createElement('button');
+      d.className = 'trans-dot' + (i===0?' active':'');
+      d.onclick = () => transGoTo(idx, i, slides, dotsEl, id);
+      dotsEl.appendChild(d);
+    });
+
+    function go(dir) {
+      slides[idx].classList.remove('active');
+      idx = (idx + dir + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dotsEl.querySelectorAll('.trans-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+      clearInterval(timer);
+      timer = setInterval(() => go(1), 5000);
+    }
+    timer = setInterval(() => go(1), 5000);
+    return go;
+  }
+
+  function transGoTo(curIdx, newIdx, slides, dotsEl, id) {
+    slides[curIdx].classList.remove('active');
+    slides[newIdx].classList.add('active');
+    dotsEl.querySelectorAll('.trans-dot').forEach((d,i) => d.classList.toggle('active', i===newIdx));
+  }
+
+  const chivaGo = initTransCarousel('chivaSlides', 'chivaDots');
+  const camiGo  = initTransCarousel('camiSlides',  'camiDots');
+
+  window.transGo = (type, dir) => {
+    if (type === 'chiva') chivaGo(dir);
+    else camiGo(dir);
+  };
+
+  /* ===================================
+     LIGHTBOX UNIFICADO
+  =================================== */
+  // Registrar imágenes por sección
+  const lbSections = {
+    hospedaje: [],
+    chiva: [],
+    cami: []
+  };
+
+  // Poblar arrays al cargar
+  document.querySelectorAll('#hospSlides .hosp-slide img').forEach(img => {
+    lbSections.hospedaje.push({ src: img.src, alt: img.alt });
+  });
+  document.querySelectorAll('#chivaSlides .trans-slide img').forEach(img => {
+    lbSections.chiva.push({ src: img.src, alt: img.alt });
+  });
+  document.querySelectorAll('#camiSlides .trans-slide img').forEach(img => {
+    lbSections.cami.push({ src: img.src, alt: img.alt });
+  });
+
+  let lbCurrent = { section: 'hospedaje', idx: 0 };
+
+  function openLB(section, idx) {
+    const items = lbSections[section];
+    if (!items || !items[idx]) return;
+    lbCurrent = { section, idx };
+    document.getElementById('lbImg').src = items[idx].src;
+    document.getElementById('lbCaption').textContent = (items[idx].alt || '') + ' · ' + (idx+1) + '/' + items.length;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLBBtn() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeLB(e) {
+    if (e.target.id === 'lightbox') closeLBBtn();
+  }
+  function lbNav(dir) {
+    const items = lbSections[lbCurrent.section];
+    lbCurrent.idx = (lbCurrent.idx + dir + items.length) % items.length;
+    openLB(lbCurrent.section, lbCurrent.idx);
+  }
+
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLBBtn();
+    if (e.key === 'ArrowLeft')  lbNav(-1);
+    if (e.key === 'ArrowRight') lbNav(1);
+  });
+</script>
+<!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10, 25, 15, 0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; transition: height 0.3s; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-sub { display: none; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+  bgMusic.volume  = 0.35;
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+    } else {
+      bgMusic.pause(); musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing');
+    }
+  }
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  bgMusic.addEventListener('pause', () => { musicIcon.className = 'fas fa-play';  musicWaves.classList.remove('playing'); });
+  bgMusic.addEventListener('play',  () => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); });
+
+  /* Restaurar estado desde sessionStorage */
+  const savedVol   = parseFloat(sessionStorage.getItem('musicVol')  || '0.35');
+  bgMusic.volume   = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime')    || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+  }
+
+  /* Guardar estado antes de salir */
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+</body>
+</html>

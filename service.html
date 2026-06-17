@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sitios Turísticos — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sitios turísticos del Resguardo Indígena Rioblanco Sotará — Naturaleza, aventura y cultura del Macizo Colombiano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,700;1,300;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════
+       ESTILOS ORIGINALES — sin modificar
+    ═══════════════════════════════════════════ */
+    :root{--verde-profundo:#1b4332;--verde-primario:#2d6a4f;--verde-medio:#40916c;--verde-claro:#74c69d;--menta:#95d5b2;--arcilla:#e76f51;--sol:#e9c46a;--arena:#f8f4ee;--blanco:#ffffff;--texto-oscuro:#1a1a2e;--texto-gris:#5a6a5e;--sombra:0 8px 32px rgba(27,67,50,0.18);--sombra-suave:0 4px 16px rgba(27,67,50,0.10);--radio:14px;--transicion:0.35s cubic-bezier(.4,0,.2,1);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',sans-serif;background:var(--blanco);color:var(--texto-oscuro);overflow-x:hidden;}
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;color:inherit;}
+    .topbar{background:var(--verde-profundo);padding:8px 0;font-size:13px;color:rgba(255,255,255,0.75);}
+    .topbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;}
+    .topbar a{color:rgba(255,255,255,0.75);transition:color var(--transicion);}
+    .topbar a:hover{color:var(--menta);}
+    .topbar .contact-info{display:flex;gap:20px;align-items:center;}
+    .topbar .social-links{display:flex;gap:14px;}
+    @media(max-width:640px){.topbar{display:none;}}
+    .navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(45,106,79,0.12);transition:all var(--transicion);}
+    .navbar.scrolled{box-shadow:0 4px 16px rgba(27,67,50,0.10);}
+    .navbar .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;}
+    .navbar-brand{display:flex;align-items:center;gap:10px;}
+    .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--verde-primario),var(--verde-claro));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;}
+    .brand-text .main{font-family:'Montserrat',sans-serif;font-weight:900;font-size:17px;color:var(--verde-profundo);}
+    .brand-text .sub{font-size:10px;font-weight:600;color:var(--verde-medio);letter-spacing:2px;text-transform:uppercase;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-link{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--texto-gris);transition:all var(--transicion);position:relative;}
+    .nav-link:hover,.nav-link.active{color:var(--verde-primario);background:rgba(45,106,79,0.07);}
+    .nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--verde-primario);border-radius:2px;}
+    .nav-cta{background:var(--verde-primario);color:white!important;padding:9px 20px;border-radius:24px;font-size:13px;font-weight:700;transition:all var(--transicion);margin-left:8px;}
+    .nav-cta:hover{background:var(--verde-profundo);transform:translateY(-1px);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--verde-profundo);margin:5px 0;border-radius:2px;}
+    @media(max-width:640px){.nav-links{display:none;}.nav-toggle{display:block;}}
+    .mobile-menu{display:none;position:fixed;inset:0;background:white;z-index:2000;padding:80px 32px 32px;flex-direction:column;gap:8px;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:28px;cursor:pointer;}
+    .mobile-menu a{display:block;padding:14px 16px;font-size:18px;font-weight:700;color:var(--texto-oscuro);border-radius:8px;transition:background var(--transicion);}
+    .mobile-menu a:hover{background:var(--arena);color:var(--verde-primario);}
+    section{padding:96px 24px;}
+    .container{max-width:1200px;margin:0 auto;}
+    .section-label{font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--verde-medio);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .section-label::before{content:'';width:28px;height:2px;background:var(--verde-medio);border-radius:2px;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--texto-oscuro);line-height:1.15;margin-bottom:16px;}
+    .section-desc{font-size:16px;color:var(--texto-gris);line-height:1.8;max-width:580px;}
+    .servicios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px;}
+    .servicio-card{background:var(--blanco);border:1px solid rgba(45,106,79,0.1);border-radius:20px;padding:32px 28px;text-align:center;transition:all 0.4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;cursor:pointer;}
+    .servicio-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--verde-primario),var(--menta));transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+    .servicio-card::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(105deg,transparent,rgba(255,255,255,0.07),transparent);transform:skewX(-15deg);transition:left 0.6s;}
+    .servicio-card:hover::after{left:120%;}
+    .servicio-card:hover{box-shadow:0 20px 50px rgba(45,106,79,0.15);transform:translateY(-8px) scale(1.01);border-color:rgba(45,106,79,0.25);}
+    .servicio-card:hover::before{transform:scaleX(1);}
+    .servicio-icon{width:68px;height:68px;border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s;}
+    .servicio-card:hover .servicio-icon{transform:scale(1.15) rotate(-5deg);box-shadow:0 8px 24px rgba(45,106,79,0.2);}
+    .servicio-card h3{font-size:17px;font-weight:800;color:var(--texto-oscuro);margin-bottom:10px;font-family:'Montserrat',sans-serif;}
+    .servicio-card p{font-size:14px;color:var(--texto-gris);line-height:1.6;margin-bottom:20px;}
+    .servicio-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--verde-primario);transition:gap var(--transicion);}
+    .servicio-card:hover .servicio-link{gap:10px;}
+    .mapa-cta{background:linear-gradient(135deg,var(--verde-profundo),#0d2818);padding:80px 24px;text-align:center;position:relative;overflow:hidden;}
+    .mapa-cta::before{content:'';position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,#95d5b2 0,#95d5b2 1px,transparent 0,transparent 50%);background-size:22px 22px;}
+    .mapa-cta .section-label{color:var(--menta);justify-content:center;}
+    .mapa-cta .section-label::before{background:var(--menta);}
+    .mapa-cta .section-title{color:white;text-align:center;}
+    .mapa-cta .section-desc{color:rgba(255,255,255,0.6);margin:0 auto 36px;}
+    .mapa-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{background:var(--menta);color:var(--verde-profundo);padding:14px 30px;border-radius:40px;font-weight:800;font-size:14px;transition:all var(--transicion);display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;}
+    .btn-primary:hover{background:white;transform:translateY(-2px);box-shadow:0 10px 28px rgba(149,213,178,0.4);}
+    .btn-outline-light{background:transparent;color:white;padding:14px 30px;border-radius:40px;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,0.3);transition:all var(--transicion);display:inline-flex;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(4px);}
+    .btn-outline-light:hover{border-color:var(--menta);color:var(--menta);transform:translateY(-2px);}
+    footer{background:#0a1f14;color:rgba(255,255,255,0.6);padding:80px 24px 0;}
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .footer-brand .logo{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:900;color:white;margin-bottom:14px;}
+    .footer-brand .logo span{color:var(--menta);}
+    .footer-brand p{font-size:14px;line-height:1.7;margin-bottom:20px;}
+    .footer-social{display:flex;gap:10px;}
+    .footer-social a{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:14px;transition:all var(--transicion);}
+    .footer-social a:hover{border-color:var(--menta);color:var(--menta);}
+    .footer-col h5{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:white;margin-bottom:20px;}
+    .footer-col ul li{margin-bottom:10px;}
+    .footer-col ul li a{font-size:14px;transition:color var(--transicion);}
+    .footer-col ul li a:hover{color:var(--menta);}
+    .footer-contact p{font-size:14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+    .footer-contact i{color:var(--menta);margin-top:3px;}
+    .footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+    .footer-bottom a{color:var(--menta);}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}}
+    @media(max-width:640px){.footer-inner{grid-template-columns:1fr;}}
+    .back-top{position:fixed;bottom:28px;right:28px;z-index:999;width:46px;height:46px;border-radius:50%;background:var(--verde-primario);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(16px);transition:all var(--transicion);box-shadow:var(--sombra);}
+    .back-top.visible{opacity:1;transform:translateY(0);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ═══════════════════════════════════════════
+       HERO THREE.JS — reemplaza .page-hero
+    ═══════════════════════════════════════════ */
+    #hero-3d {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      background: #050d07;
+    }
+    #threeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    /* Loader */
+    #h3d-loader {
+      position: absolute;
+      inset: 0;
+      background: #050d07;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.8s ease;
+    }
+    .h3d-loader-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: rgba(116,198,157,0.6);
+      text-transform: uppercase;
+    }
+    .h3d-loader-bar-wrap { width: 160px; height: 1px; background: rgba(116,198,157,0.15); }
+    .h3d-loader-bar { height: 100%; width: 0%; background: linear-gradient(90deg, transparent, #74c69d, transparent); transition: width 0.3s ease; }
+    /* Cinematic bars */
+    .h3d-bars { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .h3d-bar-top, .h3d-bar-bottom { position: absolute; left: 0; right: 0; background: #050d07; transition: height 1.4s cubic-bezier(0.76,0,0.24,1); }
+    .h3d-bar-top { top: 0; height: 12%; }
+    .h3d-bar-bottom { bottom: 0; height: 12%; }
+    .h3d-bars.open .h3d-bar-top, .h3d-bars.open .h3d-bar-bottom { height: 0%; }
+    /* Overlays */
+    .h3d-grade {
+      position: absolute; inset: 0; z-index: 11; pointer-events: none;
+      background: linear-gradient(180deg, rgba(20,10,5,0.35) 0%, rgba(60,30,5,0.08) 40%, rgba(10,25,15,0.18) 75%, rgba(5,10,5,0.55) 100%);
+    }
+    .h3d-vignette {
+      position: absolute; inset: 0; z-index: 12; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(3,8,4,0.65) 85%, rgba(2,5,2,0.88) 100%);
+    }
+    .h3d-grain {
+      position: absolute; inset: 0; z-index: 13; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+      animation: grainA 0.12s steps(1) infinite;
+    }
+    @keyframes grainA {
+      0%{background-position:0 0} 20%{background-position:-40px -15px}
+      40%{background-position:25px 35px} 60%{background-position:-15px 55px}
+      80%{background-position:8px -25px} 100%{background-position:-30px 10px}
+    }
+    .h3d-flare {
+      position: absolute; top: 20%; right: 27%; width: 130px; height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,220,120,0.16) 0%, rgba(255,180,60,0.07) 40%, transparent 70%);
+      filter: blur(10px); z-index: 14; pointer-events: none;
+      animation: flarePulse 4.5s ease-in-out infinite;
+    }
+    @keyframes flarePulse { 0%,100%{opacity:0} 50%{opacity:1} }
+    /* Hero UI text */
+    .h3d-ui {
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 0 6% 8%;
+      pointer-events: none;
+    }
+    .h3d-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(8px, 0.9vw, 10px); letter-spacing: 0.4em;
+      color: rgba(149,213,178,0.65); text-transform: uppercase;
+      margin-bottom: 14px; opacity: 0;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .h3d-eyebrow::before { content:''; display:inline-block; width:26px; height:1px; background:rgba(149,213,178,0.45); flex-shrink:0; }
+    .h3d-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(50px, 9vw, 112px); font-weight: 700;
+      color: #fff; line-height: 0.9; letter-spacing: -0.02em;
+      opacity: 0; margin-bottom: 16px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.45);
+    }
+    .h3d-title em { font-style: italic; color: #95d5b2; }
+    .h3d-title .ghost { -webkit-text-stroke: 1px rgba(255,255,255,0.3); color: transparent; }
+    .h3d-sub {
+      font-size: clamp(13px,1.3vw,15px); color: rgba(255,255,255,0.5);
+      font-weight: 300; letter-spacing: 0.05em; max-width: 420px;
+      line-height: 1.8; opacity: 0; margin-bottom: 28px;
+    }
+    .h3d-actions { display: flex; align-items: center; gap: 22px; opacity: 0; pointer-events: all; }
+    .h3d-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(116,198,157,0.1); border: 1px solid rgba(116,198,157,0.3);
+      color: #95d5b2; font-family: 'Montserrat', sans-serif; font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase; padding: 13px 26px;
+      backdrop-filter: blur(8px); transition: all 0.3s; cursor: pointer; text-decoration: none;
+    }
+    .h3d-btn:hover { background: rgba(116,198,157,0.2); border-color: rgba(116,198,157,0.6); color: #b7e4c7; transform: translateX(4px); }
+    .h3d-ghost-link { font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:0.22em; color:rgba(255,255,255,0.3); text-transform:uppercase; cursor:pointer; transition:color 0.3s; }
+    .h3d-ghost-link:hover { color: rgba(255,255,255,0.65); }
+    /* Stats right */
+    .h3d-stats { position:absolute; right:6%; bottom:8%; z-index:20; display:flex; flex-direction:column; align-items:flex-end; gap:16px; pointer-events:none; }
+    .h3d-stat { opacity:0; text-align:right; }
+    .h3d-stat-lbl { font-family:'Montserrat',sans-serif; font-size:8px; letter-spacing:0.35em; color:rgba(116,198,157,0.5); text-transform:uppercase; margin-bottom:2px; }
+    .h3d-stat-val { font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2.2vw,26px); color:rgba(255,255,255,0.8); font-style:italic; line-height:1; }
+    /* Scroll hint */
+    .h3d-scroll { position:absolute; bottom:2.5%; left:50%; transform:translateX(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:7px; opacity:0; pointer-events:none; }
+    .h3d-scroll-dot { width:5px;height:5px;border-radius:50%;background:rgba(116,198,157,0.5);animation:dotB 1.8s ease-in-out infinite; }
+    .h3d-scroll-dot:nth-child(2){animation-delay:0.3s;opacity:0.3}.h3d-scroll-dot:nth-child(3){animation-delay:0.6s;opacity:0.15}
+    @keyframes dotB{0%,100%{transform:translateY(0);opacity:0.5}50%{transform:translateY(5px);opacity:1}}
+    .h3d-scroll-lbl{font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:0.4em;color:rgba(116,198,157,0.4);text-transform:uppercase;margin-top:3px;}
+    @media(max-width:768px){.h3d-stats{display:none}.h3d-ui{padding:0 6% 12%}}
+
+    /* ═══════════════════════════════════════════
+       SITIOS TURÍSTICOS EXPANDIDOS — 10 sitios
+       DISEÑO MODERNO CON FONDO VERDE
+    ═══════════════════════════════════════════ */
+
+    /* Fondo blanco limpio con toque suave */
+    .sitios-section {
+      background: linear-gradient(160deg, #d8f3e4 0%, #c6eedb 40%, #d4f0e2 70%, #caecd8 100%);
+      padding: 96px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sitios-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(45,106,79,0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(116,198,157,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 55%, rgba(149,213,178,0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sitios-section .container { position: relative; z-index: 1; }
+
+    /* Cabecera de sección — texto oscuro sobre fondo blanco */
+    .sitios-header { text-align: center; margin-bottom: 72px; }
+    .sitios-header .section-label { color: var(--verde-medio); justify-content: center; }
+    .sitios-header .section-label::before { background: var(--verde-medio); }
+    .sitios-header .section-title { color: var(--texto-oscuro); }
+    .sitios-header .section-desc { color: var(--texto-gris); margin: 0 auto; }
+
+    /* ── Tarjeta de sitio: fondo verde oscuro moderno ── */
+    .sitio-item {
+      background: linear-gradient(145deg, #1a3d28 0%, #1b4332 50%, #163320 100%);
+      border: 1px solid rgba(116,198,157,0.18);
+      border-radius: 28px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      transition: all 0.4s cubic-bezier(.4,0,.2,1);
+      box-shadow:
+        0 8px 32px rgba(27,67,50,0.22),
+        0 2px 8px rgba(0,0,0,0.1);
+    }
+    .sitio-item:hover {
+      border-color: rgba(116,198,157,0.4);
+      box-shadow:
+        0 24px 64px rgba(27,67,50,0.30),
+        0 0 0 1px rgba(116,198,157,0.12);
+      transform: translateY(-5px);
+    }
+
+    /* ── Encabezado del sitio ── */
+    .sitio-item-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 32px 20px;
+      background: linear-gradient(90deg, rgba(116,198,157,0.07) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(116,198,157,0.1);
+    }
+    .sitio-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(116,198,157,0.22);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 60px;
+    }
+    .sitio-item-title-wrap { flex: 1; }
+    .sitio-item-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(116,198,157,0.12);
+      color: #74c69d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(116,198,157,0.18);
+    }
+    .sitio-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .sitio-item-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .sitio-item-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+    }
+    .sitio-item-meta i { color: #74c69d; font-size: 12px; }
+
+    /* Dificultad badge */
+    .dif-tag {
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .dif-facil  { background: rgba(116,198,157,0.18); color: #74c69d; border: 1px solid rgba(116,198,157,0.25); }
+    .dif-media  { background: rgba(233,196,106,0.18); color: #e9c46a; border: 1px solid rgba(233,196,106,0.25); }
+    .dif-alta   { background: rgba(231,111,81,0.18);  color: #e76f51; border: 1px solid rgba(231,111,81,0.25); }
+
+    /* ══════════════════════════════════════════
+       CUERPO: video izquierda | fotos derecha
+    ══════════════════════════════════════════ */
+    .sitio-item-body {
+      display: grid;
+      grid-template-columns: 58% 42%;
+      grid-template-rows: auto auto;
+      gap: 0;
+    }
+
+    /* ── Video (izquierda, más grande) ── */
+    .sitio-video-wrap {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      position: relative;
+      background: #030d07;
+      min-height: 340px;
+      overflow: hidden;
+    }
+    .sitio-video-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .sitio-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder cuando no hay video */
+    .sitio-video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #0d2818, #1b4332);
+      cursor: pointer;
+    }
+    .sitio-video-placeholder i {
+      font-size: 40px;
+      color: rgba(116,198,157,0.5);
+    }
+    .sitio-video-placeholder span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(116,198,157,0.55);
+    }
+    /* Label "Video dron" — estilo moderno */
+    .sitio-video-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(5,15,8,0.8);
+      color: #74c69d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(116,198,157,0.25);
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Fotos (derecha, dos apiladas) ── */
+    .sitio-fotos-wrap {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      border-left: 3px solid rgba(116,198,157,0.15);
+    }
+    .sitio-foto {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+    }
+    .sitio-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .sitio-foto:hover img { transform: scale(1.08); }
+    /* Overlay hover en foto */
+    .sitio-foto::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(10,31,20,0.5) 100%);
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .sitio-foto + .sitio-foto {
+      border-top: 3px solid rgba(116,198,157,0.15);
+    }
+    /* Placeholder foto */
+    .foto-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .foto-placeholder i { font-size: 26px; color: rgba(116,198,157,0.35); }
+    .foto-placeholder span { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(116,198,157,0.35); }
+
+    /* ── Descripción ── */
+    .sitio-desc-wrap {
+      grid-column: 1 / 3;
+      grid-row: 2 / 3;
+      padding: 28px 32px 32px;
+      border-top: 1px solid rgba(116,198,157,0.12);
+      background: rgba(0,0,0,0.1);
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .sitio-desc-text {
+      flex: 1;
+      min-width: 240px;
+    }
+    .sitio-desc-text h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #95d5b2;
+      margin-bottom: 10px;
+    }
+    .sitio-desc-text p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+    }
+    .sitio-desc-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 200px;
+      background: rgba(116,198,157,0.05);
+      border: 1px solid rgba(116,198,157,0.1);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+    .info-row i { color: #74c69d; width: 16px; flex-shrink: 0; margin-top: 2px; }
+    .info-row strong { color: rgba(255,255,255,0.85); font-weight: 700; }
+
+    /* ── Responsive sitio-item ── */
+    @media (max-width: 860px) {
+      .sitio-item-body { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+      .sitio-video-wrap { grid-column: 1; grid-row: 1; min-height: 220px; }
+      .sitio-fotos-wrap { grid-column: 1; grid-row: 2; grid-template-columns: 1fr 1fr; grid-template-rows: 180px; border-left: none; border-top: 3px solid rgba(116,198,157,0.15); }
+      .sitio-foto + .sitio-foto { border-top: none; border-left: 3px solid rgba(116,198,157,0.15); }
+      .sitio-desc-wrap { grid-column: 1; grid-row: 3; }
+    }
+    @media (max-width: 540px) {
+      .sitio-item-header { padding: 18px 18px 14px; gap: 10px; }
+      .sitio-desc-wrap { padding: 18px 18px 20px; gap: 20px; }
+      .sitio-num { font-size: 34px; width: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── TOPBAR ─── -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="791e0c180b1d1018171c0a390b10161b1518171a16571a16">[email&#160;protected]</a></span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link active">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color:var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO ANIMADO — THREE.JS (reemplaza .page-hero)
+════════════════════════════════════════════════════ -->
+<div id="hero-3d">
+  <canvas id="threeCanvas"></canvas>
+
+  <!-- Post-process overlays -->
+  <div class="h3d-grade"></div>
+  <div class="h3d-vignette"></div>
+  <div class="h3d-grain"></div>
+  <div class="h3d-flare"></div>
+
+  <!-- Cinematic bars -->
+  <div class="h3d-bars" id="h3dBars">
+    <div class="h3d-bar-top"></div>
+    <div class="h3d-bar-bottom"></div>
+  </div>
+
+  <!-- Loader -->
+  <div id="h3d-loader">
+    <div class="h3d-loader-text">Cargando paisaje</div>
+    <div class="h3d-loader-bar-wrap"><div class="h3d-loader-bar" id="h3dBar"></div></div>
+  </div>
+
+  <!-- Text UI -->
+  <div class="h3d-ui">
+    <div class="h3d-eyebrow" id="h3dEyebrow">Resguardo Rioblanco · Sotará · Cauca</div>
+    <h1 class="h3d-title" id="h3dTitle">
+      Sitios<br><em>por visitar</em><br><span class="ghost">del Macizo</span>
+    </h1>
+    <p class="h3d-sub" id="h3dSub">
+      Naturaleza, aventura y magia ancestral en cada rincón del Macizo Colombiano. Descubre paisajes que te quitarán el aliento.
+    </p>
+    <div class="h3d-actions" id="h3dActions">
+      <a href="#sitios" class="h3d-btn">Explorar sitios <span>→</span></a>
+      <a href="guide.html" class="h3d-ghost-link">Ver guías</a>
+    </div>
+  </div>
+
+  <!-- Stats panel -->
+  <div class="h3d-stats">
+    <div class="h3d-stat" id="h3dS1"><div class="h3d-stat-lbl">Altitud</div><div class="h3d-stat-val">3.200 m</div></div>
+    <div class="h3d-stat" id="h3dS2"><div class="h3d-stat-lbl">Sitios</div><div class="h3d-stat-val">10 destinos</div></div>
+    <div class="h3d-stat" id="h3dS3"><div class="h3d-stat-lbl">Cultura</div><div class="h3d-stat-val">Yanacona</div></div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="h3d-scroll" id="h3dScroll">
+    <div class="h3d-scroll-dot"></div>
+    <div class="h3d-scroll-dot"></div>
+    <div class="h3d-scroll-dot"></div>
+    <span class="h3d-scroll-lbl">Scroll</span>
+  </div>
+</div>
+<!-- FIN HERO -->
+
+<!-- ─── SERVICIOS ─── -->
+<section style="background:var(--blanco);">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">¿Qué te ofrecemos?</div>
+      <h2 class="section-title">Tours y servicios de viaje</h2>
+      <p class="section-desc" style="margin:0 auto;">Experiencias diseñadas para conectarte con la naturaleza ancestral, la gastronomía viva y el territorio sagrado del pueblo Yanacona del Macizo Colombiano.</p>
+    </div>
+    <div class="servicios-grid">
+      <a href="guide.html" class="servicio-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="servicio-icon" style="background:linear-gradient(135deg,#d8f3dc,#b7e4c7);">🧭</div>
+        <h3>Guías de Viaje</h3>
+        <p>Conoce el territorio con guías Yanaconas que guardan el conocimiento ancestral de cada sendero, planta, leyenda y secreto del Macizo Colombiano.</p>
+        <span class="servicio-link">Ver guías <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="service.html" class="servicio-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="servicio-icon" style="background:linear-gradient(135deg,#caf0f8,#90e0ef);">🏔️</div>
+        <h3>Sitios por Visitar</h3>
+        <p>Volcanes, páramos, cascadas, lagunas sagradas y bosques de niebla — diez destinos únicos que conectan con la sabiduría ancestral del Macizo Colombiano.</p>
+        <span class="servicio-link">Explorar <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="hospedaje.html" class="servicio-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="servicio-icon" style="background:linear-gradient(135deg,#fff0d6,#ffd166);">🏡</div>
+        <h3>Hospedaje</h3>
+        <p>Alójate en casas campesinas y posadas comunitarias rodeadas de montaña, con la calidez y hospitalidad auténtica de las familias Yanaconas.</p>
+        <span class="servicio-link">Ver opciones <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SITIOS TURÍSTICOS — 10 SITIOS CON VIDEO + FOTOS
+════════════════════════════════════════════════════ -->
+<section class="sitios-section" id="sitios">
+  <div class="container">
+
+    <div class="sitios-header" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center;">Destinos imperdibles</div>
+      <h2 class="section-title">9 Lugares que te esperan</h2>
+      <p class="section-desc" style="margin:0 auto;">Cada destino es una ventana al corazón del Macizo Colombiano. Naturaleza viva, historia Yanacona y aventura auténtica en diez lugares únicos en el mundo.</p>
+    </div>
+
+    <!-- ══ SITIO 1 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-1">
+      <div class="sitio-item-header">
+        <div class="sitio-num">01</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">🏫 COLEGIO</div>
+          <h2 class="sitio-item-title">Colegio Los Comuneros</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-mountain"></i> 4.580 m.s.n.m</span>
+            <span><i class="fas fa-clock"></i> 1 días</span>
+            <span class="dif-tag dif-alta">Alta dificultad</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <!-- VIDEO DRON: reemplaza src con la ruta de tu video -->
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/COLEGIO LOS COMUNEROS.MP4" type="video/mp4">
+          </video>
+          <!--
+<div class="sitio-video-placeholder" id="vph-1">
+  <i class="fas fa-play-circle"></i>
+  <span>Video dron · Agrega tu archivo</span>
+</div>
+-->
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <!-- FOTOS: reemplaza src con tus imágenes -->
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/COLEGIO LOS COMUNEROS.JPG" alt="Volcán Sotará foto 1" onerror="this.style.display='none'">
+           
+          </div>
+          <div class="sitio-foto">
+            <img src="img/COLEGIO LOS COMUNEROS 2.JPG" alt="Volcán Sotará foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <!-- DESCRIPCIÓN -->
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>El Volcán Sotará se eleva majestuosamente a 4.580 m.s.n.m en el corazón del Macizo Colombiano. Su cráter alberga una laguna de aguas esmeralda rodeada de frailejones y pajonales de alta montaña. La ascensión atraviesa ecosistemas únicos — desde bosque andino hasta páramo abierto — y culmina con una vista de 360° sobre volcanes, valles y nubes. Una experiencia que marca la vida de quien lo visita.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Vereda Paispamba</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 4 – 10 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Sí</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Dic – Feb</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 2 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-2">
+      <div class="sitio-item-header">
+        <div class="sitio-num">02</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">🌿 Páramo</div>
+          <h2 class="sitio-item-title">Cerro La Quinquina</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-leaf"></i> Ecosistema único</span>
+            <span><i class="fas fa-clock"></i> 1 día</span>
+            <span class="dif-tag dif-media">Baja dificultad</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/Cerro_la_Quinquina.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/CERRO DE LA QUINQUINA 2.JPG" alt="Frailejones foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/QUINQUINA2.JPG" alt="Frailejones foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>El Cerro La Quinquina es un santuario natural donde los frailejones —plantas milenarias que capturan agua de las nubes— alfombran sus laderas en miles de ejemplares. Fuente vital de los ríos que irrigan el Cauca, este páramo es guardián del agua del territorio Yanacona. La niebla que lo rodea le otorga un ambiente místico, y los senderos permiten descubrir orquídeas, colibríes y flora endémica de los Andes colombianos.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Sector Páramo Alto</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 6 – 12 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Recomendado</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 3 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-3">
+      <div class="sitio-item-header">
+        <div class="sitio-num">03</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">💧 Cascada</div>
+          <h2 class="sitio-item-title">Chorrera La Alazana</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-water"></i> Cascada</span>
+            <span><i class="fas fa-clock"></i> Medio día</span>
+            <span class="dif-tag dif-facil">Fácil</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/LAZANAA.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/chorrera la lazana.JPG" alt="Chorrera foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/chorreara la lazana 2.JPG" alt="Chorrera foto 2" onerror="this.style.display='none'">
+           
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>La Chorrera La Alazana es una de las cascadas más bellas del Resguardo, con una caída de agua que desciende entre rocas cubiertas de musgo y helechos gigantes. El sendero de acceso atraviesa un bosque húmedo lleno de vida: mariposas, colibríes y el canto permanente de las aves acompañan cada paso. El agua fría y cristalina invita al descanso en sus pozas naturales — un destino perfecto para toda la familia.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Vereda La Alazana</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 14 – 20 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Opcional</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Abr – Jun</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 4 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-4">
+      <div class="sitio-item-header">
+        <div class="sitio-num">04</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">Salinas</div>
+          <h2 class="sitio-item-title">Aguas Termales</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-eye"></i> Aguas Termales</span>
+            <span><i class="fas fa-clock"></i> 1 día</span>
+            <span class="dif-tag dif-media">baja dificultad</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/termales.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/termales1.JPG" alt="Cerro Punturco foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/termales2.JPG" alt="Cerro Punturco foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>Las Aguas Termales del Macizo brotan directamente desde las entrañas del volcán Sotará, cargadas de minerales que relajan músculos y regeneran la piel. Sus pozas naturales, rodeadas de vegetación exuberante y niebla de páramo, son un regalo de la tierra para el cuerpo y el espíritu. Visitarlas al amanecer, cuando el vapor asciende entre los árboles, es una experiencia que no tiene comparación en toda la región.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Rioblanco Centro</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 10 – 16 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Sí</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 5 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-5">
+      <div class="sitio-item-header">
+        <div class="sitio-num">05</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">Cerro</div>
+          <h2 class="sitio-item-title">Cerro La Patena</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-camera"></i> Fotografía</span>
+            <span><i class="fas fa-clock"></i> 30 minutos</span>
+            <span class="dif-tag dif-facil">Fácil</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/PATENA.MP4" type="video/mp4">
+          </video>
+          
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/PATENA 3.JPG" alt="León Dormido foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/PATENA CERRO.JPG" alt="León Dormido foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>El Cerro La Patena es uno de los miradores más emblemáticos del Resguardo Rioblanco Sotará. Desde su cima se contempla un panorama de 360° sobre montañas, valles cultivados y el imponente volcán Sotará al fondo. De fácil acceso en tan solo 30 minutos de caminata, es el punto ideal para fotografías al amanecer, cuando la luz dorada baña las laderas y las nubes bajas crean un mar de espuma sobre los valles.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Sector Piedra León</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 12 – 18 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Opcional</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 6 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-6">
+      <div class="sitio-item-header">
+        <div class="sitio-num">06</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">Laguna</div>
+          <h2 class="sitio-item-title">laguna Verde</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-home"></i> Laguna</span>
+            <span><i class="fas fa-clock"></i>1 hora</span>
+            <span class="dif-tag dif-facil">Fácil</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/LAGUNA VERDE.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/LAGUNA VERDE.JPG" alt="Rioblanco foto 1" onerror="this.style.display='none'">
+          
+          </div>
+          <div class="sitio-foto">
+            <img src="img/LAGUNA VERDE 2.JPG" alt="Rioblanco foto 2" onerror="this.style.display='none'">
+          
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>Enclavada en el corazón del páramo, la Laguna Verde debe su nombre al intenso color esmeralda de sus aguas, teñidas por minerales volcánicos y el reflejo de los frailejones que la rodean. Para la comunidad Yanacona es un lugar sagrado de sanación y ofrenda. El camino hacia ella atraviesa páramo abierto con vistas impresionantes, y llegar a sus orillas en silencio — escuchando solo el viento y las aves — es una experiencia transformadora.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Casco urbano Rioblanco</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 14 – 22 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> No</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 7 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-7">
+      <div class="sitio-item-header">
+        <div class="sitio-num">07</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">RIO</div>
+          <h2 class="sitio-item-title">Rio Rioblanco Sotará</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-water"></i> Rio</span>
+            <span><i class="fas fa-clock"></i> 30 Minutos</span>
+            <span class="dif-tag dif-media">Facil dificultad</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/RIO RIOBLANCO.MP4" type="video/mp4">
+          </video>
+        
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/RIORIOBLNACO.JPG" alt="Laguna Calvario foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/RIORIOBLANCO2.JPG" alt="Laguna Calvario foto 2" onerror="this.style.display='none'">
+          
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>El Río Rioblanco Sotará es el alma líquida del territorio, nacido en los nevados y páramos del Macizo. Sus aguas frías y transparentes corren entre piedras cubiertas de musgo, formando pozas cristalinas ideales para refrescarse. A lo largo de sus orillas se realizan faenas de pesca artesanal de trucha, y los locals disfrutan de sus playas de piedra para compartir en familia. Un paisaje de río andino en estado puro.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Sector Páramo El Calvario</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 5 – 11 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Sí</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Dic – Feb</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 8 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-8">
+      <div class="sitio-item-header">
+        <div class="sitio-num">08</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">Parque</div>
+          <h2 class="sitio-item-title">Parque Principal</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-fish"></i> Sitio Turistico</span>
+            <span><i class="fas fa-clock"></i>10 Minutos</span>
+            <span class="dif-tag dif-facil">Fácil</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/dron1.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/PARQUE1.JPG" alt="Río Molino foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/PARQUE2.JPG" alt="Río Molino foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>El Parque Principal de Rioblanco es el corazón social y cultural del pueblo Yanacona. Rodeado de coloridas fachadas y árboles centenarios, es el punto de encuentro donde la comunidad celebra sus fiestas, mingas y festividades tradicionales. Desde sus bancas se puede contemplar la arquitectura local, conversar con los habitantes y sentir el pulso auténtico del territorio. Una visita obligada para entender la identidad y el tejido social de Rioblanco.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Vereda Molinos</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 12 – 18 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> No</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 9 ══ -->
+    <div class="sitio-item" data-aos="fade-up" id="sitio-9">
+      <div class="sitio-item-header">
+        <div class="sitio-num">09</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">🌲 Bosque</div>
+          <h2 class="sitio-item-title">Peña De La Virgen</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-tree"></i> Sendero ecológico</span>
+            <span><i class="fas fa-clock"></i> 1-2</span>
+            <span class="dif-tag dif-media">Media dificultad</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/PEÑA DE LA VIRGEN.MP4" type="video/mp4">
+          </video>
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/PEÑA_VRIGEN1.JPG" alt="Bosque Encantado foto 1" onerror="this.style.display='none'">
+          
+          </div>
+          <div class="sitio-foto">
+            <img src="img/PEÑA DE LA VIRGEN 2.JPG" alt="Bosque Encantado foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>La Peña de la Virgen es una formación rocosa imponente de cara plana donde, según la tradición Yanacona, se apareció la Virgen hace generaciones. Hoy es un lugar de peregrinación, devoción y encuentro espiritual que une fe y naturaleza. Rodeada de bosque andino con árboles centenarios cubiertos de bromeliáceas y musgos, el sendero que lleva a ella mezcla historia, cultura y la belleza silvestre del Macizo en una sola caminata.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Vereda San Antonio</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 10 – 15 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> Recomendado</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> May – Jul</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITIO 10 ══ 
+    /*<div class="sitio-item" data-aos="fade-up" id="sitio-10">
+      <div class="sitio-item-header">
+        <div class="sitio-num">10</div>
+        <div class="sitio-item-title-wrap">
+          <div class="sitio-item-badge">⛪ Cultural</div>
+          <h2 class="sitio-item-title">Iglesia Colonial</h2>
+          <div class="sitio-item-meta">
+            <span><i class="fas fa-landmark"></i> Patrimonio</span>
+            <span><i class="fas fa-clock"></i> 10 minutos</span>
+            <span class="dif-tag dif-facil">Fácil</span>
+          </div>
+        </div>
+      </div>
+      <div class="sitio-item-body">
+        <div class="sitio-video-wrap">
+          <video controls poster="img/iglesia.JPG" preload="none">
+            <source src="video/iglesia.MP4" type="video/mp4">
+          </video>
+         
+          <span class="sitio-video-label">🎬 Video dron</span>
+        </div>
+        <div class="sitio-fotos-wrap">
+          <div class="sitio-foto">
+            <img src="img/iglesia1.JPG" alt="Iglesia foto 1" onerror="this.style.display='none'">
+            
+          </div>
+          <div class="sitio-foto">
+            <img src="img/iglesia2.JPG" alt="Iglesia foto 2" onerror="this.style.display='none'">
+            
+          </div>
+        </div>
+        <div class="sitio-desc-wrap">
+          <div class="sitio-desc-text">
+            <h4>Sobre este destino</h4>
+            <p>La Iglesia Colonial de Rioblanco es un testimonio vivo de la historia de resistencia y sincretismo del pueblo Yanacona. Construida en tapia pisada con paredes gruesas que conservan el frío de la montaña, su campanario domina el horizonte del parque principal. En su interior conviven imágenes religiosas católicas con elementos simbólicos de la cosmovisión indígena. Cada año es escenario de la Misa del Resguardo y festividades culturales que congregan a toda la comunidad.</p>
+          </div>
+          <div class="sitio-desc-info">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Ubicación:</strong> Parque principal Rioblanco</span></div>
+            <div class="info-row"><i class="fas fa-thermometer-half"></i><span><strong>Temperatura:</strong> 14 – 22 °C</span></div>
+            <div class="info-row"><i class="fas fa-users"></i><span><strong>Guía requerido:</strong> No</span></div>
+            <div class="info-row"><i class="fas fa-calendar-alt"></i><span><strong>Mejor época:</strong> Todo el año</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+-->
+<!-- ─── MAPA CTA ─── -->
+<div class="mapa-cta">
+  <div class="container" style="position:relative;z-index:1;">
+    <div data-aos="fade-up">
+      <div class="section-label">¿Listo para la aventura?</div>
+      <h2 class="section-title">Planea tu visita a Rioblanco</h2>
+      <p class="section-desc">Contacta a nuestros guías locales o consulta el mapa para organizar tu aventura perfecta en el Resguardo Indígena Rioblanco Sotará.</p>
+      <div class="mapa-btns">
+        <a href="about_mas.html" class="btn-primary"><i class="fas fa-map-marked-alt"></i> Ver cómo llegar</a>
+        <a href="guide.html" class="btn-outline-light"><i class="fas fa-compass"></i> Contactar un guía</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</p>
+      <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adcad8ccdfc9c4ccc3c8deeddfc4c2cfc1ccc3cec283cec2">[email&#160;protected]</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ─── AOS + Scripts originales ─── -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({duration:700, easing:'ease-out-cubic', once:true, offset:60});
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+
+  // Ocultar placeholder de video cuando el video carga
+  document.querySelectorAll('.sitio-video-wrap video').forEach(v => {
+    v.addEventListener('loadeddata', () => {
+      const ph = v.parentElement.querySelector('.sitio-video-placeholder');
+      if (ph) ph.style.display = 'none';
+    });
+    // Si el video no existe, mantener placeholder
+    v.addEventListener('error', () => {
+      v.style.display = 'none';
+    });
+  });
+</script>
+
+<!-- ═══════════════════════════════════════════════════
+     THREE.JS HERO — Motor de animación paisaje
+════════════════════════════════════════════════════ -->
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── SETUP ────────────────────────────────────────────
+const canvas   = document.getElementById('threeCanvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
+renderer.toneMapping       = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene  = new THREE.Scene();
+scene.fog    = new THREE.FogExp2(0x8fa880, 0.018);
+scene.background = new THREE.Color(0x1a3020);
+
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+camera.position.set(0, 8, 38);
+camera.lookAt(0, 2, 0);
+
+function onResize() {
+  const hero = document.getElementById('hero-3d');
+  const W = hero.clientWidth, H = hero.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', onResize);
+onResize();
+
+// ─── FAKE LOADER ──────────────────────────────────────
+function fakeLoad(cb) {
+  let p = 0;
+  const bar = document.getElementById('h3dBar');
+  const iv = setInterval(() => {
+    p += Math.random() * 18;
+    if (p >= 100) { p = 100; clearInterval(iv); setTimeout(cb, 200); }
+    bar.style.width = p + '%';
+  }, 80);
+}
+
+// ─── NOISE ────────────────────────────────────────────
+function noise2D(x, z, freq, amp) {
+  return amp * (
+    Math.sin(x * freq * 0.97 + z * freq * 0.31) * 0.35 +
+    Math.sin(x * freq * 0.51 + z * freq * 0.73) * 0.25 +
+    Math.sin(x * freq * 1.37 + z * freq * 0.19) * 0.20 +
+    Math.sin(x * freq * 0.23 + z * freq * 1.11) * 0.15 +
+    Math.sin(x * freq * 2.11 + z * freq * 0.57) * 0.05
+  );
+}
+function getValleyH(x, z) {
+  const dist = Math.sqrt(x * x * 0.08 + z * z * 0.06);
+  return Math.pow(Math.max(0, dist - 4) * 0.18, 1.6) + noise2D(x, z, 0.18, 2.5) + noise2D(x, z, 0.5, 0.8) - 1;
+}
+
+// ─── TERRAIN ──────────────────────────────────────────
+function buildTerrain(W, D, sW, sD, hFn, c1, c2) {
+  const geo = new THREE.PlaneGeometry(W, D, sW, sD);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const h = hFn(x, z);
+    pos.setY(i, h);
+    const t = Math.max(0, Math.min(1, (h + 2) / 12));
+    col[i*3]   = c1.r + (c2.r - c1.r) * t;
+    col[i*3+1] = c1.g + (c2.g - c1.g) * t;
+    col[i*3+2] = c1.b + (c2.b - c1.b) * t;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+const valley = new THREE.Mesh(
+  buildTerrain(120, 120, 80, 80, getValleyH, new THREE.Color(0x2a5a38), new THREE.Color(0x4a7a50)),
+  new THREE.MeshLambertMaterial({ vertexColors: true })
+);
+valley.receiveShadow = true;
+valley.position.y = -8;
+scene.add(valley);
+
+const bgMtn = new THREE.Mesh(
+  buildTerrain(200, 80, 60, 30,
+    (x,z) => noise2D(x,z,0.06,18)+noise2D(x,z,0.12,8)+noise2D(x,z,0.25,3)+4,
+    new THREE.Color(0x1a3a22), new THREE.Color(0x2d5c35)
+  ), new THREE.MeshLambertMaterial({ vertexColors: true, fog: true })
+);
+bgMtn.position.set(0, -20, -60);
+scene.add(bgMtn);
+
+const midMtn = new THREE.Mesh(
+  buildTerrain(160, 50, 50, 25,
+    (x,z) => noise2D(x,z,0.08,14)+noise2D(x,z,0.18,5)+noise2D(x,z,0.4,2)+2,
+    new THREE.Color(0x22472a), new THREE.Color(0x3a6842)
+  ), new THREE.MeshLambertMaterial({ vertexColors: true, fog: true })
+);
+midMtn.position.set(0, -15, -30);
+scene.add(midMtn);
+
+// ─── HOUSES ───────────────────────────────────────────
+const wallC = [0xb8966a,0xc4a47a,0xa08058,0xbba070,0x9e8060,0xd4b888];
+const roofC = [0x607060,0x708070,0x4a6050,0x8a9070,0x556655,0x7a7060];
+
+function makeHouse(w, d, h, wc, rc) {
+  const g = new THREE.Group();
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshLambertMaterial({color:wc}));
+  wall.position.y = h/2; wall.castShadow = true; g.add(wall);
+  const rh = h * 0.45;
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0,Math.max(w,d)*0.72,rh,4,1), new THREE.MeshLambertMaterial({color:rc}));
+  roof.geometry.rotateY(Math.PI/4); roof.position.y = h + rh/2 - 0.05; roof.castShadow = true; g.add(roof);
+  return g;
+}
+
+const houseData = [];
+const houseGroup = new THREE.Group();
+scene.add(houseGroup);
+const clusters = [{cx:-4,cz:-8,count:18,spread:9},{cx:3,cz:-4,count:12,spread:6},{cx:-8,cz:2,count:8,spread:5},{cx:6,cz:-2,count:6,spread:4},{cx:1,cz:2,count:10,spread:7}];
+clusters.forEach(cl => {
+  for (let i = 0; i < cl.count; i++) {
+    const angle = (i/cl.count)*Math.PI*2 + Math.random()*0.8;
+    const r = Math.sqrt(Math.random())*cl.spread;
+    const x = cl.cx + Math.cos(angle)*r, z = cl.cz + Math.sin(angle)*r;
+    const ty = getValleyH(x, z);
+    const w=0.8+Math.random()*0.9, d=0.7+Math.random()*0.8, h=0.7+Math.random()*0.7;
+    const house = makeHouse(w, d, h, wallC[Math.floor(Math.random()*wallC.length)], roofC[Math.floor(Math.random()*roofC.length)]);
+    house.position.set(x, ty - 0.1 - 3, z);
+    house.rotation.y = Math.random()*Math.PI*0.5;
+    house.userData = { finalY: ty - 0.1 };
+    house.scale.setScalar(0);
+    houseGroup.add(house);
+    houseData.push(house);
+  }
+});
+
+// Church
+const cg = new THREE.Group();
+const cw = new THREE.Mesh(new THREE.BoxGeometry(2.2,2.4,1.6), new THREE.MeshLambertMaterial({color:0xd4c09a}));
+cw.position.y=1.2; cw.castShadow=true; cg.add(cw);
+const tw = new THREE.Mesh(new THREE.BoxGeometry(0.7,1.8,0.7), new THREE.MeshLambertMaterial({color:0xc8b488}));
+tw.position.set(0,3.3,0); tw.castShadow=true; cg.add(tw);
+const cr = new THREE.Mesh(new THREE.CylinderGeometry(0,1.5,1.2,4), new THREE.MeshLambertMaterial({color:0x7a6050}));
+cr.geometry.rotateY(Math.PI/4); cr.position.y=2.7; cg.add(cr);
+const tr = new THREE.Mesh(new THREE.CylinderGeometry(0,0.6,0.9,4), new THREE.MeshLambertMaterial({color:0x6a5040}));
+tr.geometry.rotateY(Math.PI/4); tr.position.y=4.6; cg.add(tr);
+const cty = getValleyH(-3,-10);
+cg.position.set(-3, cty-0.2-5, -10);
+cg.userData = { finalY: cty-0.2 };
+cg.scale.setScalar(0);
+scene.add(cg);
+
+// Trees
+const treeData = [];
+const treeGroup = new THREE.Group();
+scene.add(treeGroup);
+for (let i = 0; i < 60; i++) {
+  const x = (Math.random()-0.5)*50, z = (Math.random()-0.5)*40-5;
+  const ty = getValleyH(x, z);
+  const h = 1.2 + Math.random()*2;
+  const tg = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.07,h,5), new THREE.MeshLambertMaterial({color:0x4a3020}));
+  trunk.position.y=h/2; trunk.castShadow=true; tg.add(trunk);
+  const lc = new THREE.Color().setHSL(0.33+Math.random()*0.05,0.55,0.18+Math.random()*0.12);
+  const canopy = new THREE.Mesh(new THREE.ConeGeometry(h*0.22,h*0.7,6), new THREE.MeshLambertMaterial({color:lc}));
+  canopy.position.y=h+h*0.25; canopy.castShadow=true; tg.add(canopy);
+  tg.position.set(x, ty-0.1-4, z);
+  tg.userData = { finalY: ty-0.1 };
+  tg.scale.setScalar(0);
+  treeGroup.add(tg);
+  treeData.push(tg);
+}
+
+// ─── SKY ──────────────────────────────────────────────
+const skyGeo = new THREE.SphereGeometry(300,32,16);
+skyGeo.scale(-1,1,1);
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: {
+    topColor:    { value: new THREE.Color(0x0d2818) },
+    bottomColor: { value: new THREE.Color(0x4a7a40) },
+    horizonColor:{ value: new THREE.Color(0x8faa60) },
+    sunPos:      { value: new THREE.Vector3(0.6,0.35,-1).normalize() },
+    time:        { value: 0 }
+  },
+  vertexShader:`varying vec3 vWP;void main(){vWP=(modelMatrix*vec4(position,1.0)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`uniform vec3 topColor,bottomColor,horizonColor,sunPos;uniform float time;varying vec3 vWP;
+  void main(){
+    vec3 dir=normalize(vWP);float h=dir.y*0.5+0.5;
+    vec3 sky=mix(bottomColor,topColor,smoothstep(0.3,0.9,h));
+    sky=mix(horizonColor,sky,smoothstep(0.28,0.55,h));
+    float sd=max(0.0,dot(dir,sunPos));
+    sky+=vec3(1.0,0.85,0.4)*pow(sd,18.0)*0.9+vec3(0.9,0.6,0.2)*pow(sd,5.0)*0.15;
+    float hz=smoothstep(0.35,0.5,h)*(1.0-smoothstep(0.5,0.7,h));
+    sky=mix(sky,vec3(0.55,0.70,0.48),hz*0.4);
+    gl_FragColor=vec4(sky,1.0);
+  }`,
+  side: THREE.BackSide
+});
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+// ─── FOG PLANES ───────────────────────────────────────
+const fogPlanes = [];
+for (let i = 0; i < 6; i++) {
+  const fp = new THREE.Mesh(
+    new THREE.PlaneGeometry(60,12),
+    new THREE.MeshBasicMaterial({color:0x8faa80,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide})
+  );
+  fp.position.set((Math.random()-0.5)*20, 4+i*1.5+Math.random()*2, -12-i*4);
+  fp.rotation.x = -Math.PI*0.08;
+  fp.userData = {speed:0.008+Math.random()*0.005,baseX:fp.position.x,phase:Math.random()*Math.PI*2,tOp:0.04+Math.random()*0.06};
+  scene.add(fp); fogPlanes.push(fp);
+}
+
+// ─── LIGHTS ───────────────────────────────────────────
+const amb = new THREE.AmbientLight(0x4a7060, 0.8); scene.add(amb);
+const sun = new THREE.DirectionalLight(0xffe0a0, 2.2);
+sun.position.set(40,35,-20); sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.near=0.5; sun.shadow.camera.far=200;
+sun.shadow.camera.left=-50; sun.shadow.camera.right=50; sun.shadow.camera.top=40; sun.shadow.camera.bottom=-40;
+sun.shadow.bias=-0.001; scene.add(sun);
+scene.add(new THREE.DirectionalLight(0x6080c0, 0.4).position.set(-30,15,20));
+
+// ─── CAMERA STATE ─────────────────────────────────────
+const camPoses = [
+  {pos:[0,14,55],look:[0,2,0],fov:52},{pos:[-5,10,42],look:[2,3,-5],fov:50},
+  {pos:[8,8,35],look:[-3,2,-8],fov:48},{pos:[2,6,28],look:[0,1,-12],fov:46}
+];
+const cs = {px:0,py:14,pz:55,lx:0,ly:2,lz:0,fov:52,mx:0,my:0,so:0};
+let poseIdx = 0;
+
+document.getElementById('hero-3d').addEventListener('mousemove', e => {
+  const r = document.getElementById('hero-3d').getBoundingClientRect();
+  cs.mx = ((e.clientX-r.left)/r.width-0.5)*2;
+  cs.my = ((e.clientY-r.top)/r.height-0.5)*2;
+});
+document.getElementById('hero-3d').addEventListener('mouseleave', () => { cs.mx=0; cs.my=0; });
+
+// ─── SCENE ENTRANCE ───────────────────────────────────
+function startScene() {
+  const loader = document.getElementById('h3d-loader');
+  gsap.to(loader, {opacity:0,duration:0.7,onComplete:()=>loader.style.display='none'});
+  setTimeout(()=>document.getElementById('h3dBars').classList.add('open'),300);
+
+  const tl = gsap.timeline({delay:0.8});
+  tl
+  .add(()=>{
+    gsap.to(valley.position,{y:0,duration:2.2,ease:'power2.out'});
+    gsap.to(midMtn.position,{y:0,duration:2.5,ease:'power2.out'});
+    gsap.to(bgMtn.position, {y:0,duration:3.0,ease:'power2.out'});
+  },0.2)
+  .add(()=>{
+    fogPlanes.forEach((fp,i)=>gsap.to(fp.material,{opacity:fp.userData.tOp,duration:2,delay:i*0.25,ease:'power1.inOut'}));
+  },1.8)
+  .add(()=>{
+    treeData.forEach((t,i)=>{
+      gsap.to(t.position,{y:t.userData.finalY,duration:1.2,delay:i*0.025+Math.random()*0.3,ease:'back.out(1.8)'});
+      gsap.to(t.scale,{x:1,y:1,z:1,duration:1.0,delay:i*0.025+Math.random()*0.3,ease:'back.out(1.6)'});
+    });
+  },2.5)
+  .add(()=>{
+    houseData.forEach((h,i)=>{
+      gsap.to(h.position,{y:h.userData.finalY,duration:1.0,delay:i*0.04,ease:'back.out(2.0)'});
+      gsap.to(h.scale,{x:1,y:1,z:1,duration:0.9,delay:i*0.04,ease:'back.out(1.8)'});
+    });
+  },3.8)
+  .add(()=>{
+    gsap.to(cg.position,{y:cg.userData.finalY,duration:1.4,ease:'back.out(1.5)'});
+    gsap.to(cg.scale,{x:1,y:1,z:1,duration:1.2,ease:'back.out(1.4)'});
+  },5.0)
+  .add(()=>{
+    gsap.to(cs,{px:-5,py:10,pz:42,lx:2,ly:3,lz:-5,fov:50,duration:4.5,ease:'power2.inOut'});
+  },3.5)
+  .add(()=>gsap.to('#h3dEyebrow',{opacity:1,y:0,duration:0.8,ease:'power2.out'}),5.5)
+  .add(()=>gsap.fromTo('#h3dTitle',{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out'}),5.9)
+  .add(()=>gsap.to('#h3dSub',{opacity:1,y:0,duration:0.9,ease:'power2.out'}),6.4)
+  .add(()=>{
+    gsap.to('#h3dActions',{opacity:1,duration:0.8,ease:'power2.out'});
+    gsap.to('#h3dS1',{opacity:1,x:0,duration:0.7,ease:'power2.out'});
+    gsap.to('#h3dS2',{opacity:1,x:0,duration:0.7,delay:0.12,ease:'power2.out'});
+    gsap.to('#h3dS3',{opacity:1,x:0,duration:0.7,delay:0.24,ease:'power2.out'});
+    gsap.to('#h3dScroll',{opacity:1,duration:1.0,ease:'power2.out'});
+  },6.9)
+  .add(()=>startDrift(),7.5);
+
+  gsap.set(['#h3dEyebrow','#h3dSub'],{y:20,opacity:0});
+  gsap.set(['#h3dS1','#h3dS2','#h3dS3'],{x:20,opacity:0});
+}
+
+function startDrift() {
+  function nextPose() {
+    poseIdx = (poseIdx+1) % camPoses.length;
+    const p = camPoses[poseIdx];
+    gsap.to(cs,{px:p.pos[0],py:p.pos[1],pz:p.pos[2],lx:p.look[0],ly:p.look[1],lz:p.look[2],fov:p.fov,
+      duration:8+Math.random()*4,ease:'power1.inOut',onComplete:nextPose});
+  }
+  nextPose();
+}
+
+// ─── SCROLL ───────────────────────────────────────────
+ScrollTrigger.create({
+  trigger:'#hero-3d',start:'top top',end:'bottom top',scrub:1.5,
+  onUpdate: self => {
+    const p = self.progress;
+    cs.so = p * 10;
+    gsap.set('.h3d-ui',{opacity:1-p*2.5,y:p*-60});
+    gsap.set('.h3d-stats',{opacity:1-p*3});
+    scene.fog.density = 0.018 + p * 0.025;
+  }
+});
+
+
+// ─── RENDER LOOP ──────────────────────────────────────
+const clock = new THREE.Clock();
+let smX = 0, smY = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  skyMat.uniforms.time.value = t;
+  fogPlanes.forEach(fp => {
+    fp.position.x = fp.userData.baseX + Math.sin(t*fp.userData.speed*60+fp.userData.phase)*8;
+    fp.position.y += Math.sin(t*0.3+fp.userData.phase)*0.0008;
+  });
+  smX += (cs.mx - smX)*0.04;
+  smY += (cs.my - smY)*0.04;
+  camera.position.set(cs.px+smX*1.5, cs.py+smY*-0.8+cs.so*0.5, cs.pz);
+  camera.lookAt(cs.lx+smX*0.5, cs.ly+smY*-0.3, cs.lz);
+  camera.fov = cs.fov;
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+}
+animate();
+
+fakeLoad(startScene);
+</script><!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10, 25, 15, 0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; transition: height 0.3s; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-sub { display: none; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+  bgMusic.volume  = 0.35;
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+    } else {
+      bgMusic.pause(); musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing');
+    }
+  }
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  bgMusic.addEventListener('pause', () => { musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing'); });
+  bgMusic.addEventListener('play',  () => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); });
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+  }
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+
+
+</body>
+</html>

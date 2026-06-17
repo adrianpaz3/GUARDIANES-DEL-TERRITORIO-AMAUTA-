@@ -1,0 +1,3924 @@
+
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Guardianes del Territorio — Rioblanco Sotará</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resguardo Indígena Rioblanco Sotará — Cultura, gastronomía, turismo y comunidad del Macizo Colombiano">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;0,900;1,700;1,900&family=Playfair+Display:ital,wght@0,900;1,900&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- TikTok Embed -->
+  <script src="https://www.tiktok.com/embed.js"></script>
+
+  <style>
+    /* ===========================
+       VARIABLES & RESET
+    =========================== */
+    :root {
+      --verde-profundo:  #1b4332;
+      --verde-primario:  #2d6a4f;
+      --verde-medio:     #40916c;
+      --verde-claro:     #74c69d;
+      --menta:           #95d5b2;
+      --arcilla:         #e76f51;
+      --sol:             #e9c46a;
+      --tierra:          #264653;
+      --arena:           #f8f4ee;
+      --blanco:          #ffffff;
+      --texto-oscuro:    #1a1a2e;
+      --texto-gris:      #5a6a5e;
+      --sombra:          0 8px 32px rgba(27,67,50,0.18);
+      --sombra-suave:    0 4px 16px rgba(27,67,50,0.10);
+      --radio:           14px;
+      --radio-sm:        8px;
+      --transicion:      0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--blanco);
+      color: var(--texto-oscuro);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===========================
+       TOPBAR
+    =========================== */
+    .topbar {
+      background: var(--verde-profundo);
+      padding: 8px 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+    }
+    .topbar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transicion); }
+    .topbar a:hover { color: var(--menta); }
+    .topbar .contact-info { display: flex; gap: 20px; align-items: center; }
+    .topbar .contact-info span { display: flex; align-items: center; gap: 6px; }
+    .topbar .social-links { display: flex; gap: 14px; }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(45,106,79,0.12);
+      transition: all var(--transicion);
+      padding: 0;
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.98);
+      box-shadow: var(--sombra-suave);
+    }
+    .navbar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .brand-text { line-height: 1.1; }
+    .brand-text .main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px; color: var(--verde-profundo); letter-spacing: -0.3px; }
+    .brand-text .sub { font-size: 10px; font-weight: 600; color: var(--verde-medio); letter-spacing: 2px; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radio-sm);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--texto-gris);
+      transition: all var(--transicion);
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--verde-primario);
+      background: rgba(45,106,79,0.07);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 2px;
+      background: var(--verde-primario);
+      border-radius: 2px;
+    }
+    .nav-cta {
+      background: var(--verde-primario);
+      color: white !important;
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--transicion);
+      margin-left: 8px;
+    }
+    .nav-cta:hover {
+      background: var(--verde-profundo);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(27,67,50,0.3);
+    }
+
+    /* Hamburger */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--verde-profundo); margin: 5px 0; border-radius: 2px; transition: all var(--transicion); }
+
+    /* ===========================
+       SLIDESHOW FULLSCREEN HERO
+    =========================== */
+    .slideshow {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.4s cubic-bezier(.4,0,.2,1);
+      z-index: 1;
+    }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide.prev   { opacity: 0; z-index: 3; animation: slideOut 1.4s cubic-bezier(.4,0,.2,1) forwards; }
+
+    .slide-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      transition: transform 7s ease-out;
+      filter: brightness(0.72);
+    }
+    .slide.active .slide-img { transform: scale(1.0); }
+
+    /* Overlay capas */
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(5,18,10,0.30) 0%,
+        rgba(5,18,10,0.15) 35%,
+        rgba(5,18,10,0.70) 100%
+      );
+    }
+    .slide-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.50) 100%);
+    }
+
+    /* Patrón indígena sutil */
+    .slide-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0.035;
+      background-image:
+        repeating-linear-gradient(45deg,  #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 26px 26px;
+    }
+
+    /* Partículas */
+    .ss-particles { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+    .ss-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(149,213,178,0.55);
+      animation: floatUp linear infinite;
+    }
+
+    /* Contenido central */
+    .slide-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      padding-bottom: 100px;
+    }
+
+    /* Badge */
+    .ss-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(149,213,178,0.13);
+      border: 1px solid rgba(149,213,178,0.35);
+      color: var(--menta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: badgePop 0.6s 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .ss-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--menta); animation: pulse 2s infinite; }
+
+    /* Título principal — efecto máscara + impacto */
+    .ss-title-wrap { overflow: hidden; margin-bottom: 12px; }
+    .ss-title-line { display: block; overflow: hidden; }
+    .ss-title-line-inner {
+      display: block;
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: clamp(62px, 11vw, 124px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      transform: translateY(105%);
+      animation: lineUp 1.1s cubic-bezier(.16,1,.3,1) forwards;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    }
+    /* "Guardianes" — blanco con shimmer dorado suave */
+    .ss-title-line:nth-child(1) .ss-title-line-inner {
+      animation-delay: 0.5s;
+      background: linear-gradient(
+        105deg,
+        #ffffff 0%,
+        #ffffff 35%,
+        #e9c46a 50%,
+        #ffffff 65%,
+        #ffffff 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: lineUp 1.1s 0.5s cubic-bezier(.16,1,.3,1) forwards,
+                 shimmer 5s 2.5s ease-in-out infinite;
+    }
+    /* "del Territorio" — contorno menta con glitch */
+    .ss-title-line:nth-child(2) .ss-title-line-inner {
+      animation-delay: 0.78s;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--menta);
+      position: relative;
+      font-style: italic;
+      letter-spacing: -1px;
+    }
+    .ss-title-line:nth-child(2) .ss-title-line-inner::before,
+    .ss-title-line:nth-child(2) .ss-title-line-inner::after {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0; width: 100%;
+      -webkit-text-stroke: 0;
+      font-style: italic;
+    }
+    .ss-title-line:nth-child(2) .ss-title-line-inner::before {
+      color: #e76f51; opacity: 0;
+      animation: glitchA 7s 3s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+    }
+    .ss-title-line:nth-child(2) .ss-title-line-inner::after {
+      color: #95d5b2; opacity: 0;
+      animation: glitchB 7s 3s infinite;
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    }
+    @keyframes shimmer {
+      0%,100% { background-position: 200% center; }
+      50%      { background-position: 0% center; }
+    }
+
+    /* Subtítulo */
+    .ss-subtitle {
+      font-size: clamp(15px, 1.8vw, 19px);
+      color: rgba(255,255,255,0);
+      max-width: 600px;
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 44px;
+      animation: textFadeIn 0.5s 1.7s ease forwards;
+    }
+
+    /* Botones hero — sin cuadros, con íconos animados */
+    .ss-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.6s 2s ease forwards;
+    }
+    .btn-primary {
+      background: var(--menta);
+      color: var(--verde-profundo);
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: all 0.35s cubic-bezier(.4,0,.2,1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary .btn-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-primary:hover .btn-icon { transform: translateX(4px) scale(1.1); }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+      background-size: 200% auto;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(149,213,178,0.45); }
+    .btn-primary:hover::before { opacity: 1; animation: btnShine 0.6s ease forwards; }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      transition: all 0.35s cubic-bezier(.4,0,.2,1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.06);
+    }
+    .btn-outline .btn-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-outline:hover { border-color: var(--menta); color: var(--menta); transform: translateY(-3px); background: rgba(149,213,178,0.1); }
+    .btn-outline:hover .btn-icon { transform: rotate(20deg) scale(1.15); }
+
+    @keyframes btnShine {
+      from { background-position: 200% center; }
+      to   { background-position: -50% center; }
+    }
+
+    /* Nombre del lugar (slide label) */
+    .slide-label {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.8s ease forwards;
+    }
+    .slide-label .place-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 4px;
+    }
+    .slide-label .place-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* ---- NAVEGACIÓN ---- */
+    /* Flechas */
+    .ss-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: white;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s;
+    }
+    .ss-arrow:hover { background: rgba(149,213,178,0.25); border-color: var(--menta); color: var(--menta); transform: translateY(-50%) scale(1.08); }
+    .ss-arrow.prev { left: 24px; }
+    .ss-arrow.next { right: 24px; }
+
+    /* Dots */
+    .ss-dots {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .ss-dot {
+      width: 8px; height: 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+      border: none;
+    }
+    .ss-dot.active { width: 28px; background: var(--menta); }
+
+    /* Barra de progreso */
+    .ss-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: var(--menta);
+      z-index: 20;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Contador slides */
+    .ss-counter {
+      position: absolute;
+      top: 90px;
+      right: 28px;
+      z-index: 20;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .ss-counter .current { font-size: 22px; color: white; }
+
+    /* Miniaturas laterales */
+    .ss-thumbs {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ss-thumb {
+      width: 58px; height: 40px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      opacity: 0.55;
+    }
+    .ss-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .ss-thumb.active { border-color: var(--menta); opacity: 1; transform: scale(1.06); }
+    .ss-thumb:hover { opacity: 0.9; border-color: rgba(149,213,178,0.5); }
+
+    /* Scroll indicator */
+    .ss-scroll {
+      position: absolute;
+      bottom: 46px;
+      left: 28px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s 2.5s ease forwards;
+    }
+    .ss-scroll .wheel {
+      width: 20px; height: 32px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .ss-scroll .wheel::after {
+      content: '';
+      width: 3px; height: 6px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 2px;
+      animation: scrollBounce 1.5s infinite;
+    }
+
+    /* Botones reutilizables */
+    .btn-primary {
+      background: var(--menta);
+      color: var(--verde-profundo);
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: all var(--transicion);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: white; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(149,213,178,0.4); }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all var(--transicion);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover { border-color: var(--menta); color: var(--menta); transform: translateY(-3px); }
+
+    /* ===========================
+       KEYFRAMES SLIDESHOW
+    =========================== */
+    @keyframes slideOut { from { opacity:1; } to { opacity:0; } }
+    @keyframes lineUp { to { transform: translateY(0); } }
+    @keyframes badgePop { from { opacity:0; transform:scale(0.8) translateY(-10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    @keyframes textFadeIn { to { color: rgba(255,255,255,0.72); } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+    @keyframes floatUp {
+      0%   { transform:translateY(100vh) rotate(0deg); opacity:0; }
+      10%  { opacity:1; }
+      90%  { opacity:0.5; }
+      100% { transform:translateY(-10vh) rotate(720deg); opacity:0; }
+    }
+    @keyframes scrollBounce {
+      0%  { opacity:1; transform:translateY(0); }
+      100%{ opacity:0; transform:translateY(10px); }
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.8);} }
+    @keyframes glitchA {
+      0%,88%,100%{ opacity:0; transform:none; }
+      90%{ opacity:0.75; transform:translateX(-5px); }
+      92%{ opacity:0.5;  transform:translateX(4px); }
+      94%{ opacity:0; }
+    }
+    @keyframes glitchB {
+      0%,89%,100%{ opacity:0; transform:none; }
+      91%{ opacity:0.75; transform:translateX(5px); }
+      93%{ opacity:0.5;  transform:translateX(-3px); }
+      95%{ opacity:0; }
+    }
+
+    /* ===========================
+       SECCIÓN VIDEO DRON
+    =========================== */
+    .video-dron {
+      background: #0a1a10;
+      padding: 96px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-dron::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(45deg,  #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 26px 26px;
+    }
+    .video-dron .section-label { color: var(--menta); }
+    .video-dron .section-label::before { background: var(--menta); }
+    .video-dron .section-title { color: white; }
+    .video-dron .section-desc { color: rgba(255,255,255,0.55); }
+    .dron-player {
+      margin-top: 48px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: #000;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    }
+    .dron-player video {
+      width: 100%;
+      display: block;
+      max-height: 70vh;
+      object-fit: cover;
+    }
+    .dron-controls {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 28px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .dron-player:hover .dron-controls { opacity: 1; }
+    .dron-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .dron-btn:hover { background: var(--menta); color: var(--verde-profundo); border-color: var(--menta); }
+    .dron-progress-wrap { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; }
+    .dron-progress-bar { height: 100%; background: var(--menta); border-radius: 2px; width: 0%; transition: width 0.3s; }
+    .dron-time { font-size: 12px; color: rgba(255,255,255,0.7); font-family: 'Montserrat', sans-serif; white-space: nowrap; }
+    .dron-playlist {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .dron-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.05);
+      aspect-ratio: 16/9;
+    }
+    .dron-thumb img { width:100%; height:100%; object-fit:cover; opacity: 0.7; transition: opacity 0.3s; }
+    .dron-thumb:hover img, .dron-thumb.active img { opacity: 1; }
+    .dron-thumb.active { border-color: var(--menta); }
+    .dron-thumb .play-icon {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: white;
+      background: rgba(0,0,0,0.25);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .dron-thumb:hover .play-icon { opacity: 1; }
+    .dron-thumb .thumb-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 8px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      font-size: 11px; font-weight: 700; color: white;
+      letter-spacing: 0.5px;
+    }
+
+    /* Grid doble de reproductores */
+    .dron-duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .dron-player-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dron-player-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--menta);
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .dron-player-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 1px;
+    }
+    @media (max-width: 768px) {
+      .dron-duo-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* Video de fondo */
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: videoZoom 18s ease-in-out infinite alternate;
+    }
+    /* Fallback si no hay video */
+    .hero-video-wrap .video-fallback {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #081c15 0%, #1b4332 45%, #2d6a4f 100%);
+    }
+
+    /* Capas de overlay */
+    .hero-overlay-dark {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(5,18,10,0.55) 0%,
+        rgba(10,25,15,0.35) 40%,
+        rgba(5,18,10,0.75) 100%
+      );
+    }
+    .hero-overlay-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+    }
+    /* Patrón geométrico indígena sutil */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 28px 28px;
+    }
+
+    /* Partículas flotantes */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(149,213,178,0.6);
+      animation: floatParticle linear infinite;
+    }
+
+    /* Contenido */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+      padding-top: 80px;
+    }
+
+    /* Badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(149,213,178,0.12);
+      border: 1px solid rgba(149,213,178,0.35);
+      color: var(--menta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: slideDown 0.7s 0.3s ease forwards;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--menta);
+      animation: pulse 2s infinite;
+    }
+
+    /* Título — animación combinada */
+    .hero-title-wrap {
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .hero-line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-line-inner {
+      display: block;
+      transform: translateY(110%);
+      animation: lineReveal 0.9s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .hero-line:nth-child(1) .hero-line-inner { animation-delay: 0.6s; }
+    .hero-line:nth-child(2) .hero-line-inner { animation-delay: 0.85s; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 8vw, 100px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.0;
+      letter-spacing: -1px;
+    }
+    .hero-title .highlight {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--menta);
+      position: relative;
+    }
+    /* Efecto glitch sobre "del Territorio" */
+    .hero-title .glitch {
+      position: relative;
+      color: var(--menta);
+      animation: glitchText 6s 2s infinite;
+    }
+    .hero-title .glitch::before,
+    .hero-title .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+    }
+    .hero-title .glitch::before {
+      color: #e76f51;
+      animation: glitchBefore 6s 2s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    }
+    .hero-title .glitch::after {
+      color: #95d5b2;
+      animation: glitchAfter 6s 2s infinite;
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    }
+
+    /* Typewriter subtítulo */
+    .hero-subtitle {
+      font-size: clamp(14px, 1.8vw, 18px);
+      color: rgba(255,255,255,0.0);
+      margin-bottom: 44px;
+      max-width: 540px;
+      line-height: 1.8;
+      font-weight: 300;
+      animation: fadeInText 0.6s 1.6s ease forwards;
+      border-right: 2px solid transparent;
+    }
+    .hero-subtitle.typing {
+      border-right: 2px solid var(--menta);
+      animation: fadeInText 0.01s 1.6s ease forwards, blink 0.8s 1.6s step-end 8;
+    }
+
+    /* Botones */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: slideUp 0.7s 2s ease forwards;
+    }
+    .btn-primary {
+      background: var(--menta);
+      color: var(--verde-profundo);
+      padding: 15px 34px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: all var(--transicion);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::after { opacity: 0.15; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(149,213,178,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 15px 34px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all var(--transicion);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover {
+      border-color: var(--menta);
+      color: var(--menta);
+      transform: translateY(-3px);
+      background: rgba(149,213,178,0.08);
+    }
+
+    /* Stats */
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 60px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      opacity: 0;
+      animation: slideUp 0.7s 2.2s ease forwards;
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+    }
+    .hero-stat .num span { color: var(--menta); }
+    .hero-stat .label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px; }
+
+    /* Barra de videos lateral */
+    .hero-thumbnails {
+      position: absolute;
+      right: 32px;
+      bottom: 80px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      animation: slideLeft 0.7s 2.4s ease forwards;
+    }
+    .thumb-item {
+      width: 64px;
+      height: 44px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-item.active { border-color: var(--menta); transform: scale(1.08); }
+    .thumb-item:hover { border-color: rgba(149,213,178,0.5); transform: scale(1.05); }
+
+    /* Control mute */
+    .hero-mute {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      z-index: 10;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .hero-mute:hover { background: rgba(255,255,255,0.22); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s 2.5s ease forwards;
+    }
+    .scroll-indicator .wheel {
+      width: 22px;
+      height: 36px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 11px;
+      display: flex;
+      justify-content: center;
+      padding-top: 5px;
+    }
+    .scroll-indicator .wheel::after {
+      content: '';
+      width: 3px; height: 7px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 2px;
+      animation: scrollDown 1.5s infinite;
+    }
+
+    /* ===========================
+       KEYFRAMES HERO
+    =========================== */
+    @keyframes videoZoom {
+      from { transform: scale(1.0); }
+      to   { transform: scale(1.08); }
+    }
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes lineReveal {
+      to { transform: translateY(0); }
+    }
+    @keyframes fadeInText {
+      to { color: rgba(255,255,255,0.72); }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes glitchText {
+      0%,90%,100% { transform: none; }
+      92%          { transform: skew(-1deg) translateX(3px); }
+      94%          { transform: skew(1deg) translateX(-3px); }
+      96%          { transform: translateX(2px); }
+      98%          { transform: translateX(-1px); }
+    }
+    @keyframes glitchBefore {
+      0%,90%,100% { transform: none; opacity: 0; }
+      92%          { transform: translateX(-4px); opacity: 0.7; }
+      94%          { transform: translateX(4px); opacity: 0.5; }
+      96%,98%      { opacity: 0; }
+    }
+    @keyframes glitchAfter {
+      0%,90%,100% { transform: none; opacity: 0; }
+      93%          { transform: translateX(4px); opacity: 0.7; }
+      95%          { transform: translateX(-3px); opacity: 0.5; }
+      97%,99%      { opacity: 0; }
+    }
+
+    /* ===========================
+       SECCIÓN BASE
+    =========================== */
+    section { padding: 96px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--verde-medio);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--texto-gris);
+      line-height: 1.8;
+      max-width: 580px;
+    }
+
+    /* ===========================
+       SOBRE RIOBLANCO
+    =========================== */
+    .sobre { background: var(--arena); }
+    .sobre .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    /* Collage de fotos responsivo */
+    .sobre-img-wrapper { position: relative; }
+
+    .foto-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 160px;
+      gap: 10px;
+      width: 100%;
+    }
+    .foto-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--verde-primario), var(--verde-medio));
+      cursor: pointer;
+      transition: transform var(--transicion), box-shadow var(--transicion);
+    }
+    .foto-item:hover { transform: scale(1.02); box-shadow: var(--sombra); z-index: 2; }
+    .foto-item:first-child {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      border-radius: 20px;
+    }
+    .foto-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .foto-item:hover img { transform: scale(1.06); }
+
+    /* Overlay hover con nombre */
+    .foto-item .foto-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,30,15,0.7) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .foto-item:hover .foto-overlay { opacity: 1; }
+    .foto-overlay span {
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Fallback color cuando no carga la imagen */
+    .foto-item.c1 { background: linear-gradient(135deg, #1b4332, #2d6a4f); }
+    .foto-item.c2 { background: linear-gradient(135deg, #264653, #2d6a4f); }
+    .foto-item.c3 { background: linear-gradient(135deg, #40916c, #74c69d); }
+
+    /* Badge flotante de altitud — pequeño y elegante */
+    .sobre-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--verde-primario);
+      color: white;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(27,67,50,0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+      border: 3px solid white;
+    }
+    .sobre-badge .alt-num { font-size: 18px; color: var(--menta); }
+    .sobre-badge .alt-txt { font-size: 10px; opacity: 0.8; font-weight: 600; }
+
+    .features-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: white;
+      border-radius: var(--radio);
+      border: 1px solid rgba(45,106,79,0.08);
+      transition: all var(--transicion);
+    }
+    .feature-item:hover { box-shadow: var(--sombra-suave); transform: translateX(4px); }
+    .feature-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(45,106,79,0.12), rgba(45,106,79,0.06));
+      color: var(--verde-primario);
+    }
+    .feature-item h4 { font-size: 14px; font-weight: 700; color: var(--texto-oscuro); margin-bottom: 2px; }
+    .feature-item p { font-size: 13px; color: var(--texto-gris); line-height: 1.5; }
+
+    /* ===========================
+       SERVICIOS
+    =========================== */
+    .servicios { background: var(--blanco); }
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    /* ===========================
+       VIDEOS TIKTOK
+    =========================== */
+    .videos-section { background: var(--arena); }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .video-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+      transition: all var(--transicion);
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra);
+    }
+    .video-card .card-footer {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .video-card h5 { font-size: 15px; font-weight: 700; color: var(--texto-oscuro); }
+    .tiktok-embed-wrap {
+      width: 100%;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .tiktok-embed-wrap blockquote {
+      margin: 0 !important;
+      background: #010101;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===========================
+       CULTURA
+    =========================== */
+    .cultura-section { background: var(--blanco); }
+    .cultura-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 56px; }
+    .cultura-bloque {
+      background: var(--arena);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all var(--transicion);
+    }
+    .cultura-bloque:hover { box-shadow: var(--sombra); transform: translateY(-4px); }
+    .cultura-bloque-img {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #f0f7f3, #e2f0ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid rgba(45,106,79,0.08);
+    }
+    .cultura-bloque-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image:
+        repeating-linear-gradient(45deg, #2d6a4f 0, #2d6a4f 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #2d6a4f 0, #2d6a4f 1px, transparent 0, transparent 50%);
+      background-size: 18px 18px;
+    }
+    .cultura-bloque-img img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    /* Ícono fallback centrado y pequeño */
+    .cultura-bloque-icon {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cultura-bloque-icon .icon-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 4px 20px rgba(45,106,79,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cultura-bloque-icon .icon-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+    }
+    .cultura-bloque-body { padding: 28px; }
+    .cultura-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .cultura-bloque-body h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--texto-oscuro); margin-bottom: 10px; }
+    .cultura-bloque-body p { font-size: 14px; color: var(--texto-gris); line-height: 1.7; margin-bottom: 18px; }
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde-primario);
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--transicion);
+      padding-bottom: 2px;
+    }
+    .read-more:hover { border-color: var(--verde-primario); }
+
+    /* ===========================
+       GUÍAS LOCALES
+    =========================== */
+    .guias-section {
+      background: linear-gradient(180deg, var(--verde-profundo) 0%, #0d2818 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .guias-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(149,213,178,0.03) 0, rgba(149,213,178,0.03) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(149,213,178,0.03) 0, rgba(149,213,178,0.03) 1px, transparent 0, transparent 50%);
+      background-size: 40px 40px;
+    }
+    .guias-section .section-label { color: var(--menta); }
+    .guias-section .section-label::before { background: var(--menta); }
+    .guias-section .section-title { color: white; }
+    .guias-section .section-desc { color: rgba(255,255,255,0.6); }
+    .guias-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .guia-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      text-align: center;
+      transition: all var(--transicion);
+      backdrop-filter: blur(8px);
+    }
+    .guia-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--menta);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    /* Zona de foto — más grande */
+    .guia-foto-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #0d2818, #1b4332, #2d6a4f);
+      overflow: hidden;
+    }
+    .guia-foto-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image:
+        repeating-linear-gradient(45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 18px 18px;
+    }
+    .guia-foto-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .guia-card:hover .guia-foto-wrap img { transform: scale(1.04); }
+    /* Placeholder elegante cuando no hay foto */
+    .guia-foto-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .guia-foto-placeholder .ph-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px dashed rgba(149,213,178,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(149,213,178,0.4);
+      font-size: 28px;
+    }
+    .guia-foto-placeholder .ph-text {
+      font-size: 11px;
+      color: rgba(149,213,178,0.35);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    /* Badge de rol flotante */
+    .guia-rol-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(27,67,50,0.92);
+      border: 1px solid rgba(149,213,178,0.3);
+      backdrop-filter: blur(8px);
+      color: var(--menta);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    /* Zona de información */
+    .guia-info {
+      padding: 24px 22px 20px;
+      text-align: left;
+    }
+    .guia-info h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 3px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .guia-especialidad {
+      font-size: 12px;
+      color: var(--menta);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guia-especialidad::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--menta);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .guia-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    /* Separador */
+    .guia-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+    /* Contacto */
+    .guia-contacto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .guia-tel {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .guia-tel i { color: var(--menta); font-size: 13px; }
+    .guia-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37,211,102,0.15);
+      border: 1px solid rgba(37,211,102,0.3);
+      color: #25d166;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .guia-wa:hover { background: rgba(37,211,102,0.25); transform: scale(1.03); }
+    @media (max-width: 520px) {
+      .guias-grid { grid-template-columns: 1fr; max-width: 360px; }
+    }
+
+    /* ===========================
+       TESTIMONIOS
+    =========================== */
+    .testimonios-section { background: var(--arena); }
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .testimonio-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      transition: all var(--transicion);
+      border: 1px solid rgba(45,106,79,0.08);
+    }
+    .testimonio-card:hover { box-shadow: var(--sombra); transform: translateY(-4px); }
+    .testimonio-card .quote-icon {
+      font-size: 42px;
+      color: var(--menta);
+      font-family: Georgia, serif;
+      line-height: 0.7;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .testimonio-card p { font-size: 15px; color: var(--texto-gris); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonio-footer { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-primario), var(--menta));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: white;
+      flex-shrink: 0;
+    }
+    .t-name { font-size: 14px; font-weight: 700; color: var(--texto-oscuro); }
+    .t-lugar { font-size: 12px; color: var(--texto-gris); }
+    .t-stars { color: var(--sol); font-size: 13px; margin-bottom: 2px; }
+
+    /* ===========================
+       STATS / CONTADOR
+    =========================== */
+    .stats-section {
+      background: var(--verde-primario);
+      padding: 64px 24px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .stat-item .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+    }
+    .stat-item .unit { color: var(--menta); }
+    .stat-item .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: #0a1f14;
+      color: rgba(255,255,255,0.6);
+      padding: 80px 24px 0;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 14px;
+    }
+    .footer-brand .logo span { color: var(--menta); }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      transition: all var(--transicion);
+    }
+    .footer-social a:hover { border-color: var(--menta); color: var(--menta); background: rgba(149,213,178,0.1); }
+    .footer-col h5 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: white; margin-bottom: 20px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 14px; transition: color var(--transicion); }
+    .footer-col ul li a:hover { color: var(--menta); }
+    .footer-contact p { font-size: 14px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact i { color: var(--menta); margin-top: 3px; flex-shrink: 0; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .footer-bottom a { color: var(--menta); }
+
+    /* ===========================
+       BACK TO TOP
+    =========================== */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--verde-primario);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all var(--transicion);
+      box-shadow: var(--sombra);
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--verde-profundo); transform: translateY(-2px); }
+
+    /* ===========================
+       MOBILE NAV
+    =========================== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: white;
+      z-index: 2000;
+      padding: 80px 32px 32px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--texto-oscuro);
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      border-radius: var(--radio-sm);
+      transition: background var(--transicion);
+    }
+    .mobile-menu a:hover { background: var(--arena); color: var(--verde-primario); }
+
+    /* ===========================
+       ANIMACIONES
+    =========================== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    @keyframes scrollDown {
+      0%   { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 900px) {
+      .sobre .grid,
+      .cultura-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .foto-collage { grid-template-rows: 180px 140px; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 72px 16px; }
+      .topbar { display: none; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .foto-collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 140px 110px;
+        gap: 8px;
+      }
+      .foto-item:first-child { grid-column: 1; grid-row: 1 / 3; }
+      .sobre-badge { font-size: 11px; padding: 6px 14px; }
+      .sobre-badge .alt-num { font-size: 15px; }
+    }
+
+    /* ===========================
+       ANIMACIÓN DE ENTRADA (PAGE INTRO)
+    =========================== */
+    .page-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a1f14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      pointer-events: none;
+      animation: introFadeOut 0.7s 2.4s ease forwards;
+    }
+    .page-intro .intro-logo {
+      opacity: 0;
+      transform: scale(0.7);
+      animation: introScale 0.8s 0.3s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .page-intro .intro-title {
+      font-family: 'Cormorant Garamond','Playfair Display',serif;
+      font-size: clamp(28px,5vw,52px);
+      font-weight: 900;
+      color: white;
+      letter-spacing: -1px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: introSlideUp 0.7s 0.6s ease forwards;
+    }
+    .page-intro .intro-title span { color: #95d5b2; font-style: italic; }
+    .page-intro .intro-bar-wrap {
+      width: 160px; height: 2px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0;
+      animation: introSlideUp 0.5s 0.9s ease forwards;
+    }
+    .page-intro .intro-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #2d6a4f, #95d5b2);
+      border-radius: 2px;
+      animation: introBarFill 1.2s 1s ease forwards;
+    }
+    .page-intro .intro-sub {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(149,213,178,0.5);
+      opacity: 0;
+      animation: introSlideUp 0.5s 1s ease forwards;
+    }
+    @keyframes introScale { to { opacity:1; transform:scale(1); } }
+    @keyframes introSlideUp { to { opacity:1; transform:translateY(0); } }
+    @keyframes introBarFill { to { width:100%; } }
+    @keyframes introFadeOut {
+      0%   { opacity:1; transform:scale(1); }
+      100% { opacity:0; transform:scale(1.04); display:none; }
+    }
+
+    /* ===========================
+       GALERÍA / CARRUSEL CON LIGHTBOX
+    =========================== */
+    .galeria-section {
+      background: var(--blanco);
+      padding: 96px 24px;
+    }
+    .galeria-carousel {
+      position: relative;
+      margin-top: 48px;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+    .galeria-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(.4,0,.2,1);
+      will-change: transform;
+    }
+    .galeria-slide {
+      min-width: 33.333%;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .galeria-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      cursor: pointer;
+      position: relative;
+    }
+    .galeria-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .galeria-img-wrap:hover img { transform: scale(1.05); }
+    .galeria-img-wrap .galeria-hover {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .galeria-img-wrap:hover .galeria-hover { opacity: 1; }
+    .galeria-hover i { font-size: 28px; color: white; }
+
+    /* Flechas del carrusel */
+    .galeria-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      z-index: 5;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: white;
+      border: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      font-size: 14px;
+      color: var(--verde-primario);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .galeria-arrow:hover { background: var(--verde-primario); color: white; transform: translateY(-50%) scale(1.08); }
+    .galeria-arrow.prev { left: 8px; }
+    .galeria-arrow.next { right: 8px; }
+
+    /* Dots */
+    .galeria-dots {
+      display: flex; justify-content: center;
+      gap: 8px; margin-top: 20px;
+    }
+    .galeria-dot {
+      width: 8px; height: 8px;
+      border-radius: 4px;
+      background: rgba(45,106,79,0.2);
+      border: none; cursor: pointer;
+      transition: all 0.4s;
+    }
+    .galeria-dot.active { width: 24px; background: var(--verde-primario); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9990;
+      background: rgba(0,0,0,0.93);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 20px;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+      transform: scale(0.9);
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+      object-fit: contain;
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: none; color: white; font-size: 18px;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+    .lightbox-prev, .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white; font-size: 16px;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: all 0.25s;
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+    .lightbox-caption {
+      position: absolute; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px; color: rgba(255,255,255,0.6);
+      font-family: 'Montserrat',sans-serif;
+      letter-spacing: 1px; white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .galeria-slide { min-width: 80%; }
+    }
+    @media (max-width: 480px) {
+      .galeria-slide { min-width: 100%; }
+    }
+
+    /* ===========================
+       SERVICIOS — ANIMACIONES MEJORADAS
+    =========================== */
+    .servicio-card {
+      background: var(--blanco);
+      border: 1px solid rgba(45,106,79,0.1);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--verde-primario), var(--menta));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+    /* Brillo al hover */
+    .servicio-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -60%;
+      width: 40%; height: 200%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.07), transparent);
+      transform: skewX(-15deg);
+      transition: left 0.6s ease;
+    }
+    .servicio-card:hover::after { left: 120%; }
+    .servicio-card:hover {
+      box-shadow: 0 20px 50px rgba(45,106,79,0.15);
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(45,106,79,0.25);
+    }
+    .servicio-card:hover::before { transform: scaleX(1); }
+    .servicio-icon {
+      width: 68px; height: 68px;
+      border-radius: 18px;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+    }
+    .servicio-card:hover .servicio-icon {
+      transform: scale(1.15) rotate(-5deg);
+      box-shadow: 0 8px 24px rgba(45,106,79,0.2);
+    }
+
+    /* CONTADORES — fix para que cuenten bien */
+    .counter { display: inline-block; }
+
+    /* ===========================
+       DRON — DESCRIPCIÓN + ANIMACIONES
+    =========================== */
+    .dron-header { text-align: center; margin-bottom: 56px; }
+    .dron-reveal-title {
+      overflow: hidden;
+    }
+    .dron-anim {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.16,1,.3,1);
+    }
+    .dron-anim.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .dron-desc {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-left: 3px solid rgba(149,213,178,0.4);
+      background: rgba(255,255,255,0.04);
+      border-radius: 0 10px 10px 0;
+    }
+    .dron-desc p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ===========================
+       GALERÍA — CARRUSEL NUEVO
+    =========================== */
+    .gal-wrap {
+      position: relative;
+      max-width: 780px;
+      margin: 48px auto 0;
+    }
+    .gal-slider {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: var(--verde-profundo);
+      box-shadow: 0 16px 48px rgba(27,67,50,0.18);
+    }
+    .gal-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: scale(1.03);
+      cursor: pointer;
+    }
+    .gal-item.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+    .gal-item.exit {
+      opacity: 0;
+      transform: scale(0.97);
+      z-index: 1;
+    }
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gal-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 20px 16px;
+      background: linear-gradient(to top, rgba(5,18,10,0.75), transparent);
+      display: flex; align-items: flex-end;
+    }
+    .gal-caption span {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif;
+    }
+    /* Ícono lupa al hover */
+    .gal-item::after {
+      content: '\f00e';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0.7);
+      font-size: 32px;
+      color: white;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    .gal-item:hover::after { opacity: 0.8; transform: translate(-50%,-50%) scale(1); }
+
+    /* Flechas */
+    .gal-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      z-index: 10;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      font-size: 13px;
+      color: var(--verde-primario);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: all 0.25s;
+    }
+    .gal-arrow:hover { background: var(--verde-primario); color: white; transform: translateY(-50%) scale(1.08); }
+    .gal-prev { left: -18px; }
+    .gal-next { right: -18px; }
+
+    /* Dots */
+    .gal-dots {
+      display: flex; justify-content: center;
+      gap: 7px; margin-top: 16px;
+    }
+    .gal-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(45,106,79,0.2);
+      border: none; cursor: pointer;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .gal-dot.active {
+      width: 22px;
+      border-radius: 4px;
+      background: var(--verde-primario);
+    }
+
+    /* Contador */
+    .gal-counter {
+      text-align: center;
+      font-size: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--texto-gris);
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+    .gal-counter #galCurrent { color: var(--verde-primario); font-size: 16px; }
+
+    @media (max-width: 860px) {
+      .gal-prev { left: 6px; }
+      .gal-next { right: 6px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===================== ANIMACIÓN DE ENTRADA ===================== -->
+<div class="page-intro" id="pageIntro">
+  <div class="intro-logo">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <path d="M6 50 L18 28 L28 38 L38 18 L50 50 Z" fill="#2d6a4f" opacity="0.9"/>
+      <path d="M28 38 L38 18 L50 50 Z" fill="#40916c" opacity="0.85"/>
+      <path d="M34 27 L38 18 L42 27 Z" fill="white" opacity="0.5"/>
+      <g style="transform-origin:42px 14px;animation:spin 8s linear infinite;">
+        <circle cx="42" cy="14" r="5" fill="#95d5b2" opacity="0.9"/>
+        <line x1="42" y1="7" x2="42" y2="5" stroke="#95d5b2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="49" y1="14" x2="51" y2="14" stroke="#95d5b2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="46.5" y1="9.5" x2="48" y2="8" stroke="#95d5b2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="46.5" y1="18.5" x2="48" y2="20" stroke="#95d5b2" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <style>@keyframes spin{to{transform:rotate(360deg);}}</style>
+    </svg>
+  </div>
+  <div class="intro-title">Guardianes <span>del Territorio</span></div>
+  <div class="intro-sub">Rioblanco Sotará · Macizo Colombiano</div>
+  <div class="intro-bar-wrap"><div class="intro-bar"></div></div>
+</div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <button class="lightbox-prev" onclick="lbNav(-1);event.stopPropagation()"><i class="fas fa-chevron-left"></i></button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-next" onclick="lbNav(1);event.stopPropagation()"><i class="fas fa-chevron-right"></i></button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<!-- ═══════ CHAT FLOTANTE YANACONA ═══════ -->
+<style>
+:root {
+  --bg-main: #0F1A14; --bg-input: #1A2B20; --bg-user: #1B4D35;
+  --bg-bot: #162520; --bg-send: #2E7D52; --bg-send-hover: #3A9966;
+  --accent: #4CAF7D; --text-primary: #E8F5EE; --text-muted: #4A6B58;
+  --text-user: #C8F0DA; --text-bot: #B8DCC8; --border: #1E3326;
+}
+#yanacona-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--bg-send); border: 2px solid var(--accent);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 28px rgba(46,125,82,0.55);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+#yanacona-btn:hover { transform: scale(1.1); box-shadow: 0 8px 36px rgba(76,175,125,0.65); }
+#yanacona-chat {
+  position: fixed; bottom: 100px; right: 28px; z-index: 9998;
+  width: 360px; height: 520px; background: var(--bg-main);
+  border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: 0 16px 56px rgba(0,0,0,0.45);
+  display: flex; flex-direction: column; overflow: hidden;
+  transform: translateY(20px) scale(0.97); opacity: 0; pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s;
+}
+#yanacona-chat.abierto { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+#chat-header {
+  background: #0A1210; padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+#chat-header .name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+#chat-header .sub  { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+#chat-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 18px; margin-left: auto;
+  padding: 2px 6px; border-radius: 4px;
+}
+#chat-close:hover { color: var(--text-primary); background: var(--border); }
+#chat-mensajes {
+  flex: 1; overflow-y: auto; padding: 16px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #111C16; scroll-behavior: smooth;
+}
+#chat-mensajes::-webkit-scrollbar { width: 4px; }
+#chat-mensajes::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.msg-row { display: flex; flex-direction: column; gap: 3px; }
+.msg-row.user { align-items: flex-end; }
+.msg-row.bot  { align-items: flex-start; }
+.msg-label { font-size: 9px; color: var(--text-muted); padding: 0 6px; font-family: monospace; }
+.msg-bubble {
+  max-width: 82%; padding: 10px 14px; font-size: 13.5px;
+  line-height: 1.55; word-break: break-word; white-space: pre-wrap;
+}
+.msg-row.user .msg-bubble {
+  background: var(--bg-user); color: var(--text-user);
+  border-radius: 12px 12px 2px 12px; border: 1px solid rgba(76,175,125,0.2);
+}
+.msg-row.bot .msg-bubble {
+  background: var(--bg-bot); color: var(--text-bot);
+  border-radius: 12px 12px 12px 2px; border: 1px solid var(--border);
+}
+.typing-bubble {
+  background: var(--bg-bot); border: 1px solid var(--border);
+  border-radius: 12px 12px 12px 2px; padding: 12px 16px;
+  display: flex; gap: 5px; align-items: center;
+}
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); animation: bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,80%,100% { transform: translateY(0); opacity: 0.5; }
+  40%          { transform: translateY(-6px); opacity: 1; }
+}
+#chat-input-area {
+  background: var(--bg-input); border-top: 1px solid var(--border);
+  padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end; flex-shrink: 0;
+}
+#chat-input {
+  flex: 1; background: #111C16; border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text-primary);
+  font-size: 13px; padding: 9px 13px; resize: none;
+  max-height: 90px; outline: none;
+}
+#chat-input::placeholder { color: var(--text-muted); }
+#chat-input:focus { border-color: var(--bg-send); }
+#chat-send {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--bg-send); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background 0.2s;
+}
+#chat-send:hover { background: var(--bg-send-hover); }
+#chat-send:disabled { background: var(--text-muted); cursor: not-allowed; }
+</style>
+
+<!-- Botón -->
+<button id="yanacona-btn" onclick="toggleChat()" title="Hablar con Amauta">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+       stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+
+<!-- Ventana -->
+<div id="yanacona-chat">
+  <div id="chat-header">
+    <div style="width:34px;height:34px;border-radius:50%;background:#2E7D52;border:1.5px solid #4CAF7D;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;">✦</div>
+    <div>
+      <div class="name">AMAUTA</div>
+      <div class="sub">Asistente Yanacona · Rioblanco, Sotará</div>
+    </div>
+    <button id="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div id="chat-mensajes"></div>
+  <div id="chat-input-area">
+    <textarea id="chat-input" rows="1" placeholder="Escribe tu pregunta..."
+      oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px'"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviarMensaje()}"></textarea>
+    <button id="chat-send" onclick="enviarMensaje()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+let esperando = false;
+
+function toggleChat() {
+  document.getElementById("yanacona-chat").classList.toggle("abierto");
+}
+
+function agregarMensaje(texto, rol) {
+  const c = document.getElementById("chat-mensajes");
+  const row = document.createElement("div");
+  row.className = "msg-row " + rol;
+  const label = document.createElement("div");
+  label.className = "msg-label";
+  label.textContent = rol === "user" ? "Tú" : "✦ Yanacona";
+  const bubble = document.createElement("div");
+  bubble.className = "msg-bubble";
+  bubble.textContent = texto;
+  row.appendChild(label);
+  row.appendChild(bubble);
+  c.appendChild(row);
+  setTimeout(() => c.scrollTop = c.scrollHeight, 50);
+}
+
+function mostrarTyping() {
+  const c = document.getElementById("chat-mensajes");
+  const row = document.createElement("div");
+  row.className = "msg-row bot"; row.id = "typing";
+  const label = document.createElement("div");
+  label.className = "msg-label"; label.textContent = "✦ Yanacona";
+  const b = document.createElement("div");
+  b.className = "typing-bubble";
+  b.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  row.appendChild(label); row.appendChild(b); c.appendChild(row);
+  setTimeout(() => c.scrollTop = c.scrollHeight, 50);
+}
+
+async function enviarMensaje() {
+  const input = document.getElementById("chat-input");
+  const texto = input.value.trim();
+  if (!texto || esperando) return;
+  input.value = ""; input.style.height = "auto";
+  agregarMensaje(texto, "user");
+  esperando = true;
+  document.getElementById("chat-send").disabled = true;
+  mostrarTyping();
+  try {
+    const res = await fetch("http://localhost:5000/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: texto })
+    });
+    const data = await res.json();
+    document.getElementById("typing")?.remove();
+    agregarMensaje(data.respuesta || "⚠️ " + data.error, "bot");
+  } catch {
+    document.getElementById("typing")?.remove();
+    agregarMensaje("⚠️ No pude conectarme. ¿Está corriendo server.py?", "bot");
+  }
+  esperando = false;
+  document.getElementById("chat-send").disabled = false;
+}
+
+// Saludo inicial
+agregarMensaje("¡AMAUTA! Bienvenido. Soy tu guía sobre la historia y cultura del Resguardo Yanacona de Rioblanco, Sotará. ¿En qué te puedo ayudar?", "bot");
+</script>
+<!-- ═══════ FIN CHAT FLOTANTE ═══════ -->
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html" style="color: var(--verde-primario);">👥 Comunidad</a>
+</div>
+
+<!-- =============================================
+     SLIDESHOW FULLSCREEN — BANNER DE ENTRADA
+     📁 Reemplaza los src de img/ con tus mejores fotos
+============================================= -->
+<div class="slideshow" id="slideshow">
+
+  <!-- SLIDES — agrega o quita slides según tus fotos -->
+  <div class="slide active" data-place="Rioblanco Sotará" data-location="Cauca, Colombia">
+    <img class="slide-img" src="img/DRON RIOBLANCO.JPG" alt="Rioblanco Sotará">
+    <div class="slide-overlay"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-pattern"></div>
+  </div>
+  <div class="slide" data-place="Macizo Colombiano" data-location="Cuna de los Andes">
+    <img class="slide-img" src="img/CANCHA DE BASQUET.JPG" alt="Macizo Colombiano">
+    <div class="slide-overlay"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-pattern"></div>
+  </div>
+  <div class="slide" data-place="León Dormido" data-location="Volcán Sotará">
+    <img class="slide-img" src="img/RIO RIOBLANCO.JPG" alt="León Dormido">
+    <div class="slide-overlay"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-pattern"></div>
+  </div>
+  <div class="slide" data-place="Atardecer Andino" data-location="Rioblanco, Sotará">
+    <img class="slide-img" src="img/ATARDECER.jpg" alt="Atardecer">
+    <div class="slide-overlay"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-pattern"></div>
+  </div>
+
+  <!-- PARTÍCULAS -->
+  <div class="ss-particles" id="ssParticles"></div>
+
+  <!-- CONTENIDO CENTRAL (aparece solo en el primer slide) -->
+  <div class="slide-content">
+    <div class="ss-badge"><span class="dot"></span>Resguardo Indígena · Rioblanco, Sotará · Cauca</div>
+
+    <div class="ss-title-wrap">
+      <span class="ss-title-line">
+        <span class="ss-title-line-inner">Guardianes</span>
+      </span>
+      <span class="ss-title-line">
+        <span class="ss-title-line-inner" data-text="del Territorio">del Territorio</span>
+      </span>
+    </div>
+
+    <p class="ss-subtitle" id="ssSubtitle"></p>
+
+    <div class="ss-actions">
+
+      <!-- Botón Explorar destinos -->
+      <a href="service.html" class="btn-primary">
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Brújula / mapa -->
+          <circle cx="10" cy="10" r="8.5" stroke="#1b4332" stroke-width="1.2"/>
+          <path d="M10 2.5 L10 4" stroke="#1b4332" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M10 16 L10 17.5" stroke="#1b4332" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M2.5 10 L4 10" stroke="#1b4332" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 10 L17.5 10" stroke="#1b4332" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Aguja norte-sur -->
+          <path d="M10 6 L11.5 10 L10 9 L8.5 10 Z" fill="#1b4332"/>
+          <path d="M10 14 L11.5 10 L10 11 L8.5 10 Z" fill="#1b4332" opacity="0.35"/>
+          <circle cx="10" cy="10" r="1.2" fill="#1b4332"/>
+        </svg>
+        Explorar destinos
+      </a>
+
+      <!-- Botón Cómo llegar -->
+      <a href="about_mas.html" class="btn-outline">
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ruta / camino con pin -->
+          <path d="M4 16 Q4 12 8 10 Q12 8 12 4" stroke="white" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-dasharray="2 1.5"/>
+          <!-- Pin de destino -->
+          <path d="M12 1.5 C10.07 1.5 8.5 3.07 8.5 5C8.5 7.75 12 11 12 11C12 11 15.5 7.75 15.5 5C15.5 3.07 13.93 1.5 12 1.5Z" fill="white" opacity="0.9"/>
+          <circle cx="12" cy="5" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <!-- Punto de inicio -->
+          <circle cx="4" cy="16" r="1.8" fill="white" opacity="0.6"/>
+          <circle cx="4" cy="16" r="0.8" fill="white"/>
+        </svg>
+        Cómo llegar
+      </a>
+
+    </div>
+  </div>
+
+  <!-- NOMBRE DEL LUGAR (cambia con cada slide) -->
+  <div class="slide-label" id="slideLabel">
+    <div class="place-name" id="slidePlaceName">Rioblanco Sotará</div>
+    <div class="place-title" id="slidePlaceTitle">Cauca, Colombia</div>
+  </div>
+
+  <!-- MINIATURAS LATERALES -->
+  <div class="ss-thumbs" id="ssThumbs">
+    <div class="ss-thumb active" data-index="0"><img src="img/DRON RIOBLANCO.JPG" alt="1"></div>
+    <div class="ss-thumb" data-index="1"><img src="img/CANCHA DE BASQUET.JPG" alt="2"></div>
+    <div class="ss-thumb" data-index="2"><img src="img/RIO RIOBLANCO.JPG" alt="3"></div>
+    <div class="ss-thumb" data-index="3"><img src="img/ATARDECER.jpg" alt="4"></div>
+  </div>
+
+  <!-- CONTADOR -->
+  <div class="ss-counter">
+    <span class="current" id="ssCurrentNum">01</span>
+    <span> / </span>
+    <span id="ssTotalNum">04</span>
+  </div>
+
+  <!-- FLECHAS -->
+  <button class="ss-arrow prev" onclick="ssGo(-1)" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+  <button class="ss-arrow next" onclick="ssGo(1)"  aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+
+  <!-- DOTS -->
+  <div class="ss-dots" id="ssDots"></div>
+
+  <!-- BARRA DE PROGRESO -->
+  <div class="ss-progress" id="ssProgress"></div>
+
+  <!-- SCROLL -->
+  <div class="ss-scroll">
+    <div class="wheel"></div>
+    <span>Scroll</span>
+  </div>
+
+</div><!-- /slideshow -->
+
+
+<!-- =============================================
+     SECCIÓN DOS VIDEOS DRON
+     📁 Pon tus MP4 en la carpeta video/ del proyecto
+============================================= -->
+<div class="video-dron" id="videoDron">
+  <div class="container">
+
+    <!-- Cabecera con animación reveal -->
+    <div class="dron-header" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center; color:var(--menta);">
+        <span style="background:var(--menta); width:28px; height:2px; border-radius:2px; display:inline-block; margin-right:10px;"></span>
+        Desde las alturas
+      </div>
+      <h2 class="section-title dron-reveal-title">Rioblanco visto<br><em style="font-style:italic; color:var(--menta);">desde el dron</em></h2>
+      <p class="section-desc" style="margin:0 auto; color:rgba(255,255,255,0.55);">
+        Sobrevuela el Macizo Colombiano y vive la majestuosidad del territorio desde una perspectiva única.
+      </p>
+    </div>
+
+    <!-- DOS REPRODUCTORES -->
+    <div class="dron-duo-grid">
+
+      <!-- ── REPRODUCTOR 1 ── -->
+      <div data-aos="fade-right" data-aos-delay="80">
+        <div class="dron-player-label">
+          <span class="dron-player-num">01</span>
+          <span class="dron-player-title">Vuelo Principal</span>
+        </div>
+        <div class="dron-player dron-anim" id="player1wrap">
+          <video id="dronVideo1" autoplay muted loop playsinline preload="metadata">
+            <source src="video/dron1.mp4" type="video/mp4">
+          </video>
+          <div class="dron-controls">
+            <button class="dron-btn" onclick="togglePlay(1)"><i class="fas fa-play" id="playIcon1"></i></button>
+            <button class="dron-btn" onclick="toggleMuteV(1)"><i class="fas fa-volume-mute" id="muteIcon1"></i></button>
+            <div class="dron-progress-wrap" onclick="seekV(event,1)">
+              <div class="dron-progress-bar" id="bar1"></div>
+            </div>
+            <span class="dron-time" id="time1">0:00 / 0:00</span>
+            <button class="dron-btn" onclick="document.getElementById('dronVideo1').requestFullscreen()"><i class="fas fa-expand"></i></button>
+          </div>
+        </div>
+        <!-- Descripción -->
+        <div class="dron-desc" data-aos="fade-up" data-aos-delay="200">
+          <p>Un vuelo panorámico sobre los valles y montañas de Rioblanco Sotará, donde el Macizo Colombiano revela toda su grandeza. Un paisaje que quita el aliento.</p>
+        </div>
+        <!-- Playlist 1 -->
+        <div class="dron-playlist" style="margin-top:14px;">
+          <div class="dron-thumb active" onclick="loadV(1,'video/dron1.mp4',this)">
+            <img src="img/ATARDECER RIOBLANCO.jpg" alt="Dron 2" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Atardecer Rioblanqueño </div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(1,'video/dron2.mp4',this)">
+            <img src="img/COMUNIDAD YANACONA.jpg" alt="Dron 2" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Comunidad Rioblanqueña</div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(1,'video/dron3.mp4',this)">
+            <img src="img/PARQUE ANTIGUO.jpg" alt="Dron 3" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Parque Central Antiguo</div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(1,'video/dron4.mp4',this)">
+            <img src="img/ATARDECER.jpg" alt="Dron 4" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Cielo Rioblanco</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REPRODUCTOR 2 ── -->
+      <div data-aos="fade-left" data-aos-delay="200">
+        <div class="dron-player-label">
+          <span class="dron-player-num">02</span>
+          <span class="dron-player-title">Vuelo Secundario</span>
+        </div>
+        <div class="dron-player dron-anim" id="player2wrap">
+          <video id="dronVideo2" autoplay muted loop playsinline preload="metadata">
+            <source src="video/vuelo secundario.MP4" type="video/mp4">
+          </video>
+          <div class="dron-controls">
+            <button class="dron-btn" onclick="togglePlay(2)"><i class="fas fa-play" id="playIcon2"></i></button>
+            <button class="dron-btn" onclick="toggleMuteV(2)"><i class="fas fa-volume-mute" id="muteIcon2"></i></button>
+            <div class="dron-progress-wrap" onclick="seekV(event,2)">
+              <div class="dron-progress-bar" id="bar2"></div>
+            </div>
+            <span class="dron-time" id="time2">0:00 / 0:00</span>
+            <button class="dron-btn" onclick="document.getElementById('dronVideo2').requestFullscreen()"><i class="fas fa-expand"></i></button>
+          </div>
+        </div>
+        <!-- Descripción -->
+        <div class="dron-desc" data-aos="fade-up" data-aos-delay="320">
+          <p>Explora los senderos ancestrales del pueblo Yanacona, las cascadas escondidas y la exuberante flora del Macizo. Un territorio vivo, lleno de magia y color.</p>
+        </div>
+        <!-- Playlist 2 -->
+        <div class="dron-playlist" style="margin-top:14px;">
+          <div class="dron-thumb active" onclick="loadV(2,'video/dron5.mp4',this)">
+            <img src="img/CHIRIMIA.jpg" alt="Dron 5" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Chirimia ChaquiRunamanta</div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(2,'video/dron6.mp4',this)">
+            <img src="img/RIOBLANCO INDEX.jpg" alt="Dron 6" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Rioblanco</div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(2,'video/dron7.mp4',this)">
+            <img src="img/VOLCAN SOTARA LEON DORMIDO.jpg" alt="Dron 7" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Volcán Sotará</div>
+          </div>
+          <div class="dron-thumb" onclick="loadV(2,'video/dron8.mp4',this)">
+            <img src="img/CHORREA LA LAZANA.jpg" alt="Dron 8" onerror="this.style.display='none'">
+            <div class=""><i class="fas fa-play"></i></div>
+            <div class="thumb-label">Chorrera la Lazana</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><
+
+
+<section class="galeria-section" id="galeria">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Nuestro territorio</div>
+      <h2 class="section-title">Galería de imágenes</h2>
+      <p class="section-desc" style="margin:0 auto;">Cada rincón de Rioblanco cuenta una historia. Haz clic en una foto para verla en detalle.</p>
+    </div>
+
+    <!-- CARRUSEL -->
+    <div class="gal-wrap" data-aos="fade-up" data-aos-delay="120">
+
+      <!-- Slides -->
+      <div class="gal-slider" id="galSlider">
+        <div class="gal-item active" onclick="openLightbox(0)">
+          <img src="img/RIOBLANCO ENTRADA.JPG" alt="Rioblanco Sotará" loading="lazy">
+          <div class="gal-caption"><span>Rioblanco Sotará</span></div>
+        </div>
+        <div class="gal-item" onclick="openLightbox(1)">
+          <img src="img/MACIZOCOLOMBIANO GALERIA.JPG" alt="Macizo Colombiano" loading="lazy">
+          <div class="gal-caption"><span>Macizo Colombiano</span></div>
+        </div>
+        <div class="gal-item" onclick="openLightbox(2)">
+          <img src="img/LEON DORMIDO GALERIA.jpg" alt="León Dormido" loading="lazy">
+          <div class="gal-caption"><span>León Dormido</span></div>
+        </div>
+        <div class="gal-item" onclick="openLightbox(3)">
+          <img src="img/FRILEJON GALERIA.jpg" alt="Atardecer Andino" loading="lazy">
+          <div class="gal-caption"><span>Frailejon</span></div>
+        </div>
+        <div class="gal-item" onclick="openLightbox(4)">
+          <img src="img/COMUNIDAD YANACONA GALERIA.jpg" alt="Comunidad" loading="lazy">
+          <div class="gal-caption"><span>Comunidad Yanacona</span></div>
+        </div>
+        <div class="gal-item" onclick="openLightbox(5)">
+          <img src="img/TERRITORIO ANCESTRAL.jpg" alt="Territorio" loading="lazy"
+            onerror="this.src='img/RIOBLANCO.jpg'">
+          <div class="gal-caption"><span>Territorio Ancestral</span></div>
+        </div>
+      </div>
+
+      <!-- Flechas -->
+      <button class="gal-arrow gal-prev" onclick="galGo(-1)" aria-label="Anterior">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="gal-arrow gal-next" onclick="galGo(1)" aria-label="Siguiente">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Dots -->
+      <div class="gal-dots" id="galDots"></div>
+
+      <!-- Contador -->
+      <div class="gal-counter">
+        <span id="galCurrent">1</span> / <span id="galTotal">6</span>
+      </div>
+
+    </div><!-- /gal-wrap -->
+  </div>
+</section>
+
+<!-- SOBRE RIOBLANCO -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="grid">
+      <div class="sobre-img-wrapper" data-aos="fade-right">
+        <!-- Collage de 3 fotos responsivo — sin íconos enormes -->
+        <div class="foto-collage">
+
+          <!-- Foto principal grande (izquierda, ocupa 2 filas) -->
+          <div class="foto-item c1">
+            <img src="img/Rioblancocorazon del macizo 1.jpg" alt="Atardecer en Rioblanco"
+              onerror="this.style.display='none'">
+            <div class="foto-overlay"><span>Cerro la Quinquina</span></div>
+          </div>
+
+          <!-- Foto superior derecha -->
+          <div class="foto-item c2">
+            <img src="img/rioblanco corazon del macizo 2.JPG" alt="Rioblanco Sotará"
+              onerror="this.style.display='none'">
+            <div class="foto-overlay"><span>Rioblanco Sotará</span></div>
+          </div>
+
+          <!-- Foto inferior derecha -->
+          <div class="foto-item c3">
+            <img src="img/rioblanco corazon del macizo 3.JPG" alt="Comunidad"
+              onerror="this.style.display='none'">
+            <div class="foto-overlay"><span>Comunidad</span></div>
+          </div>
+
+        </div>
+
+        <!-- Badge de altitud pequeño y elegante -->
+        <div class="sobre-badge">
+          <span class="alt-num">2.600</span>
+          <span class="alt-txt">m.s.n.m<br>Macizo Colombiano</span>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="section-label">¿Dónde estamos?</div>
+        <h2 class="section-title">Rioblanco Sotará,<br>corazón del Macizo</h2>
+        <p class="section-desc">
+          Ubicado al suroriente del Cauca, al pie del majestuoso Volcán Sotará.
+          Territorio compartido con comunidades Yanaconas, donde nacen cuatro grandes ríos
+          que dan vida a Colombia.
+        </p>
+        <div class="features-list">
+
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-icon-box" style="background:linear-gradient(135deg,#d8f3dc,#b7e4c7); min-width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;">
+              <!-- Ícono SVG: montaña con ríos -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 20 L8 10 L12 14 L16 7 L21 20 Z" fill="#2d6a4f" opacity="0.9"/>
+                <path d="M13 14 L16 7 L20 20 Z" fill="#40916c"/>
+                <path d="M14.5 11 L16 7 L17.5 11 Z" fill="white" opacity="0.7"/>
+                <!-- Ríos que bajan -->
+                <path d="M8 20 Q9 18 8.5 16" stroke="#74c69d" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                <path d="M12 20 Q12.5 18 12 16" stroke="#74c69d" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                <path d="M16 20 Q16.5 18 16 16" stroke="#74c69d" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Macizo Colombiano</h4>
+              <p>Cuna de los Andes y Estrella Fluvial — nacen los ríos Patía, Cauca, Caquetá y Magdalena.</p>
+            </div>
+          </div>
+
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-icon-box" style="background:linear-gradient(135deg,#caf0f8,#90e0ef); min-width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;">
+              <!-- Ícono SVG: hoja + mariposa (biodiversidad) -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hoja -->
+                <path d="M12 21 C12 21 4 16 4 9 C4 5.5 7.5 3 12 3 C16.5 3 20 5.5 20 9 C20 16 12 21 12 21Z" fill="#2d9e75" opacity="0.8"/>
+                <path d="M12 3 L12 21" stroke="#1b6b4a" stroke-width="1" stroke-linecap="round"/>
+                <path d="M12 8 Q16 10 18 13" stroke="#1b6b4a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <path d="M12 11 Q8 13 6 15" stroke="#1b6b4a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <!-- Mariposa -->
+                <ellipse cx="18" cy="7" rx="3" ry="2" fill="#e9c46a" opacity="0.85" transform="rotate(-30 18 7)"/>
+                <ellipse cx="21" cy="9" rx="2.5" ry="1.5" fill="#f4a261" opacity="0.75" transform="rotate(-30 21 9)"/>
+                <circle cx="19.5" cy="7.5" r="0.7" fill="#1b4332"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Biodiversidad única</h4>
+              <p>Flora y fauna endémica del Macizo, con paisajes de páramo, bosque nublado y valles andinos.</p>
+            </div>
+          </div>
+
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-icon-box" style="background:linear-gradient(135deg,#ffe8d6,#ffcba4); min-width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;">
+              <!-- Ícono SVG: figura danzante + sol indígena -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sol indígena pequeño arriba -->
+                <circle cx="18" cy="4" r="2.2" fill="#e9c46a"/>
+                <line x1="18" y1="1" x2="18" y2="0" stroke="#e9c46a" stroke-width="1" stroke-linecap="round"/>
+                <line x1="21" y1="4" x2="22" y2="4" stroke="#e9c46a" stroke-width="1" stroke-linecap="round"/>
+                <line x1="20.5" y1="1.5" x2="21.2" y2="0.8" stroke="#e9c46a" stroke-width="1" stroke-linecap="round"/>
+                <line x1="20.5" y1="6.5" x2="21.2" y2="7.2" stroke="#e9c46a" stroke-width="1" stroke-linecap="round"/>
+                <!-- Figura danzante -->
+                <circle cx="9" cy="4" r="2" fill="#c1441d"/>
+                <path d="M9 6 L9 13" stroke="#c1441d" stroke-width="2" stroke-linecap="round"/>
+                <!-- Brazos abiertos (danza) -->
+                <path d="M9 8 L5 6" stroke="#c1441d" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M9 8 L13 6" stroke="#c1441d" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Piernas -->
+                <path d="M9 13 L6 17" stroke="#c1441d" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M9 13 L12 17" stroke="#c1441d" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Falda/traje (ondas) -->
+                <path d="M6 10 Q9 12 12 10" stroke="#e9c46a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Cultura Yanacona</h4>
+              <p>Tradiciones ancestrales vivas: danzas, música, medicina propia y gastronomía típica.</p>
+            </div>
+          </div>
+
+        </div>
+        <div style="margin-top: 28px;">
+          <a href="about_mas.html" class="btn-primary">
+            Conocer más <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="0">
+        <div class="num"><span class="counter" data-target="15">0</span><span class="unit">+</span></div>
+        <div class="label">Sitios turísticos</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+        <div class="num"><span class="counter" data-target="800">0</span><span class="unit">+</span></div>
+        <div class="label">Visitantes al año</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+        <div class="num"><span class="counter" data-target="12">0</span></div>
+        <div class="label">Guías locales</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+        <div class="num"><span class="counter" data-target="400">0</span><span class="unit">+</span></div>
+        <div class="label">Años de historia</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="container">
+    <div data-aos="fade-up">
+      <div class="section-label">¿Qué ofrecemos?</div>
+      <h2 class="section-title">Explora todo lo que<br>el territorio tiene para ti</h2>
+    </div>
+    <div class="servicios-grid">
+      <a href="guide.html" class="servicio-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #d8f3dc, #b7e4c7);">🧭</div>
+        <h3>Guías de Viaje</h3>
+        <p>Conoce lo auténtico con un guía local que conoce cada rincón del territorio y sus secretos.</p>
+        <span class="servicio-link">Conocer guías <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="service.html" class="servicio-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #caf0f8, #ade8f4);">🏔️</div>
+        <h3>Sitios por Visitar</h3>
+        <p>Senderos, cascadas, páramos y miradores que conectan con la sabiduría ancestral del Macizo.</p>
+        <span class="servicio-link">Ver destinos <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="hospedaje.html" class="servicio-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #fff0d6, #ffd166);">🏡</div>
+        <h3>Hospedaje</h3>
+        <p>Alojamientos cómodos y acogedores rodeados de naturaleza, con la hospitalidad de nuestra gente.</p>
+        <span class="servicio-link">Ver opciones <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="about.html" class="servicio-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #f8d7da, #f5a8b8);">🍲</div>
+        <h3>Gastronomía</h3>
+        <p>Sabores únicos del Macizo — platos típicos preparados con ingredientes frescos de nuestra región.</p>
+        <span class="servicio-link">Ver recetas <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="comunidad.html" class="servicio-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #e9d5ff, #c4b5fd);">📸</div>
+        <h3>Comunidad</h3>
+        <p>Comparte tus fotos y videos de la visita, comenta, califica y conecta con otros viajeros.</p>
+        <span class="servicio-link" style="color: #7c3aed;">Unirse <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+      <a href="index.html" class="servicio-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="servicio-icon" style="background: linear-gradient(135deg, #d8f3dc, #95d5b2);">🎭</div>
+        <h3>Cultura y Tradición</h3>
+        <p>Danzas, música, vestimenta típica y saberes ancestrales del pueblo Yanacona de Rioblanco.</p>
+        <span class="servicio-link">Explorar cultura <i class="fas fa-arrow-right" style="font-size:11px;"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS TIKTOK -->
+<section class="videos-section" id="videos">
+  <div class="container">
+    <div data-aos="fade-up">
+      <div class="section-label">Contenido real</div>
+      <h2 class="section-title">Rioblanco en<br>TikTok</h2>
+      <p class="section-desc">Descubre el territorio a través de los ojos de quienes lo aman.</p>
+    </div>
+
+    <div class="videos-grid">
+
+      <!-- VIDEO 1 -->
+      <div class="video-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="tiktok-embed-wrap">
+
+          <iframe
+            src="https://www.tiktok.com/embed/v2/7313239923778260230?autoplay=1&mute=1&loop=1"
+            width="100%"
+            height="740"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-footer">
+          <h5>Chorrera La Alazana</h5>
+
+          <a href="https://www.tiktok.com/@davidimbachi/video/7313239923778260230"
+            target="_blank"
+            class="tiktok-badge">
+
+            <i class="fab fa-tiktok"></i> Ver en TikTok
+
+          </a>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="tiktok-embed-wrap">
+
+          <iframe
+            src="https://www.tiktok.com/embed/v2/6984584336330837254?autoplay=1&mute=1"
+            width="100%"
+            height="740"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-footer">
+          <h5>Cerro La Quinquina</h5>
+
+          <a href="https://www.tiktok.com/@davidimbachi/video/6984584336330837254"
+            target="_blank"
+            class="tiktok-badge">
+
+            <i class="fab fa-tiktok"></i> Ver en TikTok
+
+          </a>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="tiktok-embed-wrap">
+
+          <iframe
+            src="https://www.tiktok.com/embed/v2/7524487933315812664?autoplay=1&mute=1"
+            width="100%"
+            height="740"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-footer">
+          <h5>Ríoblanco — Sotará</h5>
+
+          <a href="https://www.tiktok.com/@94kfilms/video/7524487933315812664"
+            target="_blank"
+            class="tiktok-badge">
+
+            <i class="fab fa-tiktok"></i> Ver en TikTok
+
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+      <!-- Nota informativa -->
+      <div style="text-align:center; margin-top:24px;" data-aos="fade-up">
+        <p style="font-size:13px; color:rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; gap:8px;">
+          <i class="fas fa-info-circle"></i>
+          Los videos de TikTok requieren conexión a internet para visualizarse correctamente.
+        </p>
+      </div>
+  </div>
+</section>
+
+<!-- CULTURA -->
+<section class="cultura-section" id="cultura">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center; margin-bottom: 0;">
+      <div class="section-label" style="justify-content:center;">Raíces vivas</div>
+      <h2 class="section-title" style="text-align:center;">Cultura y Tradición</h2>
+      <p class="section-desc" style="margin: 0 auto;">
+        Conoce la riqueza cultural, historia y paisajes que hacen de Rioblanco un lugar único en el mundo.
+      </p>
+    </div>
+    <div class="cultura-grid">
+
+      <!-- BLOQUE 1: Territorio -->
+      <div class="cultura-bloque" data-aos="fade-right">
+        <div class="cultura-bloque-img">
+          <div class="cultura-bloque-icon">
+            <div class="icon-circle">
+              <!-- Ícono mapa / ubicación con montañas -->
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Pin de ubicación -->
+                <path d="M17 3C13.13 3 10 6.13 10 10C10 15.25 17 24 17 24C17 24 24 15.25 24 10C24 6.13 20.87 3 17 3Z" fill="#2d6a4f" opacity="0.9"/>
+                <circle cx="17" cy="10" r="3" fill="white"/>
+                <!-- Ondas de mapa abajo -->
+                <path d="M7 27 Q12 24 17 27 Q22 30 27 27" stroke="#95d5b2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M9 30 Q13 28 17 30 Q21 32 25 30" stroke="#2d6a4f" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+            </div>
+            <span class="icon-label">Territorio</span>
+          </div>
+        </div>
+        <div class="cultura-bloque-body">
+          <span class="cultura-tag" style="background:#d8f3dc; color:#1b4332;">📍 Territorio</span>
+          <h3>¿Dónde está Rioblanco?</h3>
+          <p>Localizado al suroriente del Cauca, sobre el Macizo Colombiano — cuna de los Andes y estrella fluvial de Colombia donde nacen cuatro grandes ríos.</p>
+          <a href="about_mas.html" class="read-more">Ver en el mapa <i class="fas fa-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: Tradiciones -->
+      <div class="cultura-bloque" data-aos="fade-left">
+        <div class="cultura-bloque-img">
+          <div class="cultura-bloque-icon">
+            <div class="icon-circle">
+              <!-- Ícono danza / celebración -->
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Figura danzante -->
+                <circle cx="13" cy="7" r="2.5" fill="#e76f51"/>
+                <path d="M13 10 L13 18" stroke="#e76f51" stroke-width="2" stroke-linecap="round"/>
+                <path d="M13 13 L8 11" stroke="#e76f51" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M13 13 L18 11" stroke="#e76f51" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M13 18 L10 23" stroke="#e76f51" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M13 18 L16 23" stroke="#e76f51" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Falda onda -->
+                <path d="M9 15 Q13 17.5 17 15" stroke="#e9c46a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Sol pequeño arriba derecha -->
+                <circle cx="24" cy="8" r="3" fill="#e9c46a" opacity="0.9"/>
+                <line x1="24" y1="4" x2="24" y2="3" stroke="#e9c46a" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="27.5" y1="8" x2="28.5" y2="8" stroke="#e9c46a" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="26.5" y1="5.5" x2="27.3" y2="4.7" stroke="#e9c46a" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="26.5" y1="10.5" x2="27.3" y2="11.3" stroke="#e9c46a" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Nota musical -->
+                <text x="20" y="22" font-size="10" fill="#2d6a4f" font-family="serif" opacity="0.7">♪</text>
+              </svg>
+            </div>
+            <span class="icon-label">Tradiciones</span>
+          </div>
+        </div>
+        <div class="cultura-bloque-body">
+          <span class="cultura-tag" style="background:#fff0d6; color:#7d4e00;">🎉 Tradiciones</span>
+          <h3>La Fiesta del Macizo</h3>
+          <p>Celebración ancestral donde convergen danzas, música propia, gastronomía típica y los saberes del pueblo Yanacona en un encuentro de identidad y territorio.</p>
+          <a href="index.html" class="read-more">Explorar cultura <i class="fas fa-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios-section" id="testimonios">
+  <div class="container">
+    <div data-aos="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Experiencias reales</div>
+      <h2 class="section-title" style="text-align:center;">Lo que dicen nuestros visitantes</h2>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimonio-card" data-aos="fade-up" data-aos-delay="0">
+        <span class="quote-icon">"</span>
+        <p>Una experiencia que me cambió la perspectiva. La naturaleza, la gente y la cultura del Macizo son simplemente increíbles. Volveré sin duda.</p>
+        <div class="testimonio-footer">
+          <div class="t-avatar">CM</div>
+          <div>
+            <div class="t-stars">★★★★★</div>
+            <div class="t-name">Carlos Muñoz</div>
+            <div class="t-lugar">Bogotá, Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card" data-aos="fade-up" data-aos-delay="150">
+        <span class="quote-icon">"</span>
+        <p>Los guías locales son excepcionales. Conocen cada historia, cada planta, cada sendero. Una conexión real con el territorio ancestral.</p>
+        <div class="testimonio-footer">
+          <div class="t-avatar">LG</div>
+          <div>
+            <div class="t-stars">★★★★★</div>
+            <div class="t-name">Laura Gómez</div>
+            <div class="t-lugar">Cali, Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card" data-aos="fade-up" data-aos-delay="300">
+        <span class="quote-icon">"</span>
+        <p>La gastronomía típica es una delicia. Cada plato tiene historia y sabor únicos. El paisaje del volcán Sotará al atardecer es mágico.</p>
+        <div class="testimonio-footer">
+          <div class="t-avatar">AR</div>
+          <div>
+            <div class="t-stars">★★★★☆</div>
+            <div class="t-name">Andrés Ruiz</div>
+            <div class="t-lugar">Medellín, Colombia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 40px;" data-aos="fade-up">
+      <a href="comunidad.html" class="btn-primary" style="background: var(--verde-primario); color: white;">
+        <i class="fas fa-camera"></i> Comparte tu experiencia
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Conectar visitantes</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca, Colombia</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</p>
+      <p><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="#">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  /* AOS */
+  document.addEventListener('DOMContentLoaded', () => {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 60 });
+  });
+
+  /* PAGE INTRO */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const intro = document.getElementById('pageIntro');
+      if (intro) { intro.style.opacity='0'; intro.style.transform='scale(1.04)';
+        setTimeout(() => { intro.style.display='none'; }, 700); }
+    }, 2400);
+  });
+
+  /* NAVBAR SCROLL */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  /* MOBILE MENU */
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('menuClose').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+
+  /* PARTÍCULAS */
+  (function() {
+    const c = document.getElementById('ssParticles');
+    if (!c) return;
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'ss-particle';
+      const sz = Math.random()*4+2, dur = Math.random()*10+12, dly = Math.random()*14;
+      p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:-10px;opacity:${Math.random()*.5+.15};animation-duration:${dur}s;animation-delay:${dly}s;`;
+      c.appendChild(p);
+    }
+  })();
+
+  /* TYPEWRITER */
+  const textoHero = 'En el corazón del Macizo Colombiano, cuna de los Andes y estrella fluvial de Colombia. Descubre la riqueza cultural, natural y ancestral del pueblo Yanacona.';
+  const ssSubEl = document.getElementById('ssSubtitle');
+  let charIdx = 0;
+  function typeWriter() {
+    if (ssSubEl && charIdx < textoHero.length) {
+      ssSubEl.textContent += textoHero.charAt(charIdx++);
+      setTimeout(typeWriter, charIdx < 50 ? 30 : 16);
+    }
+  }
+  setTimeout(typeWriter, 1800);
+
+  /* SLIDESHOW */
+  const SS_INTERVAL = 6000;
+  let ssIndex = 0, ssTimer = null;
+  const slides = document.querySelectorAll('.slide');
+  const ssThumbs = document.querySelectorAll('.ss-thumb');
+  const dotsWrap = document.getElementById('ssDots');
+  const progressEl = document.getElementById('ssProgress');
+  const totalNum = document.getElementById('ssTotalNum');
+  const currentNum = document.getElementById('ssCurrentNum');
+
+  if (totalNum) totalNum.textContent = String(slides.length).padStart(2,'0');
+  slides.forEach((_,i) => {
+    const d = document.createElement('button');
+    d.className = 'ss-dot'+(i===0?' active':'');
+    d.onclick = () => ssGoTo(i);
+    if (dotsWrap) dotsWrap.appendChild(d);
+  });
+
+  function ssGoTo(idx) {
+    const prev = ssIndex;
+    ssIndex = (idx + slides.length) % slides.length;
+    slides[prev].classList.remove('active');
+    slides[prev].classList.add('prev');
+    setTimeout(() => slides[prev].classList.remove('prev'), 1500);
+    slides[ssIndex].classList.add('active');
+    document.querySelectorAll('.ss-dot').forEach((d,i) => d.classList.toggle('active', i===ssIndex));
+    ssThumbs.forEach((t,i) => t.classList.toggle('active', i===ssIndex));
+    if (currentNum) currentNum.textContent = String(ssIndex+1).padStart(2,'0');
+    const s = slides[ssIndex];
+    const pn = document.getElementById('slidePlaceName');
+    const pt = document.getElementById('slidePlaceTitle');
+    if (pn) pn.textContent = s.dataset.place || '';
+    if (pt) pt.textContent = s.dataset.location || '';
+    resetProgress();
+  }
+  function ssGo(dir) { ssGoTo(ssIndex+dir); }
+  function resetProgress() {
+    clearInterval(ssTimer);
+    if (progressEl) {
+      progressEl.style.transition = 'none';
+      progressEl.style.width = '0%';
+      requestAnimationFrame(() => {
+        progressEl.style.transition = `width ${SS_INTERVAL}ms linear`;
+        progressEl.style.width = '100%';
+      });
+    }
+    ssTimer = setInterval(() => ssGo(1), SS_INTERVAL);
+  }
+  ssThumbs.forEach((t,i) => t.addEventListener('click', () => ssGoTo(i)));
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (lb && lb.classList.contains('open')) return;
+    if (e.key==='ArrowLeft') ssGo(-1);
+    if (e.key==='ArrowRight') ssGo(1);
+  });
+  const ssEl = document.getElementById('slideshow');
+  let touchStartX = 0;
+  if (ssEl) {
+    ssEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    ssEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) ssGo(dx<0?1:-1);
+    });
+  }
+  resetProgress();
+
+  /* CONTADORES — count-up al entrar en pantalla */
+  function animateCounters() {
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseInt(el.dataset.target) || 0;
+      let current = 0;
+      el.textContent = '0';
+      const stepVal = Math.max(1, Math.ceil(target / 60));
+      const ms = Math.max(16, Math.floor(1400 / (target / stepVal)));
+      const timer = setInterval(() => {
+        current = Math.min(current + stepVal, target);
+        el.textContent = current;
+        if (current >= target) clearInterval(timer);
+      }, ms);
+    });
+  }
+  const statsSection = document.querySelector('.stats-section');
+  let counted = false;
+  if (statsSection) {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting && !counted) { counted=true; animateCounters(); }});
+    }, { threshold: 0.2 }).observe(statsSection);
+  }
+
+  /* GALERÍA CARRUSEL — FADE */
+  const galItems = document.querySelectorAll('.gal-item');
+  const galDotsEl = document.getElementById('galDots');
+  const galCurrentEl = document.getElementById('galCurrent');
+  const galTotalEl   = document.getElementById('galTotal');
+  let galIdx = 0, galAutoTimer = null;
+
+  if (galTotalEl) galTotalEl.textContent = galItems.length;
+
+  // Crear dots
+  if (galDotsEl) {
+    galItems.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'gal-dot' + (i===0?' active':'');
+      d.onclick = () => { galGoTo(i); resetGalAuto(); };
+      galDotsEl.appendChild(d);
+    });
+  }
+
+  // Actualizar imágenes para lightbox
+  const galeriaImgs = Array.from(galItems).map(item => {
+    const img = item.querySelector('img');
+    const cap = item.querySelector('.gal-caption span');
+    return { src: img ? img.src : '', alt: cap ? cap.textContent : '' };
+  });
+
+  function galGoTo(idx) {
+    galItems[galIdx].classList.remove('active');
+    galItems[galIdx].classList.add('exit');
+    setTimeout(() => galItems[galIdx < galItems.length ? galIdx : 0].classList.remove('exit'), 700);
+    galIdx = (idx + galItems.length) % galItems.length;
+    galItems[galIdx].classList.add('active');
+    document.querySelectorAll('.gal-dot').forEach((d,i) => d.classList.toggle('active', i===galIdx));
+    if (galCurrentEl) galCurrentEl.textContent = galIdx + 1;
+  }
+  function galGo(dir) { galGoTo(galIdx + dir); resetGalAuto(); }
+  function resetGalAuto() {
+    clearInterval(galAutoTimer);
+    galAutoTimer = setInterval(() => galGoTo(galIdx + 1), 4500);
+  }
+
+  // Swipe táctil
+  const galSlider = document.getElementById('galSlider');
+  if (galSlider) {
+    let gTx = 0;
+    galSlider.addEventListener('touchstart', e => { gTx = e.touches[0].clientX; });
+    galSlider.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - gTx;
+      if (Math.abs(dx) > 40) galGo(dx < 0 ? 1 : -1);
+    });
+  }
+  resetGalAuto();
+
+  /* DRON — Animación de aparición al scroll */
+  document.querySelectorAll('.dron-anim').forEach(el => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { el.classList.add('visible'); } });
+    }, { threshold: 0.15 }).observe(el);
+  });
+
+  /* LIGHTBOX */
+  let lbIndex = 0;
+  function openLightbox(idx) {
+    lbIndex = idx;
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    const cap = document.getElementById('lightboxCaption');
+    if (!lb || !img || !galeriaImgs[idx]) return;
+    img.src = galeriaImgs[idx].src;
+    img.alt = galeriaImgs[idx].alt;
+    if (cap) cap.textContent = (galeriaImgs[idx].alt||'') + ' · '+(idx+1)+'/'+galeriaImgs.length;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e && e.target.id!=='lightbox' && !e.target.closest('.lightbox-close')) return;
+    const lb = document.getElementById('lightbox');
+    if (lb) lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function lbNav(dir) {
+    lbIndex = (lbIndex + dir + galeriaImgs.length) % galeriaImgs.length;
+    openLightbox(lbIndex);
+  }
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key==='Escape') { lb.classList.remove('open'); document.body.style.overflow=''; }
+    if (e.key==='ArrowLeft') lbNav(-1);
+    if (e.key==='ArrowRight') lbNav(1);
+  });
+
+  /* VIDEOS DRON */
+  function fmtTime(s) {
+    if (!s||isNaN(s)||s===Infinity) return '0:00';
+    return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  }
+  [1,2].forEach(n => {
+    const vid = document.getElementById('dronVideo'+n);
+    if (!vid) return;
+    vid.addEventListener('timeupdate', () => {
+      if (!vid.duration||vid.duration===Infinity) return;
+      const b = document.getElementById('bar'+n);
+      const t = document.getElementById('time'+n);
+      if (b) b.style.width = (vid.currentTime/vid.duration*100)+'%';
+      if (t) t.textContent = fmtTime(vid.currentTime)+' / '+fmtTime(vid.duration);
+    });
+    vid.addEventListener('ended', () => {
+      const ic = document.getElementById('playIcon'+n);
+      if (ic) ic.className = 'fas fa-play';
+    });
+  });
+  function togglePlay(n) {
+    const vid=document.getElementById('dronVideo'+n), icon=document.getElementById('playIcon'+n);
+    if (!vid||!icon) return;
+    if (vid.paused) { vid.play().catch(()=>{}); icon.className='fas fa-pause'; }
+    else { vid.pause(); icon.className='fas fa-play'; }
+  }
+  function toggleMuteV(n) {
+    const vid=document.getElementById('dronVideo'+n), icon=document.getElementById('muteIcon'+n);
+    if (!vid||!icon) return;
+    vid.muted=!vid.muted;
+    icon.className=vid.muted?'fas fa-volume-mute':'fas fa-volume-up';
+  }
+  function seekV(e,n) {
+    const vid=document.getElementById('dronVideo'+n);
+    if (!vid||!vid.duration) return;
+    const rect=e.currentTarget.getBoundingClientRect();
+    vid.currentTime=((e.clientX-rect.left)/rect.width)*vid.duration;
+  }
+  function loadV(n,src,el) {
+    el.closest('.dron-playlist').querySelectorAll('.dron-thumb').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    const vid=document.getElementById('dronVideo'+n), icon=document.getElementById('playIcon'+n);
+    if (!vid||!icon) return;
+    vid.src=src; vid.load();
+    vid.play().then(()=>{ icon.className='fas fa-pause'; }).catch(()=>{});
+  }
+</script>
+
+<!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+     📁 Pon tu canción en: audio/musica.mp3
+        Formatos soportados: .mp3, .ogg, .wav
+        Recomendado: música andina o instrumental del Macizo
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<!-- Widget flotante -->
+<div class="music-player" id="musicPlayer">
+
+  <!-- Visualizador de ondas animado -->
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Info de la canción -->
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+
+  <!-- Controles -->
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+</div>
+
+<style>
+  /* ========================
+     MUSIC PLAYER FLOTANTE
+  ======================== */
+  .music-player {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 900;
+    background: rgba(10, 25, 15, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18);
+    border-radius: 40px;
+    padding: 6px 12px 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover {
+    border-color: rgba(149,213,178,0.35);
+    background: rgba(10,25,15,0.95);
+  }
+  .music-player.hidden {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+
+  /* Ondas animadas — más pequeñas */
+  .music-waves {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .music-waves span {
+    display: block;
+    width: 2px;
+    border-radius: 2px;
+    background: #95d5b2;
+    height: 3px;
+    transition: height 0.3s;
+  }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+
+  /* Info — solo título, sin subtítulo */
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .music-sub { display: none; }
+
+  /* Controles */
+  .music-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .music-btn {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #95d5b2;
+    border: none;
+    color: #1b4332;
+    font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+
+  /* Volumen oculto — se muestra al hover del player */
+  .music-vol-wrap {
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol {
+    width: 44px;
+    height: 3px;
+    accent-color: #95d5b2;
+    cursor: pointer;
+  }
+
+  .music-close {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.3);
+    font-size: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+
+  @keyframes wave {
+    from { height: 3px; }
+    to   { height: 12px; }
+  }
+  @keyframes musicSlideIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  /* ========================
+     MÚSICA DE FONDO
+  ======================== */
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+
+  bgMusic.volume  = 0.35;
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play()
+        .then(() => {
+          musicIcon.className = 'fas fa-pause';
+          musicWaves.classList.add('playing');
+        })
+        .catch(() => {});
+    } else {
+      bgMusic.pause();
+      musicIcon.className = 'fas fa-play';
+      musicWaves.classList.remove('playing');
+    }
+  }
+
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+
+  bgMusic.addEventListener('pause', () => {
+    musicIcon.className = 'fas fa-play';
+    musicWaves.classList.remove('playing');
+  });
+  bgMusic.addEventListener('play', () => {
+    musicIcon.className = 'fas fa-pause';
+    musicWaves.classList.add('playing');
+  });
+
+  /* ── CONTINUIDAD ENTRE PÁGINAS ── */
+  // Restaurar volumen guardado
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+
+  // Restaurar visibilidad
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+
+  // Restaurar posición y estado de reproducción
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play()
+      .then(() => {
+        musicIcon.className = 'fas fa-pause';
+        musicWaves.classList.add('playing');
+      }).catch(() => {});
+  }
+
+  // Guardar estado al salir de la página
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+
+</body>
+</html>

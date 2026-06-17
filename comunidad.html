@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Comunidad — Guardianes del Territorio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunidad Guardianes del Territorio — Comparte tu experiencia en Rioblanco Sotará">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Nunito:wght@300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- ============================================================
+       🔥 FIREBASE — Solo Firestore (sin Storage)
+       ☁️  CLOUDINARY — Para fotos y videos (sin tarjeta)
+
+       PASO 1 — Firebase Firestore:
+         1. Ve a https://console.firebase.google.com
+         2. Crea proyecto "guardianes-territorio"
+         3. Firestore Database → crear en modo prueba
+         4. Configuración del proyecto → app web → copia config
+
+       PASO 2 — Cloudinary:
+         1. Regístrate en https://cloudinary.com (gratis, sin tarjeta)
+         2. Dashboard → copia tu "Cloud name"
+         3. Settings → Upload → "Add upload preset"
+            - Signing mode: UNSIGNED  ← MUY IMPORTANTE
+            - Copia el nombre del preset
+         4. Reemplaza CLOUDINARY_CLOUD_NAME y CLOUDINARY_UPLOAD_PRESET abajo
+  ============================================================ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, doc, updateDoc,
+             arrayUnion, arrayRemove, query, where, orderBy, onSnapshot, serverTimestamp }
+      from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    // ✏️ PASO 1 — Pega aquí tu configuración de Firebase
+   const firebaseConfig = {
+  apiKey: "AIzaSyClfQTEAqySi0Shxqj9NGx1mQzgOptLd2Y",
+  authDomain: "nutri-pluss-proyect.firebaseapp.com",
+  projectId: "nutri-pluss-proyect",
+  storageBucket: "nutri-pluss-proyect.firebasestorage.app",
+  messagingSenderId: "1049479676661",
+  appId: "1:1049479676661:web:2b5ab51b79f4b9336c7bbc"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+    console.log("Firebase conectado");
+
+    // Exponer Firestore globalmente (sin Storage)
+    window._fb = { db, collection, addDoc, doc, updateDoc,
+                   arrayUnion, arrayRemove, query, where, orderBy, onSnapshot, serverTimestamp };
+  </script>
+
+  <!-- ============================================================
+       ☁️  CLOUDINARY — Configuración
+       ✏️  PASO 2 — Reemplaza estos dos valores con los tuyos
+  ============================================================ -->
+  <script>
+    // ✏️ Tu Cloud Name de Cloudinary (ej: "mi-proyecto")
+    window.CLOUDINARY_CLOUD_NAME   = "danw7mdge";
+
+    // ✏️ El nombre de tu Upload Preset (debe ser UNSIGNED)
+    window.CLOUDINARY_UPLOAD_PRESET = "guardianes_preset";
+  </script>
+
+  <style>
+    /* =========================================
+       VARIABLES Y RESET
+    ========================================= */
+    :root {
+      --verde-profundo: #1b4332;
+      --verde-primario: #2d6a4f;
+      --verde-medio:    #40916c;
+      --verde-claro:    #74c69d;
+      --menta:          #95d5b2;
+      --sol:            #e9c46a;
+      --arcilla:        #e76f51;
+      --arena:          #f8f4ee;
+      --blanco:         #ffffff;
+      --texto-oscuro:   #1a1a2e;
+      --texto-gris:     #5a6a5e;
+      --sombra:         0 8px 32px rgba(27,67,50,0.14);
+      --sombra-suave:   0 4px 16px rgba(27,67,50,0.08);
+      --transicion:     0.35s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: #f0f4f1; color: var(--texto-oscuro); overflow-x: hidden; }
+    img, video { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* =========================================
+       TOPBAR
+    ========================================= */
+    .topbar { background: var(--verde-profundo); padding: 8px 0; font-size: 13px; color: rgba(255,255,255,0.75); }
+    .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transicion); }
+    .topbar a:hover { color: var(--menta); }
+    .topbar .contact-info { display: flex; gap: 20px; }
+    .topbar .social-links { display: flex; gap: 14px; }
+    @media(max-width:640px){ .topbar { display: none; } }
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(45,106,79,0.12); transition: all var(--transicion); }
+    .navbar.scrolled { box-shadow: 0 4px 16px rgba(27,67,50,0.10); }
+    .navbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .navbar-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
+    .brand-text .main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px; color: var(--verde-profundo); }
+    .brand-text .sub  { font-size: 10px; font-weight: 600; color: var(--verde-medio); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--texto-gris); transition: all var(--transicion); position: relative; }
+    .nav-link:hover, .nav-link.active { color: var(--verde-primario); background: rgba(45,106,79,0.07); }
+    .nav-link.active::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 20px; height: 2px; background: var(--verde-primario); border-radius: 2px; }
+    .nav-cta { background: var(--verde-primario); color: white !important; padding: 9px 20px; border-radius: 24px; font-size: 13px; font-weight: 700; transition: all var(--transicion); margin-left: 8px; }
+    .nav-cta:hover { background: var(--verde-profundo); transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--verde-profundo); margin: 5px 0; border-radius: 2px; }
+    @media(max-width:640px){ .nav-links { display: none; } .nav-toggle { display: block; } }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: white; z-index: 2000; padding: 80px 32px 32px; flex-direction: column; gap: 8px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; }
+    .mobile-menu a { display: block; padding: 14px 16px; font-size: 18px; font-weight: 700; color: var(--texto-oscuro); border-radius: 8px; transition: background var(--transicion); }
+    .mobile-menu a:hover { background: var(--arena); color: var(--verde-primario); }
+
+    /* =========================================
+       HERO COMUNIDAD (animado)
+    ========================================= */
+    .com-hero {
+      background: linear-gradient(135deg, var(--verde-profundo) 0%, #0d2818 100%);
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    /* Patrón geométrico indígena */
+    .com-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.05;
+      background-image:
+        repeating-linear-gradient(45deg,  #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, #95d5b2 0, #95d5b2 1px, transparent 0, transparent 50%);
+      background-size: 22px 22px;
+    }
+    /* Partículas flotantes */
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(149,213,178,0.5);
+      animation: floatUp linear infinite;
+    }
+    .com-hero-content { position: relative; z-index: 2; }
+    .com-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(149,213,178,0.12); border: 1px solid rgba(149,213,178,0.3);
+      color: var(--menta); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 20px; margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+    .com-hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--menta); animation: pulse 2s infinite; }
+    .com-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px,6vw,72px);
+      font-weight: 700; color: white; line-height: 1; letter-spacing: -1px; margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 0.9s 0.4s ease forwards;
+    }
+    .com-hero h1 em { color: var(--menta); font-style: italic; }
+    .com-hero p {
+      font-size: clamp(14px,1.8vw,17px); color: rgba(255,255,255,0.65);
+      max-width: 560px; margin: 0 auto 36px; line-height: 1.75; font-weight: 300;
+      opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards;
+    }
+    /* =========================================
+       ILUSTRACIÓN CARICATURA HERO
+    ========================================= */
+    .hero-cartoon {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 1;
+      line-height: 0;
+    }
+    .hero-cartoon svg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+    }
+    .cloud-1 { animation: cloudDrift 18s ease-in-out infinite alternate; }
+    .cloud-2 { animation: cloudDrift 22s ease-in-out infinite alternate-reverse; }
+    .cloud-3 { animation: cloudDrift 15s ease-in-out infinite alternate; }
+    @keyframes cloudDrift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+    .smoke-puff { animation: smokeFade 3s ease-in-out infinite; }
+    @keyframes smokeFade {
+      0%   { opacity: 0.1; transform: translateY(0) scale(1); }
+      50%  { opacity: 0.4; transform: translateY(-8px) scale(1.4); }
+      100% { opacity: 0;   transform: translateY(-16px) scale(1.8); }
+    }
+    .flash-dot { animation: flashBlink 4s ease-in-out infinite; }
+    @keyframes flashBlink {
+      0%,90%,100% { opacity: 0.9; }
+      93% { opacity: 0; }
+      96% { opacity: 1; }
+      99% { opacity: 0.9; }
+    }
+    .persona { animation: personaWobble 4s ease-in-out infinite; }
+    @keyframes personaWobble {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(1.5deg); }
+      75% { transform: rotate(-1.5deg); }
+    }
+    @keyframes floatHeart {
+      0%,100% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-10px) scale(1.15); opacity: 0.7; }
+    }
+    .upload-arrow { animation: arrowUp 1.8s ease-in-out infinite; }
+    @keyframes arrowUp {
+      0%,100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-6px); opacity: 0.5; }
+    }
+    .wifi-signal { animation: wifiPulse 2.5s ease-in-out infinite; }
+    @keyframes wifiPulse {
+      0%,100% { opacity: 0.9; }
+      50% { opacity: 0.4; }
+    }
+    .com-hero-content { position: relative; z-index: 3; padding-bottom: 200px; }
+    @media(max-width:640px) { .com-hero-content { padding-bottom: 130px; } }
+
+    /* Stats rápidas */
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.9s 0.8s ease forwards;
+    }
+    .hero-stat .num { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: white; }
+    .hero-stat .num span { color: var(--menta); }
+    .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* =========================================
+       LAYOUT PRINCIPAL (tipo feed de red social)
+    ========================================= */
+    .com-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media(max-width:900px) { .com-layout { grid-template-columns: 1fr; } }
+
+    /* =========================================
+       SIDEBAR IZQUIERDO — FORMULARIO + INFO
+    ========================================= */
+    .com-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 90px; }
+    @media(max-width:900px) { .com-sidebar { position: static; } }
+
+    /* Tarjeta base */
+    .side-card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--sombra-suave);
+      border: 1px solid rgba(45,106,79,0.08);
+    }
+    .side-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px; font-weight: 800; color: var(--texto-oscuro);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+    .side-card-title i { color: var(--verde-primario); }
+
+    /* FORMULARIO DE PUBLICACIÓN */
+    .pub-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pub-form input,
+    .pub-form textarea,
+    .pub-form select {
+      width: 100%;
+      background: #f5f8f6;
+      border: 1.5px solid rgba(45,106,79,0.12);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      color: var(--texto-oscuro);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      resize: none;
+    }
+    .pub-form input:focus,
+    .pub-form textarea:focus { outline: none; border-color: var(--verde-primario); box-shadow: 0 0 0 3px rgba(45,106,79,0.08); }
+    .pub-form input::placeholder,
+    .pub-form textarea::placeholder { color: #aab8b2; }
+    .pub-form textarea { min-height: 90px; }
+
+    /* Upload área */
+    .upload-area {
+      border: 2px dashed rgba(45,106,79,0.25);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #f8fbf9;
+      position: relative;
+    }
+    .upload-area:hover { border-color: var(--verde-primario); background: #f0f7f3; }
+    .upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-icon { font-size: 28px; color: var(--verde-claro); margin-bottom: 6px; }
+    .upload-text { font-size: 13px; color: var(--texto-gris); line-height: 1.5; }
+    .upload-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .upload-preview-item {
+      width: 60px; height: 60px;
+      border-radius: 8px; overflow: hidden;
+      position: relative; background: #e8f0eb;
+    }
+    .upload-preview-item img,
+    .upload-preview-item video { width: 100%; height: 100%; object-fit: cover; }
+    .upload-preview-item .remove-btn {
+      position: absolute; top: 2px; right: 2px;
+      width: 16px; height: 16px;
+      border-radius: 50%; background: rgba(231,111,81,0.9);
+      color: white; font-size: 8px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Estrellas del formulario */
+    .rating-input { display: flex; align-items: center; gap: 6px; }
+    .rating-input label { font-size: 12px; font-weight: 700; color: var(--texto-gris); margin-right: 4px; }
+    .star-btn {
+      font-size: 22px; color: #d4d4d4; cursor: pointer;
+      background: none; border: none;
+      transition: color 0.2s, transform 0.15s;
+    }
+    .star-btn:hover, .star-btn.active { color: var(--sol); transform: scale(1.15); }
+
+    /* Barra de progreso upload */
+    .progress-wrap { background: #e8f0eb; border-radius: 6px; height: 6px; overflow: hidden; display: none; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--verde-primario), var(--menta)); border-radius: 6px; width: 0%; transition: width 0.3s; }
+
+    /* Botón publicar */
+    .btn-publicar {
+      width: 100%;
+      background: linear-gradient(135deg, var(--verde-primario), var(--verde-medio));
+      color: white; border: none; border-radius: 40px;
+      padding: 13px; font-size: 14px; font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer; transition: all var(--transicion);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      position: relative; overflow: hidden;
+    }
+    .btn-publicar::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: translateX(-100%); transition: transform 0.5s;
+    }
+    .btn-publicar:hover::after { transform: translateX(100%); }
+    .btn-publicar:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(45,106,79,0.3); }
+    .btn-publicar:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Aviso moderación */
+    .mod-notice {
+      background: rgba(233,196,106,0.12);
+      border: 1px solid rgba(233,196,106,0.3);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 12px; color: #7d5a00;
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .mod-notice i { color: var(--sol); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+    /* Info card */
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--texto-gris); }
+    .info-item i { width: 18px; color: var(--verde-medio); font-size: 14px; }
+
+    /* =========================================
+       FEED DE PUBLICACIONES
+    ========================================= */
+    .com-feed { display: flex; flex-direction: column; gap: 22px; }
+
+    /* Filtros / tabs */
+    .feed-tabs {
+      background: white; border-radius: 16px; padding: 8px;
+      display: flex; gap: 4px;
+      box-shadow: var(--sombra-suave);
+      border: 1px solid rgba(45,106,79,0.08);
+    }
+    .feed-tab {
+      flex: 1; padding: 9px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; color: var(--texto-gris);
+      border: none; background: none; cursor: pointer; transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .feed-tab.active { background: var(--verde-primario); color: white; }
+    .feed-tab:hover:not(.active) { background: rgba(45,106,79,0.07); color: var(--verde-primario); }
+
+    /* Skeleton loader */
+    .skeleton-card { background: white; border-radius: 20px; padding: 20px; box-shadow: var(--sombra-suave); }
+    .skeleton-line { height: 14px; background: linear-gradient(90deg, #e8f0eb 25%, #f5f8f6 50%, #e8f0eb 75%); background-size: 200% 100%; border-radius: 8px; margin-bottom: 10px; animation: shimmer 1.5s infinite; }
+    @keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
+
+    /* Tarjeta de publicación */
+    .post-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+      border: 1px solid rgba(45,106,79,0.07);
+      transition: box-shadow 0.3s, transform 0.3s;
+      animation: cardEntrance 0.5s ease both;
+    }
+    .post-card:hover { box-shadow: var(--sombra); transform: translateY(-2px); }
+    @keyframes cardEntrance { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Header de la tarjeta */
+    .post-header { padding: 16px 20px 0; display: flex; align-items: center; gap: 12px; }
+    .post-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-primario), var(--verde-claro));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: white;
+      font-family: 'Montserrat', sans-serif;
+      flex-shrink: 0;
+    }
+    .post-meta { flex: 1; }
+    .post-name { font-size: 15px; font-weight: 800; color: var(--texto-oscuro); }
+    .post-date { font-size: 11px; color: var(--texto-gris); margin-top: 2px; }
+    .post-badge {
+      font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 12px;
+    }
+    .badge-visitor { background: rgba(45,106,79,0.1); color: var(--verde-primario); }
+
+    /* Estrellas de la publicación */
+    .post-stars { display: flex; gap: 2px; margin-top: 6px; }
+    .post-star { color: var(--sol); font-size: 14px; }
+    .post-star.empty { color: #ddd; }
+
+    /* Texto de la publicación */
+    .post-text { padding: 14px 20px; font-size: 15px; color: var(--texto-oscuro); line-height: 1.7; }
+    .post-text.collapsed { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .ver-mas { font-size: 13px; font-weight: 700; color: var(--verde-primario); cursor: pointer; padding: 0 20px 10px; display: block; }
+
+    /* Media de la publicación */
+    .post-media { position: relative; }
+    .post-media img,
+    .post-media video {
+      width: 100%; max-height: 420px;
+      object-fit: cover; display: block;
+    }
+    .post-media video { background: #000; }
+    /* Grid de múltiples fotos */
+    .media-grid { display: grid; gap: 3px; }
+    .media-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .media-grid.cols-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+    .media-grid.cols-3 .grid-item:first-child { grid-row: 1 / 3; }
+    .media-grid img { width: 100%; height: 200px; object-fit: cover; cursor: zoom-in; }
+
+    /* Acciones (like, comentar) */
+    .post-actions {
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 16px;
+      border-top: 1px solid rgba(45,106,79,0.07);
+    }
+    .action-btn {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--texto-gris);
+      background: none; border: none; cursor: pointer;
+      border-radius: 20px; padding: 6px 12px;
+      transition: all 0.25s;
+    }
+    .action-btn:hover { background: rgba(45,106,79,0.08); color: var(--verde-primario); }
+    .action-btn.liked { color: var(--arcilla); }
+    .action-btn.liked i { animation: heartBeat 0.4s ease; }
+    @keyframes heartBeat { 0%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(0.9)}100%{transform:scale(1)} }
+    .action-btn i { font-size: 15px; }
+    .post-share { margin-left: auto; }
+
+    /* Sección de comentarios */
+    .post-comments { padding: 0 20px 16px; }
+    .comment-input-wrap { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .comment-avatar-sm {
+      width: 32px; height: 32px;
+      border-radius: 50%; background: var(--arena);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .comment-input-row { flex: 1; display: flex; gap: 6px; }
+    .comment-input {
+      flex: 1; background: #f5f8f6;
+      border: 1.5px solid rgba(45,106,79,0.12);
+      border-radius: 20px; padding: 8px 14px;
+      font-size: 13px; font-family: 'Nunito', sans-serif;
+      color: var(--texto-oscuro); transition: border-color 0.3s;
+    }
+    .comment-input:focus { outline: none; border-color: var(--verde-primario); }
+    .comment-send {
+      width: 34px; height: 34px;
+      border-radius: 50%; background: var(--verde-primario);
+      border: none; color: white; font-size: 13px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s; flex-shrink: 0;
+    }
+    .comment-send:hover { background: var(--verde-profundo); transform: scale(1.08); }
+    /* Nombre para comentar */
+    .comment-name-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .comment-name-input {
+      flex: 1; background: #f5f8f6;
+      border: 1.5px solid rgba(45,106,79,0.12);
+      border-radius: 10px; padding: 7px 12px;
+      font-size: 12px; font-family: 'Nunito', sans-serif;
+    }
+    .comment-name-input:focus { outline: none; border-color: var(--verde-primario); }
+
+    /* Comentarios individuales */
+    .comment-item {
+      display: flex; gap: 10px;
+      margin-bottom: 12px;
+      animation: slideInComment 0.3s ease both;
+    }
+    @keyframes slideInComment { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .com-avatar-xs {
+      width: 30px; height: 30px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--verde-claro), var(--menta));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: white;
+      flex-shrink: 0;
+    }
+    .com-bubble {
+      background: #f5f8f6; border-radius: 12px; padding: 10px 14px;
+      flex: 1;
+    }
+    .com-bubble-name { font-size: 12px; font-weight: 800; color: var(--verde-primario); margin-bottom: 3px; }
+    .com-bubble-text { font-size: 13px; color: var(--texto-oscuro); line-height: 1.5; }
+    .com-bubble-time { font-size: 10px; color: var(--texto-gris); margin-top: 4px; }
+    .show-all-comments { font-size: 12px; font-weight: 700; color: var(--verde-primario); cursor: pointer; margin-bottom: 10px; display: block; }
+
+    /* Estado vacío del feed */
+    .feed-empty { text-align: center; padding: 64px 24px; }
+    .feed-empty .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 0.4; }
+    .feed-empty h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--texto-gris); margin-bottom: 8px; }
+    .feed-empty p { font-size: 14px; color: var(--texto-gris); }
+
+    /* Estado loading */
+    .feed-loading { text-align: center; padding: 48px; color: var(--texto-gris); }
+    .feed-loading i { font-size: 32px; color: var(--verde-claro); animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Notificación toast */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--verde-profundo); color: white;
+      padding: 13px 24px; border-radius: 40px;
+      font-size: 14px; font-weight: 700;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      z-index: 9000; transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+      display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast i { font-size: 16px; color: var(--menta); }
+
+    /* Lightbox */
+    .lb-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 20px; }
+    .lb-overlay.open { opacity: 1; pointer-events: all; }
+    .lb-overlay img { max-width: 90vw; max-height: 88vh; border-radius: 10px; object-fit: contain; transform: scale(0.9); transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+    .lb-overlay.open img { transform: scale(1); }
+    .lb-x { position: absolute; top: 20px; right: 20px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.12); border: none; color: white; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .lb-x:hover { background: rgba(255,255,255,0.22); }
+
+    /* Footer */
+    footer { background: #0a1f14; color: rgba(255,255,255,0.6); padding: 80px 24px 0; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand .logo { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; color: white; margin-bottom: 14px; }
+    .footer-brand .logo span { color: var(--menta); }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 14px; transition: all var(--transicion); }
+    .footer-social a:hover { border-color: var(--menta); color: var(--menta); }
+    .footer-col h5 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: white; margin-bottom: 20px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 14px; transition: color var(--transicion); }
+    .footer-col ul li a:hover { color: var(--menta); }
+    .footer-contact p { font-size: 14px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact i { color: var(--menta); margin-top: 3px; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .footer-bottom a { color: var(--menta); }
+    @media(max-width:900px){ .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:640px){ .footer-inner { grid-template-columns: 1fr; } }
+    .back-top { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; background: var(--verde-primario); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; transform: translateY(16px); transition: all var(--transicion); box-shadow: var(--sombra); }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+
+    /* Animaciones generales */
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes pulse    { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);} }
+    @keyframes floatUp  { 0%{transform:translateY(100%);opacity:0;}10%{opacity:1;}90%{opacity:.5;}100%{transform:translateY(-200px);opacity:0;} }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="contact-info">
+      <span><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</span>
+      <span><i class="fas fa-phone"></i> +57 314 537 4061</span>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <div class="main">GUARDIANES</div>
+        <div class="sub">del territorio</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Cultura</a>
+      <a href="about.html" class="nav-link">Gastronomía</a>
+      <a href="service.html" class="nav-link">Sitios Turísticos</a>
+      <a href="guide.html" class="nav-link">Guías Locales</a>
+      <a href="hospedaje.html" class="nav-link">Hospedaje</a>
+      <a href="comunidad.html" class="nav-cta nav-link active">Comunidad <i class="fas fa-users" style="font-size:11px;"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="index.html">🌿 Cultura</a>
+  <a href="about.html">🍽️ Gastronomía</a>
+  <a href="service.html">🏔️ Sitios Turísticos</a>
+  <a href="guide.html">🧭 Guías Locales</a>
+  <a href="hospedaje.html">🏡 Hospedaje</a>
+  <a href="comunidad.html">👥 Comunidad</a>
+</div>
+
+<!-- HERO COMUNIDAD -->
+<div class="com-hero">
+  <!-- Partículas -->
+  <div class="hero-particles" id="heroParticles"></div>
+
+  <!-- Ilustración caricatura del resguardo -->
+  <div class="hero-cartoon" aria-hidden="true">
+    <svg viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+      <!-- Cielo / estrellas -->
+      <circle cx="80"  cy="30" r="2" fill="rgba(255,255,255,0.6)"/>
+      <circle cx="200" cy="15" r="1.5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="400" cy="25" r="2" fill="rgba(255,255,255,0.6)"/>
+      <circle cx="600" cy="10" r="1.5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="850" cy="20" r="2" fill="rgba(255,255,255,0.6)"/>
+      <circle cx="1050" cy="12" r="1.5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="1150" cy="35" r="2" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="300" cy="45" r="1" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="700" cy="40" r="1.5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="950" cy="50" r="1" fill="rgba(255,255,255,0.3)"/>
+
+      <!-- Luna -->
+      <circle cx="1130" cy="38" r="18" fill="rgba(233,196,106,0.25)"/>
+      <circle cx="1140" cy="32" r="14" fill="#0d2818"/>
+
+      <!-- Montañas fondo (oscuras) -->
+      <polygon points="0,240 120,100 240,240" fill="rgba(13,40,24,0.8)"/>
+      <polygon points="100,240 260,75 420,240" fill="rgba(15,45,28,0.85)"/>
+      <polygon points="300,240 480,60 660,240" fill="rgba(11,35,22,0.8)"/>
+      <polygon points="500,240 700,50 900,240" fill="rgba(13,40,24,0.85)"/>
+      <polygon points="750,240 980,65 1200,240" fill="rgba(15,45,28,0.8)"/>
+      <polygon points="1000,240 1200,85 1200,240" fill="rgba(11,35,22,0.75)"/>
+
+      <!-- Montañas frente (con nieve) -->
+      <polygon points="50,260 200,120 350,260" fill="rgba(27,67,50,0.9)"/>
+      <!-- nieve -->
+      <polygon points="200,120 185,155 215,155" fill="rgba(255,255,255,0.5)"/>
+
+      <polygon points="400,260 580,100 760,260" fill="rgba(30,75,55,0.9)"/>
+      <polygon points="580,100 560,138 600,138" fill="rgba(255,255,255,0.5)"/>
+
+      <polygon points="800,260 1000,112 1200,260" fill="rgba(27,67,50,0.88)"/>
+      <polygon points="1000,112 980,150 1020,150" fill="rgba(255,255,255,0.4)"/>
+
+      <!-- Suelo / tierra -->
+      <rect x="0" y="260" width="1200" height="120" fill="rgba(20,55,35,0.97)"/>
+      <!-- Camino de tierra -->
+      <polygon points="540,380 590,260 650,260 700,380" fill="rgba(139,90,43,0.4)"/>
+
+      <!-- Árboles fondo -->
+      <rect x="60" y="220" width="9" height="50" fill="rgba(100,60,30,0.7)"/>
+      <ellipse cx="65" cy="208" rx="24" ry="28" fill="rgba(45,106,79,0.7)"/>
+      <rect x="105" y="228" width="8" height="42" fill="rgba(100,60,30,0.7)"/>
+      <ellipse cx="109" cy="218" rx="20" ry="24" fill="rgba(64,145,108,0.65)"/>
+      <rect x="1085" y="218" width="9" height="52" fill="rgba(100,60,30,0.7)"/>
+      <ellipse cx="1090" cy="206" rx="26" ry="30" fill="rgba(45,106,79,0.7)"/>
+      <rect x="1048" y="226" width="8" height="42" fill="rgba(100,60,30,0.7)"/>
+      <ellipse cx="1052" cy="216" rx="20" ry="24" fill="rgba(64,145,108,0.65)"/>
+
+      <!-- ===================== CASAS ===================== -->
+      <!-- Casa 1 (izquierda grande) -->
+      <rect x="130" y="218" width="75" height="55" fill="rgba(200,160,100,0.85)" rx="3"/>
+      <polygon points="128,218 167,183 203,218" fill="rgba(180,80,50,0.85)"/>
+      <rect x="153" y="243" width="18" height="30" fill="rgba(100,60,30,0.8)" rx="2"/>
+      <rect x="135" y="228" width="14" height="14" fill="rgba(149,213,178,0.7)" rx="2"/>
+      <line x1="142" y1="228" x2="142" y2="242" stroke="rgba(80,50,20,0.5)" stroke-width="1"/>
+      <line x1="135" y1="235" x2="149" y2="235" stroke="rgba(80,50,20,0.5)" stroke-width="1"/>
+      <rect x="175" y="228" width="14" height="14" fill="rgba(149,213,178,0.7)" rx="2"/>
+      <line x1="182" y1="228" x2="182" y2="242" stroke="rgba(80,50,20,0.5)" stroke-width="1"/>
+      <line x1="175" y1="235" x2="189" y2="235" stroke="rgba(80,50,20,0.5)" stroke-width="1"/>
+      <rect x="185" y="186" width="6" height="12" fill="rgba(150,100,60,0.8)"/>
+      <ellipse cx="188" cy="181" rx="5" ry="5" fill="rgba(200,200,200,0.2)" class="smoke-puff"/>
+
+      <!-- Casa 2 -->
+      <rect x="310" y="228" width="60" height="45" fill="rgba(220,180,120,0.85)" rx="2"/>
+      <polygon points="308,228 340,200 372,228" fill="rgba(160,70,40,0.85)"/>
+      <rect x="328" y="248" width="14" height="25" fill="rgba(100,60,30,0.8)" rx="2"/>
+      <rect x="313" y="236" width="11" height="11" fill="rgba(149,213,178,0.7)" rx="1"/>
+      <rect x="348" y="236" width="11" height="11" fill="rgba(149,213,178,0.7)" rx="1"/>
+
+      <!-- Casa 3 (centro) -->
+      <rect x="555" y="218" width="90" height="55" fill="rgba(210,170,110,0.9)" rx="3"/>
+      <polygon points="553,218 600,182 647,218" fill="rgba(170,75,45,0.9)"/>
+      <rect x="581" y="243" width="18" height="30" fill="rgba(100,60,30,0.85)" rx="2"/>
+      <rect x="558" y="228" width="14" height="14" fill="rgba(149,213,178,0.75)" rx="2"/>
+      <rect x="622" y="228" width="14" height="14" fill="rgba(149,213,178,0.75)" rx="2"/>
+      <rect x="637" y="185" width="7" height="14" fill="rgba(150,100,60,0.8)"/>
+
+      <!-- Casa 4 -->
+      <rect x="820" y="225" width="65" height="48" fill="rgba(200,165,105,0.85)" rx="2"/>
+      <polygon points="818,225 852,195 886,225" fill="rgba(175,72,42,0.85)"/>
+      <rect x="840" y="246" width="15" height="27" fill="rgba(100,60,30,0.8)" rx="2"/>
+      <rect x="823" y="233" width="12" height="12" fill="rgba(149,213,178,0.7)" rx="2"/>
+      <rect x="858" y="233" width="12" height="12" fill="rgba(149,213,178,0.7)" rx="2"/>
+
+      <!-- Casa 5 (derecha) -->
+      <rect x="1088" y="218" width="72" height="55" fill="rgba(215,172,108,0.88)" rx="3"/>
+      <polygon points="1086,218 1124,183 1162,218" fill="rgba(168,74,44,0.88)"/>
+      <rect x="1108" y="243" width="16" height="30" fill="rgba(100,60,30,0.82)" rx="2"/>
+      <rect x="1091" y="228" width="13" height="13" fill="rgba(149,213,178,0.7)" rx="2"/>
+      <rect x="1131" y="228" width="13" height="13" fill="rgba(149,213,178,0.7)" rx="2"/>
+      <rect x="1148" y="186" width="6" height="12" fill="rgba(150,100,60,0.8)"/>
+
+      <!-- ===================== PERSONAS GRANDES ===================== -->
+
+      <!-- 
+        HOMBRE 1 — izquierda
+        Ropa: camisa blanca, pantalón oscuro, sombrero de paja, ruana/poncho verde
+        Sosteniendo celular levantado
+      -->
+      <g class="persona" style="transform-origin:200px 250px">
+        <!-- sombrero de paja -->
+        <ellipse cx="200" cy="148" rx="26" ry="7" fill="rgba(210,180,100,0.95)"/>
+        <rect x="182" y="133" width="36" height="18" fill="rgba(220,190,110,0.95)" rx="18"/>
+        <!-- cabeza -->
+        <ellipse cx="200" cy="155" rx="19" ry="20" fill="rgba(190,140,90,0.97)"/>
+        <!-- orejas -->
+        <ellipse cx="181" cy="157" rx="4" ry="6" fill="rgba(185,135,88,0.95)"/>
+        <ellipse cx="219" cy="157" rx="4" ry="6" fill="rgba(185,135,88,0.95)"/>
+        <!-- ojos -->
+        <ellipse cx="193" cy="153" rx="3.5" ry="4" fill="white"/>
+        <ellipse cx="207" cy="153" rx="3.5" ry="4" fill="white"/>
+        <circle cx="194" cy="154" r="2.2" fill="#1a1a2e"/>
+        <circle cx="208" cy="154" r="2.2" fill="#1a1a2e"/>
+        <!-- brillo ojo -->
+        <circle cx="195" cy="153" r="0.8" fill="white"/>
+        <circle cx="209" cy="153" r="0.8" fill="white"/>
+        <!-- cejas -->
+        <path d="M190,148 Q193,146 196,148" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <path d="M204,148 Q207,146 210,148" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <!-- nariz -->
+        <ellipse cx="200" cy="160" rx="3" ry="2" fill="rgba(160,110,65,0.7)"/>
+        <!-- boca sonrisa -->
+        <path d="M194,165 Q200,171 206,165" stroke="#3a1a05" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- bigote pequeño -->
+        <path d="M196,163 Q200,165 204,163" stroke="rgba(40,15,5,0.6)" stroke-width="1.2" fill="none"/>
+        <!-- cuello -->
+        <rect x="193" y="173" width="14" height="10" fill="rgba(190,140,90,0.9)"/>
+        <!-- RUANA / PONCHO verde oscuro -->
+        <path d="M170,183 Q180,178 200,176 Q220,178 230,183 L235,240 Q220,248 200,250 Q180,248 165,240 Z" fill="rgba(27,67,50,0.95)"/>
+        <!-- franja decorativa ruana (bordado dorado) -->
+        <path d="M200,176 L200,250" stroke="rgba(233,196,106,0.7)" stroke-width="2.5"/>
+        <path d="M185,182 Q193,180 200,179 Q207,180 215,182" stroke="rgba(233,196,106,0.5)" stroke-width="1.5" fill="none"/>
+        <!-- camisa blanca visible debajo -->
+        <rect x="193" y="176" width="14" height="12" fill="rgba(240,240,230,0.9)"/>
+        <!-- brazo derecho extendido con celular -->
+        <path d="M228,195 Q248,188 262,175" stroke="rgba(27,67,50,0.95)" stroke-width="14" stroke-linecap="round"/>
+        <!-- mano -->
+        <circle cx="262" cy="174" r="8" fill="rgba(190,140,90,0.97)"/>
+        <!-- CELULAR -->
+        <rect x="258" y="145" width="22" height="36" fill="rgba(20,20,30,0.95)" rx="3"/>
+        <rect x="260" y="148" width="18" height="28" fill="rgba(116,198,157,0.9)" rx="2"/>
+        <!-- pantalla: app comunidad -->
+        <rect x="261" y="149" width="16" height="5" fill="rgba(27,67,50,0.8)" rx="1"/>
+        <rect x="261" y="156" width="10" height="3" fill="rgba(255,255,255,0.5)" rx="1"/>
+        <rect x="261" y="161" width="14" height="3" fill="rgba(255,255,255,0.4)" rx="1"/>
+        <rect x="261" y="166" width="12" height="3" fill="rgba(255,255,255,0.4)" rx="1"/>
+        <!-- señal wifi animada -->
+        <g class="wifi-signal" transform="translate(280,138)">
+          <path d="M0,12 Q5,4 10,12" stroke="rgba(149,213,178,0.9)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M-4,16 Q5,-2 14,16" stroke="rgba(149,213,178,0.7)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="5" cy="14" r="2" fill="rgba(149,213,178,0.95)"/>
+        </g>
+        <!-- brazo izquierdo -->
+        <path d="M172,195 Q162,210 158,225" stroke="rgba(27,67,50,0.95)" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="158" cy="226" r="7" fill="rgba(190,140,90,0.97)"/>
+        <!-- pantalón oscuro -->
+        <path d="M178,248 L185,310 L197,310 L200,275 L203,310 L215,310 L222,248 Z" fill="rgba(35,25,15,0.95)"/>
+        <!-- zapatos -->
+        <ellipse cx="188" cy="311" rx="12" ry="5" fill="rgba(20,12,5,0.95)"/>
+        <ellipse cx="212" cy="311" rx="12" ry="5" fill="rgba(20,12,5,0.95)"/>
+      </g>
+
+      <!-- 
+        MUJER 1 — centro izquierda
+        Ropa: blusa colorida bordada, falda/pollera amplia de colores, trenza larga, collar
+        Mirando el celular con ❤️
+      -->
+      <g class="persona" style="transform-origin:430px 245px">
+        <!-- pelo trenza larga -->
+        <path d="M430,155 Q440,180 438,230 Q436,260 432,290" stroke="rgba(30,12,3,0.95)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M430,155 Q420,180 422,230 Q424,260 428,290" stroke="rgba(30,12,3,0.95)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <!-- moño / lazo en trenza -->
+        <ellipse cx="430" cy="285" rx="8" ry="4" fill="rgba(231,111,81,0.9)"/>
+        <!-- cabello sobre cabeza -->
+        <ellipse cx="430" cy="143" rx="22" ry="14" fill="rgba(30,12,3,0.97)"/>
+        <!-- cabeza -->
+        <ellipse cx="430" cy="158" rx="20" ry="21" fill="rgba(195,145,92,0.97)"/>
+        <!-- orejas -->
+        <ellipse cx="410" cy="160" rx="4" ry="6" fill="rgba(188,140,88,0.95)"/>
+        <ellipse cx="450" cy="160" rx="4" ry="6" fill="rgba(188,140,88,0.95)"/>
+        <!-- aretes (arete de la mujer) -->
+        <circle cx="410" cy="165" r="4" fill="rgba(233,196,106,0.95)"/>
+        <circle cx="450" cy="165" r="4" fill="rgba(233,196,106,0.95)"/>
+        <!-- ojos con pestañas -->
+        <ellipse cx="422" cy="156" rx="4" ry="4.5" fill="white"/>
+        <ellipse cx="438" cy="156" rx="4" ry="4.5" fill="white"/>
+        <circle cx="423" cy="157" r="2.5" fill="#1a1a2e"/>
+        <circle cx="439" cy="157" r="2.5" fill="#1a1a2e"/>
+        <circle cx="424" cy="156" r="0.9" fill="white"/>
+        <circle cx="440" cy="156" r="0.9" fill="white"/>
+        <!-- pestañas -->
+        <line x1="418" y1="151" x2="416" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="422" y1="151" x2="421" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="426" y1="151" x2="426" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="434" y1="151" x2="434" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="438" y1="151" x2="439" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="442" y1="151" x2="444" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <!-- cejas finas arqueadas -->
+        <path d="M418,150 Q422,147 426,150" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <path d="M434,150 Q438,147 442,150" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <!-- nariz -->
+        <ellipse cx="430" cy="163" rx="2.5" ry="2" fill="rgba(160,110,65,0.6)"/>
+        <!-- boca con labios -->
+        <path d="M424,169 Q430,174 436,169" stroke="#b03030" stroke-width="2" fill="rgba(200,80,60,0.7)" stroke-linecap="round"/>
+        <!-- collar tradicional (chaquiras) -->
+        <path d="M415,178 Q430,185 445,178" stroke="rgba(231,111,81,0.9)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M417,182 Q430,190 443,182" stroke="rgba(233,196,106,0.85)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- BLUSA bordada colorida -->
+        <path d="M408,180 Q415,176 430,174 Q445,176 452,180 L456,230 Q442,238 430,240 Q418,238 404,230 Z" fill="rgba(200,70,40,0.92)"/>
+        <!-- bordado flores blusa -->
+        <circle cx="420" cy="195" r="4" fill="rgba(233,196,106,0.8)"/>
+        <circle cx="430" cy="200" r="3" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="440" cy="195" r="4" fill="rgba(233,196,106,0.8)"/>
+        <circle cx="415" cy="210" r="3" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="445" cy="210" r="3" fill="rgba(255,255,255,0.5)"/>
+        <!-- FALDA / POLLERA amplia de colores -->
+        <path d="M404,230 Q390,235 374,310 L486,310 Q470,235 456,230 Q442,238 430,240 Q418,238 404,230 Z" fill="rgba(45,106,79,0.95)"/>
+        <!-- franjas de la pollera (colores tradicionales) -->
+        <path d="M379,280 L481,280" stroke="rgba(233,196,106,0.7)" stroke-width="5"/>
+        <path d="M376,292 L484,292" stroke="rgba(231,111,81,0.6)" stroke-width="4"/>
+        <path d="M373,304 L487,304" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+        <!-- delantal/faja decorativa -->
+        <path d="M410,232 Q430,236 450,232 L452,245 Q430,250 408,245 Z" fill="rgba(233,196,106,0.7)"/>
+        <!-- brazo derecho con celular -->
+        <path d="M452,195 Q468,195 478,190" stroke="rgba(200,70,40,0.92)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="480" cy="189" r="8" fill="rgba(195,145,92,0.97)"/>
+        <!-- CELULAR -->
+        <rect x="477" y="162" width="22" height="36" fill="rgba(20,20,30,0.95)" rx="3"/>
+        <rect x="479" y="165" width="18" height="28" fill="rgba(116,198,157,0.9)" rx="2"/>
+        <!-- corazón flotando -->
+        <text x="492" y="158" font-size="14" fill="rgba(231,111,81,1)" style="animation: floatHeart 2s ease-in-out infinite">♥</text>
+        <text x="505" y="148" font-size="10" fill="rgba(231,111,81,0.6)" style="animation: floatHeart 2s 0.5s ease-in-out infinite">♥</text>
+        <!-- brazo izq -->
+        <path d="M408,195 Q395,205 390,215" stroke="rgba(200,70,40,0.92)" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="389" cy="216" r="7" fill="rgba(195,145,92,0.97)"/>
+        <!-- zapatos (tacón pequeño) -->
+        <ellipse cx="392" cy="311" rx="13" ry="5" fill="rgba(100,30,20,0.95)"/>
+        <ellipse cx="468" cy="311" rx="13" ry="5" fill="rgba(100,30,20,0.95)"/>
+        <rect x="393" y="307" width="5" height="6" fill="rgba(80,20,15,0.9)"/>
+        <rect x="469" y="307" width="5" height="6" fill="rgba(80,20,15,0.9)"/>
+      </g>
+
+      <!-- 
+        HOMBRE 2 — centro
+        Ropa: camisa a cuadros, pantalón de dril, sombrero vueltiao, poncho pequeño
+        Tomando foto con celular al frente
+      -->
+      <g class="persona" style="transform-origin:620px 245px">
+        <!-- sombrero vueltiao -->
+        <ellipse cx="620" cy="133" rx="30" ry="8" fill="rgba(235,210,150,0.95)"/>
+        <!-- líneas del vueltiao -->
+        <line x1="592" y1="133" x2="648" y2="133" stroke="rgba(30,15,5,0.6)" stroke-width="1.5"/>
+        <line x1="594" y1="137" x2="646" y2="137" stroke="rgba(30,15,5,0.5)" stroke-width="1"/>
+        <rect x="604" y="118" width="32" height="17" fill="rgba(235,210,150,0.95)" rx="16"/>
+        <!-- cabeza -->
+        <ellipse cx="620" cy="155" rx="20" ry="21" fill="rgba(185,135,82,0.97)"/>
+        <!-- orejas -->
+        <ellipse cx="600" cy="157" rx="4" ry="6" fill="rgba(178,130,80,0.95)"/>
+        <ellipse cx="640" cy="157" rx="4" ry="6" fill="rgba(178,130,80,0.95)"/>
+        <!-- ojos mirando hacia celular (ligeramente bajos) -->
+        <ellipse cx="612" cy="155" rx="3.5" ry="4" fill="white"/>
+        <ellipse cx="628" cy="155" rx="3.5" ry="4" fill="white"/>
+        <circle cx="613" cy="157" r="2.2" fill="#1a1a2e"/>
+        <circle cx="629" cy="157" r="2.2" fill="#1a1a2e"/>
+        <circle cx="614" cy="156" r="0.8" fill="white"/>
+        <circle cx="630" cy="156" r="0.8" fill="white"/>
+        <!-- cejas -->
+        <path d="M608,149 Q612,147 616,149" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <path d="M624,149 Q628,147 632,149" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <!-- nariz -->
+        <ellipse cx="620" cy="162" rx="3" ry="2.2" fill="rgba(150,100,55,0.65)"/>
+        <!-- boca -->
+        <path d="M614,168 Q620,174 626,168" stroke="#3a1a05" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- CAMISA A CUADROS -->
+        <path d="M598,178 Q606,174 620,172 Q634,174 642,178 L646,235 Q632,243 620,245 Q608,243 594,235 Z" fill="rgba(60,100,160,0.9)"/>
+        <!-- cuadros camisa -->
+        <line x1="610" y1="172" x2="608" y2="245" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+        <line x1="620" y1="172" x2="620" y2="245" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+        <line x1="630" y1="172" x2="632" y2="245" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+        <line x1="596" y1="195" x2="646" y2="195" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+        <line x1="595" y1="210" x2="647" y2="210" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+        <line x1="594" y1="225" x2="646" y2="225" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+        <!-- botones -->
+        <circle cx="620" cy="180" r="1.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="620" cy="190" r="1.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="620" cy="200" r="1.5" fill="rgba(255,255,255,0.5)"/>
+        <!-- AMBOS BRAZOS sosteniendo celular al frente -->
+        <path d="M598,190 Q580,185 568,175" stroke="rgba(60,100,160,0.9)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="566" cy="174" r="8" fill="rgba(185,135,82,0.97)"/>
+        <path d="M642,190 Q660,185 672,175" stroke="rgba(60,100,160,0.9)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="674" cy="174" r="8" fill="rgba(185,135,82,0.97)"/>
+        <!-- CELULAR grande al frente (foto selfie) -->
+        <rect x="575" y="145" width="30" height="50" fill="rgba(20,20,30,0.97)" rx="4"/>
+        <rect x="578" y="149" width="24" height="40" fill="rgba(116,198,157,0.88)" rx="2"/>
+        <!-- ícono cámara en pantalla -->
+        <circle cx="590" cy="163" r="7" fill="rgba(20,20,30,0.6)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+        <circle cx="590" cy="163" r="4" fill="rgba(80,180,140,0.8)"/>
+        <circle cx="590" cy="163" r="2" fill="rgba(255,255,255,0.7)"/>
+        <!-- flash -->
+        <circle cx="597" cy="151" r="3" fill="rgba(255,255,200,0.9)" class="flash-dot"/>
+        <!-- PANTALÓN de dril beige -->
+        <path d="M597,243 L603,315 L617,315 L620,278 L623,315 L637,315 L643,243 Z" fill="rgba(180,155,100,0.95)"/>
+        <!-- zapatos -->
+        <ellipse cx="606" cy="316" rx="13" ry="5" fill="rgba(50,30,10,0.95)"/>
+        <ellipse cx="634" cy="316" rx="13" ry="5" fill="rgba(50,30,10,0.95)"/>
+      </g>
+
+      <!-- 
+        MUJER 2 — centro derecha
+        Ropa: blusa bordada azul/blanca, falda larga negra, manta/chal, pelo suelto largo
+        Subiendo foto/compartiendo
+      -->
+      <g class="persona" style="transform-origin:810px 245px">
+        <!-- pelo suelto largo -->
+        <path d="M792,155 Q782,200 785,270 Q788,295 792,315" stroke="rgba(25,10,2,0.9)" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M828,155 Q838,200 835,270 Q832,295 828,315" stroke="rgba(25,10,2,0.9)" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <!-- cabello -->
+        <ellipse cx="810" cy="143" rx="24" ry="16" fill="rgba(25,10,2,0.97)"/>
+        <!-- cabeza -->
+        <ellipse cx="810" cy="158" rx="20" ry="21" fill="rgba(192,142,90,0.97)"/>
+        <!-- orejas -->
+        <ellipse cx="790" cy="160" rx="4" ry="6" fill="rgba(185,138,88,0.95)"/>
+        <ellipse cx="830" cy="160" rx="4" ry="6" fill="rgba(185,138,88,0.95)"/>
+        <!-- aretes largos -->
+        <line x1="790" y1="164" x2="790" y2="174" stroke="rgba(233,196,106,0.9)" stroke-width="2"/>
+        <ellipse cx="790" cy="176" rx="4" ry="3" fill="rgba(233,196,106,0.9)"/>
+        <line x1="830" y1="164" x2="830" y2="174" stroke="rgba(233,196,106,0.9)" stroke-width="2"/>
+        <ellipse cx="830" cy="176" rx="4" ry="3" fill="rgba(233,196,106,0.9)"/>
+        <!-- ojos -->
+        <ellipse cx="802" cy="156" rx="3.5" ry="4.5" fill="white"/>
+        <ellipse cx="818" cy="156" rx="3.5" ry="4.5" fill="white"/>
+        <circle cx="803" cy="157" r="2.5" fill="#1a1a2e"/>
+        <circle cx="819" cy="157" r="2.5" fill="#1a1a2e"/>
+        <circle cx="804" cy="156" r="0.9" fill="white"/>
+        <circle cx="820" cy="156" r="0.9" fill="white"/>
+        <!-- pestañas -->
+        <line x1="798" y1="151" x2="797" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="802" y1="151" x2="801" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="806" y1="151" x2="806" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="814" y1="151" x2="814" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="818" y1="151" x2="819" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="822" y1="151" x2="823" y2="148" stroke="#1a1a2e" stroke-width="1"/>
+        <!-- cejas -->
+        <path d="M798,150 Q802,147 806,150" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <path d="M814,150 Q818,147 822,150" stroke="#3a1a05" stroke-width="1.5" fill="none"/>
+        <!-- nariz -->
+        <ellipse cx="810" cy="163" rx="2.5" ry="2" fill="rgba(155,105,60,0.6)"/>
+        <!-- boca -->
+        <path d="M804,169 Q810,175 816,169" stroke="#b03030" stroke-width="2" fill="rgba(200,80,60,0.7)" stroke-linecap="round"/>
+        <!-- collar chaquiras colores -->
+        <path d="M795,178 Q810,186 825,178" stroke="rgba(231,111,81,0.95)" stroke-width="5" fill="none"/>
+        <path d="M797,184 Q810,192 823,184" stroke="rgba(149,213,178,0.9)" stroke-width="4" fill="none"/>
+        <!-- BLUSA bordada azul -->
+        <path d="M788,182 Q796,177 810,175 Q824,177 832,182 L836,232 Q822,240 810,242 Q798,240 784,232 Z" fill="rgba(30,80,160,0.92)"/>
+        <!-- bordados blusa -->
+        <circle cx="800" cy="195" r="4.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="810" cy="202" r="3.5" fill="rgba(233,196,106,0.7)"/>
+        <circle cx="820" cy="195" r="4.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="795" cy="212" r="3" fill="rgba(231,111,81,0.6)"/>
+        <circle cx="825" cy="212" r="3" fill="rgba(231,111,81,0.6)"/>
+        <!-- CHAL / MANTA sobre hombros -->
+        <path d="M784,182 Q770,190 762,210" stroke="rgba(60,20,10,0.85)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path d="M836,182 Q850,190 858,210" stroke="rgba(60,20,10,0.85)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <!-- franja dorada chal -->
+        <path d="M784,182 Q770,190 762,210" stroke="rgba(233,196,106,0.4)" stroke-width="4" fill="none"/>
+        <path d="M836,182 Q850,190 858,210" stroke="rgba(233,196,106,0.4)" stroke-width="4" fill="none"/>
+        <!-- brazo der con celular levantado -->
+        <path d="M832,200 Q848,188 858,175" stroke="rgba(30,80,160,0.92)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="860" cy="174" r="8" fill="rgba(192,142,90,0.97)"/>
+        <!-- CELULAR -->
+        <rect x="856" y="145" width="22" height="36" fill="rgba(20,20,30,0.95)" rx="3"/>
+        <rect x="858" y="148" width="18" height="28" fill="rgba(116,198,157,0.9)" rx="2"/>
+        <!-- ícono subir foto -->
+        <path d="M862,164 L867,157 L872,164" stroke="rgba(27,67,50,0.9)" stroke-width="2" fill="none"/>
+        <line x1="867" y1="157" x2="867" y2="171" stroke="rgba(27,67,50,0.9)" stroke-width="2"/>
+        <!-- flecha subida animada -->
+        <g class="upload-arrow" transform="translate(880,142)">
+          <path d="M0,10 L4,4 L8,10" stroke="rgba(149,213,178,0.95)" stroke-width="2" fill="none"/>
+          <line x1="4" y1="4" x2="4" y2="16" stroke="rgba(149,213,178,0.95)" stroke-width="2"/>
+        </g>
+        <!-- brazo izq -->
+        <path d="M788,200 Q776,210 770,222" stroke="rgba(30,80,160,0.92)" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="769" cy="223" r="7" fill="rgba(192,142,90,0.97)"/>
+        <!-- FALDA LARGA negra -->
+        <path d="M784,232 Q768,238 752,315 L868,315 Q852,238 836,232 Q822,240 810,242 Q798,240 784,232 Z" fill="rgba(20,15,10,0.97)"/>
+        <!-- bordado bajo falda -->
+        <path d="M754,295 L866,295" stroke="rgba(231,111,81,0.6)" stroke-width="4"/>
+        <path d="M752,303 L868,303" stroke="rgba(233,196,106,0.5)" stroke-width="3"/>
+        <!-- zapatos coloridos -->
+        <ellipse cx="766" cy="316" rx="14" ry="5" fill="rgba(180,50,30,0.95)"/>
+        <ellipse cx="854" cy="316" rx="14" ry="5" fill="rgba(180,50,30,0.95)"/>
+        <rect x="767" y="311" width="5" height="7" fill="rgba(150,35,20,0.9)"/>
+        <rect x="855" y="311" width="5" height="7" fill="rgba(150,35,20,0.9)"/>
+      </g>
+
+      <!-- 
+        HOMBRE 3 — derecha
+        Ropa: ruana a rayas, pantalón oscuro, sombrero, barba
+        Enseñando el celular a otro (brazo extendido)
+      -->
+      <g class="persona" style="transform-origin:1010px 250px">
+        <!-- sombrero de paja -->
+        <ellipse cx="1010" cy="138" rx="28" ry="8" fill="rgba(215,185,105,0.95)"/>
+        <rect x="993" y="123" width="34" height="18" fill="rgba(220,190,110,0.95)" rx="17"/>
+        <!-- cabeza -->
+        <ellipse cx="1010" cy="157" rx="19" ry="20" fill="rgba(188,138,85,0.97)"/>
+        <!-- barba -->
+        <path d="M993,165 Q998,180 1010,185 Q1022,180 1027,165" fill="rgba(40,18,5,0.75)"/>
+        <!-- bigote -->
+        <path d="M1003,163 Q1010,168 1017,163" stroke="rgba(30,12,3,0.85)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- orejas -->
+        <ellipse cx="991" cy="159" rx="4" ry="6" fill="rgba(182,133,82,0.95)"/>
+        <ellipse cx="1029" cy="159" rx="4" ry="6" fill="rgba(182,133,82,0.95)"/>
+        <!-- ojos -->
+        <ellipse cx="1002" cy="153" rx="3.5" ry="4" fill="white"/>
+        <ellipse cx="1018" cy="153" rx="3.5" ry="4" fill="white"/>
+        <circle cx="1003" cy="154" r="2.2" fill="#1a1a2e"/>
+        <circle cx="1019" cy="154" r="2.2" fill="#1a1a2e"/>
+        <circle cx="1004" cy="153" r="0.8" fill="white"/>
+        <circle cx="1020" cy="153" r="0.8" fill="white"/>
+        <!-- cejas -->
+        <path d="M998,147 Q1002,145 1006,147" stroke="#3a1a05" stroke-width="1.8" fill="none"/>
+        <path d="M1014,147 Q1018,145 1022,147" stroke="#3a1a05" stroke-width="1.8" fill="none"/>
+        <!-- nariz grande -->
+        <ellipse cx="1010" cy="160" rx="3.5" ry="2.5" fill="rgba(152,102,55,0.65)"/>
+        <!-- boca con dientes -->
+        <path d="M1003,170 Q1010,176 1017,170" stroke="#3a1a05" stroke-width="1.5" fill="rgba(255,255,255,0.5)" stroke-linecap="round"/>
+        <!-- cuello -->
+        <rect x="1003" y="176" width="14" height="10" fill="rgba(188,138,85,0.9)"/>
+        <!-- RUANA A RAYAS multicolor (tradicional yanacona) -->
+        <path d="M982,186 Q990,180 1010,178 Q1030,180 1038,186 L1042,242 Q1028,250 1010,252 Q992,250 978,242 Z" fill="rgba(50,30,10,0.9)"/>
+        <!-- rayas de la ruana -->
+        <line x1="988" y1="182" x2="984" y2="252" stroke="rgba(231,111,81,0.7)" stroke-width="3"/>
+        <line x1="997" y1="179" x2="995" y2="252" stroke="rgba(233,196,106,0.7)" stroke-width="3"/>
+        <line x1="1010" y1="178" x2="1010" y2="252" stroke="rgba(149,213,178,0.6)" stroke-width="3"/>
+        <line x1="1023" y1="179" x2="1025" y2="252" stroke="rgba(233,196,106,0.7)" stroke-width="3"/>
+        <line x1="1032" y1="182" x2="1036" y2="252" stroke="rgba(231,111,81,0.7)" stroke-width="3"/>
+        <!-- franja cuello ruana -->
+        <path d="M998,180 Q1010,177 1022,180" stroke="rgba(233,196,106,0.8)" stroke-width="3" fill="none"/>
+        <!-- brazo izq extendido mostrando celular -->
+        <path d="M982,200 Q962,192 945,178" stroke="rgba(50,30,10,0.9)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="943" cy="177" r="8" fill="rgba(188,138,85,0.97)"/>
+        <!-- CELULAR grande mostrado -->
+        <rect x="920" y="148" width="26" height="44" fill="rgba(20,20,30,0.97)" rx="4"/>
+        <rect x="923" y="152" width="20" height="36" fill="rgba(116,198,157,0.9)" rx="2"/>
+        <!-- pantalla: feed red social -->
+        <rect x="924" y="153" width="18" height="6" fill="rgba(27,67,50,0.8)" rx="1"/>
+        <rect x="924" y="161" width="12" height="3" fill="rgba(255,255,255,0.5)" rx="1"/>
+        <rect x="924" y="166" width="16" height="3" fill="rgba(255,255,255,0.4)" rx="1"/>
+        <rect x="924" y="171" width="14" height="3" fill="rgba(255,255,255,0.4)" rx="1"/>
+        <rect x="924" y="176" width="16" height="3" fill="rgba(255,255,255,0.3)" rx="1"/>
+        <!-- notificación corazón -->
+        <text x="940" y="146" font-size="12" fill="rgba(231,111,81,0.9)">♥</text>
+        <!-- brazo der -->
+        <path d="M1038,200 Q1052,210 1058,222" stroke="rgba(50,30,10,0.9)" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="1059" cy="224" r="7" fill="rgba(188,138,85,0.97)"/>
+        <!-- PANTALÓN oscuro -->
+        <path d="M990,250 L996,315 L1008,315 L1010,278 L1012,315 L1024,315 L1030,250 Z" fill="rgba(30,20,10,0.97)"/>
+        <!-- zapatos -->
+        <ellipse cx="999" cy="316" rx="13" ry="5" fill="rgba(25,15,5,0.97)"/>
+        <ellipse cx="1021" cy="316" rx="13" ry="5" fill="rgba(25,15,5,0.97)"/>
+      </g>
+
+      <!-- Nubes decorativas -->
+      <g opacity="0.18" class="cloud-1">
+        <ellipse cx="160" cy="55" rx="38" ry="16" fill="white"/>
+        <ellipse cx="140" cy="58" rx="22" ry="14" fill="white"/>
+        <ellipse cx="180" cy="58" rx="22" ry="14" fill="white"/>
+      </g>
+      <g opacity="0.15" class="cloud-2">
+        <ellipse cx="950" cy="48" rx="42" ry="17" fill="white"/>
+        <ellipse cx="928" cy="52" rx="24" ry="15" fill="white"/>
+        <ellipse cx="972" cy="52" rx="24" ry="15" fill="white"/>
+      </g>
+      <g opacity="0.12" class="cloud-3">
+        <ellipse cx="500" cy="35" rx="35" ry="14" fill="white"/>
+        <ellipse cx="480" cy="39" rx="20" ry="13" fill="white"/>
+        <ellipse cx="520" cy="39" rx="20" ry="13" fill="white"/>
+      </g>
+
+      <!-- Pájaro decorativo -->
+      <path d="M450,70 Q455,65 460,70 Q465,65 470,70" stroke="rgba(149,213,178,0.6)" stroke-width="1.5" fill="none"/>
+      <path d="M720,55 Q725,50 730,55 Q735,50 740,55" stroke="rgba(149,213,178,0.5)" stroke-width="1.5" fill="none"/>
+
+      <!-- Señal de wifi sobre las casas (alusión a red social) -->
+      <g opacity="0.35" transform="translate(590,140)">
+        <path d="M0,20 Q10,-5 20,20" stroke="#95d5b2" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M-8,26 Q10,-15 28,26" stroke="#95d5b2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="10" cy="24" r="2.5" fill="#95d5b2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="com-hero-content">
+    <div class="com-hero-badge">
+      <span class="dot"></span>
+      Mini red social · Rioblanco Sotará
+    </div>
+    <h1>Comunidad<br><em>Guardianes</em></h1>
+    <p>Comparte tu experiencia en el territorio Yanacona. Sube fotos, videos y cuéntanos tu historia para que otros visitantes la descubran.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num"><span id="statPosts">0</span></div>
+        <div class="lbl">Publicaciones</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num"><span id="statLikes">0</span></div>
+        <div class="lbl">Me gusta</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num"><span id="statComments">0</span></div>
+        <div class="lbl">Comentarios</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="com-layout">
+
+  <!-- ── SIDEBAR: Formulario + Info ── -->
+  <aside class="com-sidebar">
+
+    <!-- Formulario de publicación -->
+    <div class="side-card">
+      <div class="side-card-title"><i class="fas fa-pen-nib"></i> Comparte tu experiencia</div>
+
+      <div class="pub-form" id="pubForm">
+        <div class="form-row">
+          <input type="text" id="fNombre"   placeholder="Nombre *" maxlength="40">
+          <input type="text" id="fApellido" placeholder="Apellido *" maxlength="40">
+        </div>
+
+        <textarea id="fTexto" placeholder="Cuéntanos cómo fue tu visita a Rioblanco... ¿qué te sorprendió? ¿qué recomiendas?" maxlength="600"></textarea>
+
+        <!-- Calificación -->
+        <div class="rating-input">
+          <label>Calificación:</label>
+          <button class="star-btn" data-val="1" type="button">★</button>
+          <button class="star-btn" data-val="2" type="button">★</button>
+          <button class="star-btn" data-val="3" type="button">★</button>
+          <button class="star-btn" data-val="4" type="button">★</button>
+          <button class="star-btn" data-val="5" type="button">★</button>
+        </div>
+
+        <!-- Upload de fotos/videos -->
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fMedia" multiple accept="image/*,video/*">
+          <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <div class="upload-text">
+            <strong>Arrastra o haz clic</strong><br>
+            Fotos y videos (máx. 3 archivos · 50MB c/u)
+          </div>
+          <div class="upload-preview" id="uploadPreview"></div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Aviso moderación -->
+        <div class="mod-notice">
+          <i class="fas fa-shield-alt"></i>
+          <span>Tu publicación será revisada por el administrador antes de aparecer en el feed. ¡Gracias por tu contribución!</span>
+        </div>
+
+        <button class="btn-publicar" id="btnPublicar" type="button">
+          <i class="fas fa-paper-plane"></i> Publicar en la comunidad
+        </button>
+      </div>
+    </div>
+
+    <!-- Info / normas -->
+    <div class="side-card">
+      <div class="side-card-title"><i class="fas fa-info-circle"></i> Normas de la comunidad</div>
+      <div class="info-list">
+        <div class="info-item"><i class="fas fa-check-circle"></i> Sé respetuoso con la comunidad indígena</div>
+        <div class="info-item"><i class="fas fa-check-circle"></i> Comparte fotos y videos de tus visitas</div>
+        <div class="info-item"><i class="fas fa-check-circle"></i> No compartas información personal de terceros</div>
+        <div class="info-item"><i class="fas fa-check-circle"></i> Evita contenido ofensivo o inapropiado</div>
+        <div class="info-item"><i class="fas fa-clock"></i> Las publicaciones se aprueban en 24h</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── FEED DE PUBLICACIONES ── -->
+  <main class="com-feed" id="comFeed">
+
+    <!-- Tabs de filtro -->
+    <div class="feed-tabs">
+      <button class="feed-tab active" id="tabRecientes" onclick="setTab('recientes')">
+        <i class="fas fa-clock"></i> Recientes
+      </button>
+      <button class="feed-tab" id="tabPopulares" onclick="setTab('populares')">
+        <i class="fas fa-fire"></i> Populares
+      </button>
+      <button class="feed-tab" id="tabFotos" onclick="setTab('fotos')">
+        <i class="fas fa-camera"></i> Solo fotos
+      </button>
+    </div>
+
+    <!-- Estado cargando -->
+    <div class="feed-loading" id="feedLoading">
+      <i class="fas fa-spinner"></i>
+      <p style="margin-top:12px; font-size:14px;">Cargando publicaciones...</p>
+    </div>
+
+    <!-- Posts se inyectan aquí dinámicamente -->
+    <div id="postsContainer"></div>
+
+  </main>
+</div><!-- /com-layout -->
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lbOverlay" onclick="closeLB(event)">
+  <button class="lb-x" onclick="document.getElementById('lbOverlay').classList.remove('open')"><i class="fas fa-times"></i></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌿 <span>GUARDIANES</span> DEL TERRITORIO</div>
+      <p>Proyecto creado para visibilizar y preservar la riqueza cultural, gastronómica y turística del Resguardo Indígena Rioblanco Sotará, Cauca — Colombia.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <ul>
+        <li><a href="index.html">Cultura</a></li>
+        <li><a href="about.html">Gastronomía</a></li>
+        <li><a href="service.html">Sitios Turísticos</a></li>
+        <li><a href="guide.html">Guías Locales</a></li>
+        <li><a href="hospedaje.html">Hospedaje</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestra misión</h5>
+      <ul>
+        <li><a href="#">Promover el turismo sostenible</a></li>
+        <li><a href="#">Preservar la cultura</a></li>
+        <li><a href="#">Impulsar la gastronomía</a></li>
+        <li><a href="#">Apoyar la comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h5>Contacto</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Rioblanco, Sotará, Cauca</p>
+      <p><i class="fas fa-phone"></i> +57 314 537 4061</p>
+      <p><i class="fas fa-envelope"></i> unimayor@unimayor.edu.co</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <a href="index.html">Guardianes del Territorio</a>. Todos los derechos reservados.</p>
+    
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  /* AOS */
+  AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+
+  /* Partículas hero */
+  (function() {
+    const c = document.getElementById('heroParticles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'hero-particle';
+      const sz = Math.random() * 5 + 2;
+      p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:-10px;opacity:${Math.random()*.5+.1};animation-duration:${Math.random()*10+12}s;animation-delay:${Math.random()*14}s;`;
+      c.appendChild(p);
+    }
+  })();
+
+  /* ================================================
+     ESTADO LOCAL (demo sin Firebase)
+     Cuando conectes Firebase, esto se reemplaza
+     por datos reales de Firestore.
+  ================================================ */
+
+  // Posts de ejemplo para mostrar el diseño mientras conectas Firebase
+  let localPosts = [
+    {
+      id: 'demo1',
+      nombre: 'Carlos', apellido: 'Muñoz',
+      texto: '¡Una experiencia que cambió mi vida! La naturaleza del Macizo Colombiano es impresionante. Los guías locales son increíbles y muy conocedores del territorio. El volcán Sotará al amanecer es algo que jamás olvidaré.',
+      estrellas: 5,
+      media: [{ tipo: 'imagen', url: 'img/RIOBLANCO.jpg' }],
+      likes: ['uid_1','uid_2','uid_3'],
+      comentarios: [
+        { nombre: 'Laura G.', texto: '¡Qué fotos tan hermosas! ¿Cuánto tiempo estuviste allá?', fecha: new Date() }
+      ],
+      fecha: new Date(Date.now() - 86400000),
+      estado: 'aprobado'
+    },
+    {
+      id: 'demo2',
+      nombre: 'María', apellido: 'Torres',
+      texto: 'La gastronomía de Rioblanco es única. Las sopas tradicionales y el café de altura son simplemente espectaculares. Muy recomendado para quienes quieren conocer la cultura Yanacona.',
+      estrellas: 4,
+      media: [
+        { tipo: 'imagen', url: 'img/GASTRONOMIA.jpg' },
+        { tipo: 'imagen', url: 'img/ATARDECER.jpg' }
+      ],
+      likes: ['uid_1'],
+      comentarios: [],
+      fecha: new Date(Date.now() - 172800000),
+      estado: 'aprobado'
+    }
+  ];
+
+  let currentTab = 'recientes';
+  let currentRating = 0;
+  let selectedFiles = [];
+
+  /* ─── Calificación con estrellas (formulario) ─── */
+  document.querySelectorAll('.star-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentRating = parseInt(btn.dataset.val);
+      document.querySelectorAll('.star-btn').forEach((s, i) => {
+        s.classList.toggle('active', i < currentRating);
+      });
+    });
+    btn.addEventListener('mouseenter', () => {
+      const val = parseInt(btn.dataset.val);
+      document.querySelectorAll('.star-btn').forEach((s, i) => {
+        s.style.color = i < val ? 'var(--sol)' : '';
+      });
+    });
+    btn.parentElement.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star-btn').forEach((s, i) => {
+        s.style.color = i < currentRating ? 'var(--sol)' : '';
+      });
+    });
+  });
+
+  /* ─── Preview de archivos ─── */
+  document.getElementById('fMedia').addEventListener('change', function() {
+    selectedFiles = Array.from(this.files).slice(0, 3);
+    renderPreview();
+  });
+
+  function renderPreview() {
+    const prev = document.getElementById('uploadPreview');
+    prev.innerHTML = '';
+    selectedFiles.forEach((file, i) => {
+      const item = document.createElement('div');
+      item.className = 'upload-preview-item';
+      const rm = document.createElement('button');
+      rm.className = 'remove-btn';
+      rm.innerHTML = '✕';
+      rm.onclick = () => { selectedFiles.splice(i, 1); renderPreview(); };
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        item.appendChild(img);
+      } else {
+        const vid = document.createElement('video');
+        vid.src = URL.createObjectURL(file);
+        item.appendChild(vid);
+      }
+      item.appendChild(rm);
+      prev.appendChild(item);
+    });
+  }
+
+  /* ─── PUBLICAR ─── */
+  document.getElementById('btnPublicar').addEventListener('click', async () => {
+    const nombre   = document.getElementById('fNombre').value.trim();
+    const apellido = document.getElementById('fApellido').value.trim();
+    const texto    = document.getElementById('fTexto').value.trim();
+
+    if (!nombre || !apellido) { showToast('⚠️ Por favor ingresa tu nombre y apellido.', 'warn'); return; }
+    if (!texto && selectedFiles.length === 0) { showToast('⚠️ Escribe algo o sube una foto/video.', 'warn'); return; }
+
+    const btn = document.getElementById('btnPublicar');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publicando...';
+
+    try {
+      const fb = window._fb;
+
+      if (fb) {
+        /* ══ CON FIREBASE CONECTADO ══ */
+        let mediaUrls = [];
+
+        // ─────────────────────────────────────────────────────────
+        // ☁️  SUBIR ARCHIVOS A CLOUDINARY
+        // No requiere tarjeta ni Firebase Storage
+        // Cloudinary almacena fotos y videos con URL pública HTTPS
+        // ─────────────────────────────────────────────────────────
+        if (selectedFiles.length > 0) {
+          document.getElementById('progressWrap').style.display = 'block';
+
+          for (let i = 0; i < selectedFiles.length; i++) {
+            const file    = selectedFiles[i];
+            const isVideo = file.type.startsWith('video/');
+
+            // FormData que envía el archivo + el preset unsigned de Cloudinary
+            const formData = new FormData();
+            formData.append('file',           file);
+            formData.append('upload_preset',  window.CLOUDINARY_UPLOAD_PRESET);
+            formData.append('folder',         'guardianes_comunidad');
+
+            // Endpoint de Cloudinary según tipo: image o video
+            const resourceType = isVideo ? 'video' : 'image';
+            const uploadUrl = `https://api.cloudinary.com/v1_1/${window.CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
+
+            // Usamos XHR para poder mostrar el progreso real de subida
+            await new Promise((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              xhr.open('POST', uploadUrl);
+
+              // Evento de progreso → actualiza la barra
+              xhr.upload.addEventListener('progress', e => {
+                if (e.lengthComputable) {
+                  // Progreso ponderado: cuánto llevamos del total de archivos
+                  const filePct  = e.loaded / e.total;
+                  const totalPct = Math.round(((i + filePct) / selectedFiles.length) * 100);
+                  document.getElementById('progressBar').style.width = totalPct + '%';
+                }
+              });
+
+              xhr.onload = () => {
+                if (xhr.status === 200) {
+                  const res = JSON.parse(xhr.responseText);
+                  // Cloudinary devuelve secure_url → URL pública con HTTPS
+                  mediaUrls.push({
+                    tipo:      isVideo ? 'video' : 'imagen',
+                    url:       res.secure_url,  // ← esta URL se guarda en Firestore
+                    public_id: res.public_id    // útil para borrar en el panel admin
+                  });
+                  resolve();
+                } else {
+                  reject(new Error('Cloudinary error ' + xhr.status + ': ' + xhr.responseText));
+                }
+              };
+              xhr.onerror = () => reject(new Error('Error de red al subir a Cloudinary'));
+              xhr.send(formData);
+            });
+          }
+
+          // Completar la barra antes de guardar
+          document.getElementById('progressBar').style.width = '100%';
+        }
+
+        // ─────────────────────────────────────────────────────────
+        // 🔥 GUARDAR EN FIRESTORE (solo texto + URLs de Cloudinary)
+        //    Estado: 'pendiente' → el admin lo aprueba antes de publicar
+        // ─────────────────────────────────────────────────────────
+        await fb.addDoc(fb.collection(fb.db, 'posts'), {
+          nombre,
+          apellido,
+          texto,
+          estrellas: currentRating,
+          media: mediaUrls,        // ← URLs públicas de Cloudinary
+          likes: [],
+          comentarios: [],
+          fecha: fb.serverTimestamp(),
+          estado: 'pendiente'      // ← moderación: pendiente → aprobado
+        });
+
+      } else {
+        /* ══ SIN FIREBASE (demo local) ══ */
+        // Simula guardado local para poder ver el diseño
+        console.log('Firebase no conectado — modo demo.');
+      }
+
+      // Limpiar formulario
+      resetForm();
+      showToast('✅ ¡Publicación enviada! Será aprobada pronto.', 'success');
+
+    } catch (err) {
+      console.error(err);
+      showToast('❌ Error al publicar. Intenta nuevamente.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Publicar en la comunidad';
+      document.getElementById('progressWrap').style.display = 'none';
+    }
+  });
+
+  function resetForm() {
+    document.getElementById('fNombre').value = '';
+    document.getElementById('fApellido').value = '';
+    document.getElementById('fTexto').value = '';
+    currentRating = 0;
+    selectedFiles = [];
+    document.getElementById('uploadPreview').innerHTML = '';
+    document.querySelectorAll('.star-btn').forEach(s => { s.classList.remove('active'); s.style.color = ''; });
+    document.getElementById('fMedia').value = '';
+    document.getElementById('progressBar').style.width = '0%';
+  }
+
+  /* ─── CARGAR Y RENDERIZAR POSTS ─── */
+  function setTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.feed-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+    loadPosts();
+  }
+
+async function loadPosts() {
+  const container = document.getElementById('postsContainer');
+  document.getElementById('feedLoading').style.display = 'block';
+  container.innerHTML = '';
+
+  const fb = window._fb;
+
+  if (fb) {
+    /* ══ CON FIREBASE — escucha en tiempo real ══ */
+
+    // 🔥 QUERY SIMPLE (SIN FILTROS PARA PROBAR)
+    const q = fb.query(
+  fb.collection(fb.db, 'posts'),
+  fb.where('estado', '==', 'aprobado'),
+  fb.orderBy('fecha', 'desc')
+);
+
+    console.log("🔥 Entrando a Firebase");
+
+    fb.onSnapshot(q, snapshot => {
+      console.log("📡 Snapshot ejecutado");
+
+      snapshot.docs.forEach(doc => {
+        console.log("POST:", doc.data());
+      });
+
+      document.getElementById('feedLoading').style.display = 'none';
+      container.innerHTML = '';
+
+      let posts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      if (currentTab === 'populares')
+        posts.sort((a,b) => (b.likes?.length||0) - (a.likes?.length||0));
+
+      if (currentTab === 'fotos')
+        posts = posts.filter(p => p.media?.some(m => m.tipo === 'imagen'));
+
+      updateStats(posts);
+
+      if (posts.length === 0) {
+        renderEmpty();
+        return;
+      }
+
+      posts.forEach(post => container.appendChild(createPostCard(post)));
+    });
+
+  } else {
+    /* ══ SIN FIREBASE — usa datos demo ══ */
+    setTimeout(() => {
+      document.getElementById('feedLoading').style.display = 'none';
+
+      let posts = [...localPosts].filter(p => p.estado === 'aprobado');
+
+      if (currentTab === 'populares')
+        posts.sort((a,b) => (b.likes?.length||0) - (a.likes?.length||0));
+
+      if (currentTab === 'fotos')
+        posts = posts.filter(p => p.media?.some(m => m.tipo === 'imagen'));
+
+      updateStats(posts);
+
+      if (posts.length === 0) {
+        renderEmpty();
+        return;
+      }
+
+      posts.forEach(post => container.appendChild(createPostCard(post)));
+    }, 800);
+  }
+}
+
+// 🔥 MUY IMPORTANTE
+loadPosts();
+
+  function updateStats(posts) {
+    document.getElementById('statPosts').textContent = posts.length;
+    document.getElementById('statLikes').textContent = posts.reduce((s,p) => s + (p.likes?.length||0), 0);
+    document.getElementById('statComments').textContent = posts.reduce((s,p) => s + (p.comentarios?.length||0), 0);
+  }
+
+  function renderEmpty() {
+    document.getElementById('postsContainer').innerHTML = `
+      <div class="feed-empty">
+        <div class="empty-icon">🌿</div>
+        <h3>Aún no hay publicaciones</h3>
+        <p>Sé el primero en compartir tu experiencia en Rioblanco Sotará.</p>
+      </div>`;
+  }
+
+  /* ─── CREAR TARJETA DE POST ─── */
+  function createPostCard(post) {
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.dataset.postId = post.id;
+
+    const initiales = (post.nombre?.[0]||'?') + (post.apellido?.[0]||'');
+    const dateStr   = formatDate(post.fecha);
+    const starsHTML = Array.from({length:5}, (_,i) =>
+      `<span class="post-star ${i < (post.estrellas||0) ? '' : 'empty'}">★</span>`
+    ).join('');
+
+    // Media HTML
+    let mediaHTML = '';
+    if (post.media && post.media.length > 0) {
+      if (post.media.length === 1) {
+        const m = post.media[0];
+        mediaHTML = `<div class="post-media">` +
+          (m.tipo === 'video'
+            ? `<video controls preload="metadata" src="${m.url}"></video>`
+            : `<img src="${m.url}" alt="Foto" style="cursor:zoom-in;" onclick="openLB('${m.url}')">`) +
+          `</div>`;
+      } else {
+        const cols = post.media.length === 2 ? 'cols-2' : 'cols-3';
+        const items = post.media.map(m =>
+          `<div class="grid-item">` +
+          (m.tipo === 'video'
+            ? `<video controls preload="metadata" src="${m.url}" style="height:200px;width:100%;object-fit:cover;"></video>`
+            : `<img src="${m.url}" alt="Foto" onclick="openLB('${m.url}')">`) +
+          `</div>`
+        ).join('');
+        mediaHTML = `<div class="post-media"><div class="media-grid ${cols}">${items}</div></div>`;
+      }
+    }
+
+    // Comentarios HTML
+    const coms = post.comentarios || [];
+    const comsVisible = coms.slice(-2);
+    const comsHTML = comsVisible.map(c => `
+      <div class="comment-item">
+        <div class="com-avatar-xs">${(c.nombre?.[0]||'?')}</div>
+        <div class="com-bubble">
+          <div class="com-bubble-name">${esc(c.nombre)}</div>
+          <div class="com-bubble-text">${esc(c.texto)}</div>
+          <div class="com-bubble-time">${formatDate(c.fecha)}</div>
+        </div>
+      </div>`).join('');
+
+    const showAllBtn = coms.length > 2
+      ? `<span class="show-all-comments" onclick="showAllComments(this,'${post.id}')">Ver los ${coms.length} comentarios</span>` : '';
+
+    const likesCount = post.likes?.length || 0;
+    const comsCount  = coms.length;
+
+    card.innerHTML = `
+      <!-- Header -->
+      <div class="post-header">
+        <div class="post-avatar">${initiales}</div>
+        <div class="post-meta">
+          <div class="post-name">${esc(post.nombre)} ${esc(post.apellido)}</div>
+          <div class="post-date">${dateStr}</div>
+          <div class="post-stars">${starsHTML}</div>
+        </div>
+        <span class="post-badge badge-visitor">Visitante</span>
+      </div>
+
+      <!-- Texto -->
+      ${post.texto ? `
+        <div class="post-text collapsed" id="txt-${post.id}">${esc(post.texto)}</div>
+        ${post.texto.length > 180 ? `<span class="ver-mas" onclick="toggleText('${post.id}')">Ver más</span>` : ''}
+      ` : ''}
+
+      <!-- Media -->
+      ${mediaHTML}
+
+      <!-- Acciones -->
+      <div class="post-actions">
+        <button class="action-btn" id="like-${post.id}" onclick="toggleLike('${post.id}')">
+          <i class="far fa-heart"></i>
+          <span id="likeCount-${post.id}">${likesCount}</span>
+        </button>
+        <button class="action-btn" onclick="focusComment('${post.id}')">
+          <i class="far fa-comment"></i>
+          <span>${comsCount}</span>
+        </button>
+        <button class="action-btn post-share" onclick="sharePost('${post.id}')">
+          <i class="fas fa-share-nodes"></i>
+        </button>
+      </div>
+
+      <!-- Comentarios -->
+      <div class="post-comments" id="comments-${post.id}">
+        ${showAllBtn}
+        ${comsHTML}
+        <!-- Input comentar -->
+        <div class="comment-input-wrap">
+          <div class="comment-avatar-sm"><i class="fas fa-user" style="font-size:13px; color:#aab8b2;"></i></div>
+          <div style="flex:1;">
+            <div class="comment-name-row">
+              <input class="comment-name-input" id="comNombre-${post.id}" placeholder="Tu nombre">
+              <input class="comment-name-input" id="comApellido-${post.id}" placeholder="Apellido">
+            </div>
+            <div class="comment-input-row">
+              <input class="comment-input" id="comInput-${post.id}" placeholder="Escribe un comentario..." onkeypress="if(event.key==='Enter') sendComment('${post.id}')">
+              <button class="comment-send" onclick="sendComment('${post.id}')"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    return card;
+  }
+
+  /* ─── LIKE ─── */
+  async function toggleLike(postId) {
+    const uid = getUID();
+    const btn = document.getElementById('like-' + postId);
+    const countEl = document.getElementById('likeCount-' + postId);
+    const fb = window._fb;
+
+    if (fb) {
+      const postRef = fb.doc(fb.db, 'posts', postId);
+      const liked = btn.classList.contains('liked');
+      await fb.updateDoc(postRef, {
+        likes: liked ? fb.arrayRemove(uid) : fb.arrayUnion(uid)
+      });
+      btn.classList.toggle('liked', !liked);
+    } else {
+      // Demo local
+      const post = localPosts.find(p => p.id === postId);
+      if (!post) return;
+      const idx = post.likes.indexOf(uid);
+      if (idx === -1) { post.likes.push(uid); btn.classList.add('liked'); }
+      else { post.likes.splice(idx, 1); btn.classList.remove('liked'); }
+      countEl.textContent = post.likes.length;
+      btn.querySelector('i').className = btn.classList.contains('liked') ? 'fas fa-heart' : 'far fa-heart';
+    }
+  }
+
+  /* ─── COMENTAR ─── */
+  async function sendComment(postId) {
+    const nombre   = document.getElementById('comNombre-'   + postId).value.trim();
+    const apellido = document.getElementById('comApellido-' + postId).value.trim();
+    const texto    = document.getElementById('comInput-'    + postId).value.trim();
+    if (!nombre || !texto) { showToast('⚠️ Ingresa tu nombre y comentario.','warn'); return; }
+
+    const comentario = { nombre: nombre + ' ' + (apellido ? apellido[0]+'.' : ''), texto, fecha: new Date() };
+    const fb = window._fb;
+
+    if (fb) {
+      const postRef = fb.doc(fb.db, 'posts', postId);
+      await fb.updateDoc(postRef, { comentarios: fb.arrayUnion(comentario) });
+    } else {
+      const post = localPosts.find(p => p.id === postId);
+      if (post) post.comentarios.push(comentario);
+      appendCommentUI(postId, comentario);
+    }
+
+    document.getElementById('comInput-' + postId).value = '';
+    showToast('💬 Comentario publicado.','success');
+  }
+
+  function appendCommentUI(postId, com) {
+    const container = document.getElementById('comments-' + postId);
+    const inputWrap = container.querySelector('.comment-input-wrap');
+    const div = document.createElement('div');
+    div.className = 'comment-item';
+    div.innerHTML = `
+      <div class="com-avatar-xs">${com.nombre?.[0]||'?'}</div>
+      <div class="com-bubble">
+        <div class="com-bubble-name">${esc(com.nombre)}</div>
+        <div class="com-bubble-text">${esc(com.texto)}</div>
+        <div class="com-bubble-time">Ahora mismo</div>
+      </div>`;
+    container.insertBefore(div, inputWrap);
+  }
+
+  function focusComment(postId) {
+    const input = document.getElementById('comInput-' + postId);
+    if (input) { input.focus(); input.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  }
+
+  /* ─── UTILIDADES ─── */
+  function toggleText(postId) {
+    const el = document.getElementById('txt-' + postId);
+    const btn = el.nextElementSibling;
+    el.classList.toggle('collapsed');
+    btn.textContent = el.classList.contains('collapsed') ? 'Ver más' : 'Ver menos';
+  }
+
+  function showAllComments(btn, postId) {
+    const post = localPosts.find(p => p.id === postId);
+    if (!post) return;
+    const container = document.getElementById('comments-' + postId);
+    const inputWrap = container.querySelector('.comment-input-wrap');
+    btn.remove();
+    post.comentarios.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'comment-item';
+      div.innerHTML = `<div class="com-avatar-xs">${c.nombre?.[0]||'?'}</div>
+        <div class="com-bubble"><div class="com-bubble-name">${esc(c.nombre)}</div>
+        <div class="com-bubble-text">${esc(c.texto)}</div></div>`;
+      container.insertBefore(div, inputWrap);
+    });
+  }
+
+  function sharePost(postId) {
+    const url = window.location.href.split('?')[0] + '?post=' + postId;
+    if (navigator.share) {
+      navigator.share({ title: 'Guardianes del Territorio', url });
+    } else {
+      navigator.clipboard.writeText(url).then(() => showToast('🔗 Enlace copiado.','success'));
+    }
+  }
+
+  function openLB(src) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(e) {
+    if (e.target.id === 'lbOverlay') {
+      document.getElementById('lbOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('lbOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    const icon = type === 'success' ? 'fa-check-circle' : type === 'warn' ? 'fa-exclamation-triangle' : 'fa-times-circle';
+    t.innerHTML = `<i class="fas ${icon}"></i><span>${msg}</span>`;
+    t.style.background = type === 'error' ? '#c1121f' : type === 'warn' ? '#856404' : 'var(--verde-profundo)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function formatDate(fecha) {
+    if (!fecha) return '';
+    const d = fecha.toDate ? fecha.toDate() : new Date(fecha);
+    const diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60)   return 'Hace un momento';
+    if (diff < 3600) return `Hace ${Math.floor(diff/60)} min`;
+    if (diff < 86400) return `Hace ${Math.floor(diff/3600)}h`;
+    return d.toLocaleDateString('es-CO', { day:'numeric', month:'long', year:'numeric' });
+  }
+
+  function getUID() {
+    if (!localStorage.getItem('gt_uid')) {
+      localStorage.setItem('gt_uid', 'uid_' + Math.random().toString(36).slice(2,9));
+    }
+    return localStorage.getItem('gt_uid');
+  }
+
+  function esc(str) {
+    if (!str) return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* Cargar posts al inicio */
+
+  document.addEventListener("DOMContentLoaded", () => {
+  console.log("🚀 DOM listo");
+  loadPosts();
+});
+
+</script><!-- =============================================
+     REPRODUCTOR DE MÚSICA DE FONDO
+============================================= -->
+<audio id="bgMusic" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+  <source src="audio/musica.ogg" type="audio/ogg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+  <div class="music-waves" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="music-info">
+    <div class="music-title" id="musicTitle">Música del Macizo</div>
+    <div class="music-sub">Rioblanco Sotará</div>
+  </div>
+  <div class="music-controls">
+    <button class="music-btn" id="musicPlayBtn" onclick="toggleMusic()" title="Play / Pausa">
+      <i class="fas fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-vol-wrap" title="Volumen">
+      <i class="fas fa-volume-up" style="font-size:10px; color:rgba(255,255,255,0.4);"></i>
+      <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35"
+        oninput="document.getElementById('bgMusic').volume=this.value">
+    </div>
+    <button class="music-close" onclick="closeMusicPlayer()" title="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<style>
+  .music-player {
+    position: fixed; bottom: 24px; left: 24px; z-index: 900;
+    background: rgba(10, 25, 15, 0.88); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(149,213,178,0.18); border-radius: 40px;
+    padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transform: translateY(16px);
+    animation: musicSlideIn 0.7s 1.5s ease forwards;
+  }
+  .music-player:hover { border-color: rgba(149,213,178,0.35); background: rgba(10,25,15,0.95); }
+  .music-player.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .music-waves { display: flex; align-items: center; gap: 2px; height: 14px; flex-shrink: 0; }
+  .music-waves span { display: block; width: 2px; border-radius: 2px; background: #95d5b2; height: 3px; transition: height 0.3s; }
+  .music-waves.playing span:nth-child(1) { animation: wave 0.9s 0.0s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(2) { animation: wave 0.9s 0.15s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(3) { animation: wave 0.9s 0.3s  ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(4) { animation: wave 0.9s 0.45s ease-in-out infinite alternate; }
+  .music-waves.playing span:nth-child(5) { animation: wave 0.9s 0.6s  ease-in-out infinite alternate; }
+  .music-info { min-width: 0; max-width: 100px; }
+  .music-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Montserrat', sans-serif; }
+  .music-sub { display: none; }
+  .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .music-btn { width: 24px; height: 24px; border-radius: 50%; background: #95d5b2; border: none; color: #1b4332; font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .music-btn:hover { background: white; transform: scale(1.1); }
+  .music-btn i { pointer-events: none; }
+  .music-vol-wrap { display: none; align-items: center; gap: 4px; }
+  .music-player:hover .music-vol-wrap { display: flex; }
+  #musicVol { width: 44px; height: 3px; accent-color: #95d5b2; cursor: pointer; }
+  .music-close { width: 16px; height: 16px; border-radius: 50%; background: transparent; border: none; color: rgba(255,255,255,0.3); font-size: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .music-close:hover { color: rgba(255,255,255,0.8); }
+  @keyframes wave { from { height: 3px; } to { height: 12px; } }
+  @keyframes musicSlideIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicWaves= document.getElementById('musicWaves');
+  bgMusic.volume  = 0.35;
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+    } else {
+      bgMusic.pause(); musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing');
+    }
+  }
+  function closeMusicPlayer() {
+    bgMusic.pause();
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  bgMusic.addEventListener('pause', () => { musicIcon.className = 'fas fa-play'; musicWaves.classList.remove('playing'); });
+  bgMusic.addEventListener('play',  () => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); });
+  const savedVol = parseFloat(sessionStorage.getItem('musicVol') || '0.35');
+  bgMusic.volume = savedVol;
+  document.getElementById('musicVol').value = savedVol;
+  if (sessionStorage.getItem('musicVisible') === '0') {
+    document.getElementById('musicPlayer').classList.add('hidden');
+  }
+  const savedTime  = parseFloat(sessionStorage.getItem('musicTime') || '0');
+  const wasPlaying = sessionStorage.getItem('musicPlaying') === '1';
+  if (wasPlaying) {
+    bgMusic.currentTime = savedTime;
+    bgMusic.play().then(() => { musicIcon.className = 'fas fa-pause'; musicWaves.classList.add('playing'); }).catch(() => {});
+  }
+  function saveState() {
+    sessionStorage.setItem('musicTime',    bgMusic.currentTime);
+    sessionStorage.setItem('musicPlaying', bgMusic.paused ? '0' : '1');
+    sessionStorage.setItem('musicVol',     bgMusic.volume);
+    sessionStorage.setItem('musicVisible',
+      document.getElementById('musicPlayer').classList.contains('hidden') ? '0' : '1');
+  }
+  window.addEventListener('pagehide',     saveState);
+  window.addEventListener('beforeunload', saveState);
+</script>
+
+</body>
+</html>
